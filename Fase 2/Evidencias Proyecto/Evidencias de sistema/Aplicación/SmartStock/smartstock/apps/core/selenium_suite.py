@@ -6,8 +6,11 @@ python manage.py test apps.core.selenium_suite --settings=config.settings.testin
 Define SMARTSTOCK_SELENIUM_VISIBLE=1 para abrir Chrome y ver las acciones.
 """
 
+import atexit
 from io import StringIO
 from os import getenv
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import sleep
 
 from django.conf import settings
@@ -27,6 +30,14 @@ if (settings.SETTINGS_MODULE != 'config.settings.testing'
         or settings.DATABASES['default']['ENGINE'] != 'django.db.backends.sqlite3'
         or settings.DATABASES['default']['NAME'] != ':memory:'):
     raise RuntimeError('Ejecuta Selenium con config.settings.testing y SS_TEST_POSTGRES desactivado.')
+
+
+# LiveServer comparte la conexión SQLite en memoria entre el hilo de prueba
+# y las peticiones del navegador. Un archivo temporal permite conexiones
+# independientes para las lecturas de historial, bodegas y notificaciones.
+_datos_selenium = TemporaryDirectory(prefix='smartstock-selenium-')
+atexit.register(_datos_selenium.cleanup)
+settings.DATABASES['default'].setdefault('TEST', {})['NAME'] = str(Path(_datos_selenium.name) / 'pruebas.sqlite3')
 
 
 class SmartStockSeleniumTests(StaticLiveServerTestCase):
@@ -79,6 +90,13 @@ class SmartStockSeleniumTests(StaticLiveServerTestCase):
         return StockBodega.objects.create(producto=producto, bodega=bodega, cantidad_total=10)
 
     def abrir_movimiento(self, sku, tipo, cantidad):
+        # La pantalla permite reintentar una lectura de bodegas fallida.
+        # Esperamos ese estado o la carga correcta antes de utilizar el escáner.
+        self.espera.until(lambda navegador:
+            navegador.find_element(By.ID, 'inputEscaner').is_enabled()
+            or navegador.find_element(By.ID, 'reintentarBodegasMovimiento').is_displayed())
+        if self.navegador.find_element(By.ID, 'reintentarBodegasMovimiento').is_displayed():
+            self.clic('reintentarBodegasMovimiento')
         escaner = self.espera.until(EC.element_to_be_clickable((By.ID, 'inputEscaner')))
         escaner.send_keys(sku, Keys.ENTER)
         self.espera.until(EC.visibility_of_element_located((By.ID, 'modalAccionMovimiento')))
@@ -135,13 +153,17 @@ class SmartStockSeleniumTests(StaticLiveServerTestCase):
         usuario = self.iniciar_sesion('operador')
         self.esperar_modulo('/movimientos/')
 
-        for tipo, cantidad, saldo, signo in (('ENTRADA', 24, 34, '+'), ('SALIDA', 3, 31, '−')):
+        for tipo, cantidad, saldo in (('ENTRADA', 24, 34), ('SALIDA', 3, 31)):
             with self.subTest(tipo=tipo):
                 self.abrir_movimiento(stock.producto.sku, tipo, cantidad)
                 self.espera.until(EC.text_to_be_present_in_element((By.ID, 'movResumenConfirmacion'), f'{saldo} unidades'))
                 self.clic('confirmarMovimiento')
                 self.espera.until(EC.invisibility_of_element_located((By.ID, 'modalAccionMovimiento')))
-                self.espera.until(EC.text_to_be_present_in_element((By.ID, 'listaMovimientos'), f'{signo}{cantidad}'))
+                resumen = f'{tipo.capitalize()} · {cantidad} unid.'
+                self.espera.until(lambda navegador: any(
+                    fila.get_property('textContent') == resumen
+                    for fila in navegador.find_elements(By.CSS_SELECTOR, '#listaMovimientos .ss-mov-operation')
+                ))
                 stock.refresh_from_db()
                 self.assertEqual(stock.cantidad_total, saldo)
                 self.pausa_demostracion()
@@ -150,6 +172,39 @@ class SmartStockSeleniumTests(StaticLiveServerTestCase):
             producto=stock.producto, movimiento__usuario=usuario, movimiento__bodega=stock.bodega,
         ).order_by('pk').values_list('movimiento__tipo__nombre', 'cantidad')
         self.assertEqual(list(movimientos), [('ENTRADA', 24), ('SALIDA', 3)])
+
+    def test_recepciones_con_costos_y_salida_fifo_se_muestran_en_el_historial(self):
+        from apps.productos.models import DetalleLote, Lote
+        producto = Producto.objects.create(sku='FIFO-WEB', nombre='Producto FIFO')
+        Bodega.objects.create(nombre='Bodega Central', direccion='Prueba')
+        self.iniciar_sesion('operador')
+        self.esperar_modulo('/movimientos/')
+        for referencia, costo in (('Recepción antigua', '100'), ('Recepción nueva', '200')):
+            self.abrir_movimiento(producto.sku, 'ENTRADA', 5)
+            self.navegador.find_element(By.ID, 'movReferenciaLote').send_keys(referencia)
+            self.navegador.find_element(By.ID, 'movCostoUnitario').send_keys(costo)
+            self.clic('confirmarMovimiento')
+            self.espera.until(EC.invisibility_of_element_located((By.ID, 'modalAccionMovimiento')))
+        self.abrir_movimiento(producto.sku, 'SALIDA', 7)
+        self.assertTrue(self.navegador.find_element(By.ID, 'movAyudaFifo').is_displayed())
+        self.clic('confirmarMovimiento')
+        self.espera.until(EC.invisibility_of_element_located((By.ID, 'modalAccionMovimiento')))
+        self.espera.until(lambda _: StockBodega.objects.get(producto=producto).cantidad_total == 3)
+        lotes = list(Lote.objects.filter(producto=producto).order_by('pk'))
+        consumidos = DetalleLote.objects.filter(detalle_movimiento__movimiento__tipo__nombre='SALIDA').order_by('lote_id')
+        self.assertEqual(list(consumidos.values_list('lote_id', 'cantidad')), [(lotes[0].pk, 5), (lotes[1].pk, 2)])
+        self.espera.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '#listaMovimientos button[data-detalle]'))).click()
+        self.espera.until(EC.text_to_be_present_in_element((By.ID, 'detalleMovLotes'), 'Recepción antigua'))
+        self.assertIn('Recepción nueva', self.navegador.find_element(By.ID, 'detalleMovLotes').text)
+        self.navegador.set_window_size(390, 844)
+        self.navegador.get(self.live_server_url + '/productos/')
+        self.esperar_modulo('/productos/')
+        self.espera.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-accion="detalle"]'))).click()
+        self.clic('verLotesProducto')
+        self.espera.until(EC.text_to_be_present_in_element((By.ID, 'filasLotesProducto'), 'Recepción antigua'))
+        posicion = self.navegador.execute_script("const r = document.getElementById('verLotesProducto').getBoundingClientRect(); return [r.top, r.bottom, innerHeight];")
+        self.assertGreaterEqual(posicion[0], 0)
+        self.assertLessEqual(posicion[1], posicion[2])
 
     def test_salida_sin_stock_suficiente_no_se_puede_confirmar(self):
         stock = self.preparar_stock()

@@ -1,18 +1,13 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Reportes de inventario - SmartStock{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'css/reportes.css' %}?v=1">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/reportes.css' %}?v=2">{% endblock %}
 {% block content %}
 <div class="d-flex ss-app-layout" style="min-height: 100vh;">
     <!-- SIDEBAR CORPORATIVA -->
     <div id="ss-navigation" role="navigation" aria-label="Menú principal" class="bg-sidebar d-flex flex-column flex-shrink-0 p-3 ss-sidebar" style="width: 250px;">
         <button type="button" class="ss-sidebar-close" aria-label="Cerrar menú"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <a href="/" data-ss-inicio aria-label="Ir al inicio de SmartStock" class="d-flex align-items-center mb-4 text-decoration-none px-2 mt-2">
-            <div class="bg-primary-soft rounded p-2 me-2 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
-                <img src="{% static 'branding/smartstock-mark.png' %}" alt="Logo SmartStock" class="ss-brand-logo" width="28" height="28">
-            </div>
-            <span class="fs-5 fw-bold" style="color: #0f172a; letter-spacing: -0.02em;">SmartStock</span>
-        </a>
+        {% include "componentes/marca_aplicacion.html" %}
 
         <ul class="nav nav-pills flex-column ss-sidebar-links mb-2">
             <div class="text-sidebar-muted">Visión General</div>
@@ -87,10 +82,19 @@
                 <div class="ss-report-product" id="grupoProductoKardex" hidden>
                     <div class="ss-report-product-fields">
                         <div><label for="buscarProductoReporte" class="form-label">Buscar producto para el Kardex</label><input type="search" id="buscarProductoReporte" class="form-control" maxlength="200" placeholder="Nombre o SKU"></div>
-                        <div><label for="productoReporte" class="form-label">Producto</label><select id="productoReporte" class="form-select" disabled><option value="">Selecciona un producto</option></select></div>
+                        <div>
+                            <label for="productoReporte" class="form-label">Producto</label>
+                            <select id="productoReporte" class="form-select" aria-describedby="estadoProductosReporte" disabled>
+                                <option value="">Selecciona un producto</option>
+                            </select>
+                            <div class="ss-report-product-pages" role="group" aria-label="Páginas del selector de productos">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="productosReporteAnterior" aria-controls="productoReporte" disabled>Anterior</button>
+                                <span id="estadoProductosReporte" class="small" role="status"></span>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="productosReporteSiguiente" aria-controls="productoReporte" disabled>Siguiente</button>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="reintentarProductosReporte" hidden>Reintentar productos</button>
+                        </div>
                     </div>
-                    <div class="ss-report-product-pages"><button type="button" class="btn btn-sm btn-outline-secondary" id="productosReporteAnterior" disabled>Anterior</button><span id="estadoProductosReporte" class="small" role="status"></span><button type="button" class="btn btn-sm btn-outline-secondary" id="productosReporteSiguiente" disabled>Siguiente</button></div>
-                    <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="reintentarProductosReporte" hidden>Reintentar productos</button>
                 </div>
                 <div class="d-flex align-items-end gap-2"><button type="submit" class="btn btn-primary">Actualizar reporte</button><button type="button" class="btn btn-outline-secondary" id="limpiarReporte">Limpiar filtros</button></div>
                 <p id="ayudaFechasReporte" class="small text-muted mb-0 ss-report-product">Las existencias y el stock crítico muestran el estado actual.</p>
@@ -106,4 +110,4 @@
     </main>
 </div>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'js/reportes.js' %}?v=sesion-1" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/reportes.js' %}?v=carga-1" defer></script>{% endblock %}

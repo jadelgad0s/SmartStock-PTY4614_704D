@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
     const el = id => document.getElementById(id);
+    const conCarga = window.SmartStockCarga || ((_, tarea) => tarea());
     const headers = {Authorization: 'Bearer ' + token};
     const escritorio = () => window.matchMedia('(min-width: 992px)').matches;
     const modal = id => bootstrap.Modal.getOrCreateInstance(el(id));
@@ -68,7 +69,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     function mensajeTabla(texto) {
         const fila = nodo('tr');
         const celda = nodo('td', 'text-center text-muted py-4', texto);
-        celda.colSpan = 6;
+        celda.colSpan = 5;
         fila.appendChild(celda);
         tabla.replaceChildren(fila);
     }
@@ -86,12 +87,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         fecha.append(nodo('span', '', partes[0] || ''), nodo('span', 'ss-mov-date-time', partes[1] || ''));
         const tipo = nodo('td', 'ss-mov-type');
         const entrada = mov.tipo === 'ENTRADA';
-        tipo.appendChild(nodo('span', 'badge rounded-pill ' + (entrada ? 'badge-soft-success' : 'badge-soft-danger'), entrada ? 'Entrada' : 'Salida'));
+        const resumen = nodo('span', 'ss-mov-operation');
+        resumen.append(
+            nodo('span', 'badge rounded-pill ' + (entrada ? 'badge-soft-success' : 'badge-soft-danger'), entrada ? 'Entrada' : 'Salida'),
+            nodo('span', 'ss-mov-quantity', ' · ' + Number(mov.cantidad).toLocaleString('es-CL') + ' unid.'),
+        );
+        tipo.append(resumen);
         const producto = nodo('td', 'ss-mov-product');
         producto.append(nodo('strong', '', mov.producto), nodo('span', 'ss-mov-sku', 'SKU: ' + mov.sku));
         producto.append(nodo('span', 'ss-mov-sku', mov.bodega));
-        const cantidad = nodo('td', 'ss-mov-quantity ' + (entrada ? 'text-success' : 'text-danger'));
-        cantidad.append(nodo('span', '', (entrada ? '+' : '−') + mov.cantidad), nodo('span', 'ss-mov-units', ' unid.'));
         const operador = nodo('td', 'ss-mov-user', mov.usuario);
         const acciones = nodo('td', 'ss-mov-actions');
         const boton = nodo('button', 'btn btn-sm btn-outline-secondary', 'Ver detalle');
@@ -99,7 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         boton.dataset.detalle = String(mov.id);
         boton.setAttribute('aria-label', 'Ver detalle del movimiento ' + mov.movimiento_id + ' de ' + mov.producto);
         acciones.appendChild(boton);
-        fila.append(fecha, tipo, producto, cantidad, operador, acciones);
+        fila.append(fecha, tipo, producto, operador, acciones);
         return fila;
     }
     function renderizarPaginacion(totalPaginas) {
@@ -234,11 +238,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             const campos = {
                 detalleMovId: '#' + mov.movimiento_id, detalleMovProducto: mov.producto,
                 detalleMovSku: mov.sku, detalleMovTipo: mov.tipo === 'ENTRADA' ? 'Entrada' : 'Salida',
-                detalleMovCantidad: (mov.tipo === 'ENTRADA' ? '+' : '−') + mov.cantidad + ' unidades',
+                detalleMovCantidad: Number(mov.cantidad).toLocaleString('es-CL') + ' unid.',
                 detalleMovFecha: mov.fecha, detalleMovUsuario: mov.usuario, detalleMovBodega: mov.bodega,
                 detalleMovReferencia: mov.documento_referencia || 'Sin referencia u observación.',
             };
             Object.entries(campos).forEach(([id, texto]) => { el(id).textContent = texto; });
+            window.SmartStockLotes?.mostrar(el('detalleMovLotes'), mov.lotes);
             el('estadoDetalleMovimiento').textContent = '';
             el('datosDetalleMovimiento').classList.remove('d-none');
         } catch (error) {
@@ -269,6 +274,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     function actualizarConfirmacion() {
         const salida = el('movTipo').value === 'SALIDA';
+        el('movDatosLote').hidden = salida;
+        el('movDatosLote').disabled = salida || guardando || registroConfirmado;
+        el('movAyudaFifo').hidden = !salida;
         el('movEtiquetaBodega').textContent = salida ? 'Bodega de salida' : 'Bodega de recepción';
         el('movAyudaBodega').textContent = salida ? 'Las unidades se descontarán de esta bodega.' : 'Las unidades ingresarán a esta bodega.';
         el('movBodega').disabled = guardando || registroConfirmado || !bodegasListas;
@@ -330,6 +338,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (solicitud === solicitudStock) { consultandoStock = false; actualizarConfirmacion(); }
         }
     }
+    let solicitudMovimiento;
     function mostrarProducto(producto) {
         ++solicitudStock;
         productoActual = producto;
@@ -343,6 +352,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         el('movCantidad').value = '1';
         el('movTipo').value = 'ENTRADA';
         el('movObservacion').value = '';
+        el('movReferenciaLote').value = '';
+        el('movCostoUnitario').value = '';
+        solicitudMovimiento = crypto.randomUUID();
         mostrarMensaje('movErrorRegistro', '');
         actualizarConfirmacion();
         modalAccion.show();
@@ -426,19 +438,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         evento.preventDefault();
         if (guardando || registroConfirmado || !el('modalAccionMovimiento').classList.contains('show') || !actualizarConfirmacion() || !el('formRegistrarMovimiento').reportValidity()) return;
         const payload = {
+            solicitud_id: solicitudMovimiento,
             producto_id: productoActual.id,
             bodega_id: Number(el('movBodega').value),
             tipo_movimiento: el('movTipo').value,
             cantidad: Number(el('movCantidad').value),
             observacion: el('movObservacion').value.trim(),
         };
+        if (payload.tipo_movimiento === 'ENTRADA') {
+            payload.referencia_lote = el('movReferenciaLote').value.trim();
+            if (el('movCostoUnitario').value !== '') payload.costo_unitario = el('movCostoUnitario').value;
+        }
         guardando = true;
         bloquearFormulario(true);
         mostrarMensaje('movErrorRegistro', '');
         try {
-            const json = await leerRespuesta(await fetch('/api/v1/productos/registrar-movimiento/', {
+            const json = await conCarga('Registrando movimiento…', async () => leerRespuesta(await fetch('/api/v1/productos/registrar-movimiento/', {
                 method: 'POST', headers: {...headers, 'Content-Type': 'application/json'}, body: JSON.stringify(payload),
-            }));
+            })));
             productoActual.stock_disponible = json.data.stock_restante;
             registroConfirmado = true;
             guardando = false;
@@ -490,8 +507,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         cargarHistorial();
     });
     el('reintentarBodegasMovimiento').addEventListener('click', cargarBodegas);
-    cargarHistorial();
-    cargarBodegas();
+    conCarga('Cargando movimientos…', () => Promise.all([cargarHistorial(), cargarBodegas()]));
     devolverFocoEscaner();
 });
 

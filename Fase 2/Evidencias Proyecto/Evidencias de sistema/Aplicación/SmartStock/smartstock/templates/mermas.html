@@ -8,12 +8,7 @@
     <!-- SIDEBAR -->
     <div id="ss-navigation" role="navigation" aria-label="Menú principal" class="bg-sidebar d-flex flex-column flex-shrink-0 p-3 ss-sidebar" style="width: 250px;">
         <button type="button" class="ss-sidebar-close" aria-label="Cerrar menú"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <a href="/" data-ss-inicio aria-label="Ir al inicio de SmartStock" class="d-flex align-items-center mb-4 text-decoration-none px-2 mt-2">
-            <div class="bg-primary-soft rounded p-2 me-2 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-                <img src="{% static 'branding/smartstock-mark.png' %}" alt="Logo SmartStock" class="ss-brand-logo" width="28" height="28">
-            </div>
-            <span class="fs-5 fw-bold" style="color: #0f172a; letter-spacing: -0.02em;">SmartStock</span>
-        </a>
+        {% include "componentes/marca_aplicacion.html" %}
         
         <ul class="nav nav-pills flex-column ss-sidebar-links mb-2">
             <div class="text-sidebar-muted">Visión General</div>
@@ -153,6 +148,15 @@
                         </div>
                         <p class="small text-muted mt-2 mb-0" id="mermaStockDisponible" role="status">Selecciona un producto para consultar el stock de la bodega elegida.</p>
                     </div>
+                    <details class="mb-3" id="opcionesLoteMerma">
+                        <summary>Elegir un lote para esta merma</summary>
+                        <p class="form-text">Puedes identificar el lote dañado. La opción automática descuenta los lotes más antiguos mediante FIFO.</p>
+                        <button id="cargarLotesMerma" type="button" class="btn btn-sm btn-outline-secondary mb-2">Consultar lotes del producto</button>
+                        <label for="mermaLote" class="form-label">Lote a descontar</label>
+                        <select id="mermaLote" class="form-select"><option value="">Automático por FIFO</option></select>
+                        <p id="estadoLotesMerma" class="small text-muted" role="status"></p>
+                        <button id="masLotesMerma" type="button" class="btn btn-sm btn-outline-secondary" hidden>Cargar más lotes</button>
+                    </details>
                     <div class="row mb-3">
                         <div class="col-12 col-sm-6">
                             <label class="form-label fw-medium small text-muted" for="mermaCantidad">Cantidad a dar de baja</label>
@@ -205,6 +209,7 @@
                     <dt>Responsable</dt><dd id="detalleMermaResponsable"></dd>
                     <dt>Bodega</dt><dd id="detalleMermaBodega"></dd>
                     <dt>Estado</dt><dd id="detalleMermaEstado"></dd>
+                    <dt>Lotes descontados</dt><dd id="detalleMermaLotes" class="table-responsive"></dd>
                 </dl>
             </div>
             <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div>
@@ -214,6 +219,6 @@
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'js/mermas.js' %}?v=sesion-1" defer></script>
+<script src="{% static 'js/mermas.js' %}?v=fifo-1" defer></script>
 {% endblock %}
 

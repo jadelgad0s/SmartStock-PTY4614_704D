@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const administrador = rol === 'administrador' || usuario.is_superuser === true;
     if (!window.SmartStockNavegacion && !administrador && rol === 'operador') { window.location.href = '/movimientos/'; return; }
     const el = id => document.getElementById(id);
+    const conCarga = window.SmartStockCarga || ((_, tarea) => tarea());
     if (!window.SmartStockNavegacion && !administrador) ['menu-auditoria', 'menu-usuarios', 'menu-config', 'menu-sistema-title'].forEach(id => {
         if (el(id)) el(id).hidden = true;
     });
@@ -38,6 +39,47 @@ document.addEventListener('DOMContentLoaded', async () => {
     let cargandoProductos = false;
     let productos = new Map();
     let producto = null;
+    let versionLotes = 0, paginaLotes = 1;
+    const lotesMerma = new Map();
+    function reiniciarLotes() {
+        ++versionLotes;
+        paginaLotes = 1;
+        lotesMerma.clear();
+        el('mermaLote').replaceChildren(new Option('Automático por FIFO', ''));
+        el('estadoLotesMerma').textContent = '';
+        el('masLotesMerma').hidden = true;
+        el('cargarLotesMerma').disabled = false;
+    }
+    async function cargarLotes(anexar = false) {
+        if (!producto || esperando) return;
+        if (!anexar) reiniciarLotes();
+        const version = ++versionLotes;
+        const parametros = new URLSearchParams({producto_id: producto.id, bodega: el('mermaBodega').value, page: paginaLotes});
+        el('cargarLotesMerma').disabled = true;
+        el('masLotesMerma').disabled = true;
+        el('estadoLotesMerma').textContent = 'Cargando lotes…';
+        try {
+            const datos = await consultar('/api/v1/productos/mermas/lotes/?' + parametros);
+            if (version !== versionLotes) return;
+            for (const lote of datos.results) {
+                lotesMerma.set(String(lote.lote_id), lote);
+                el('mermaLote').append(new Option(lote.codigo + (lote.referencia ? ' · ' + lote.referencia : '') + ' · ' + lote.cantidad + ' unid.', String(lote.lote_id)));
+            }
+            el('estadoLotesMerma').textContent = datos.count + ' lotes con unidades disponibles.';
+            el('masLotesMerma').hidden = paginaLotes * 25 >= datos.count;
+            paginaLotes += 1;
+        } catch (error) {
+            if (version === versionLotes) el('estadoLotesMerma').textContent = error.message;
+        } finally {
+            if (version === versionLotes) {
+                el('cargarLotesMerma').disabled = false;
+                el('masLotesMerma').disabled = false;
+            }
+        }
+    }
+    el('cargarLotesMerma').addEventListener('click', () => cargarLotes());
+    el('masLotesMerma').addEventListener('click', () => cargarLotes(true));
+    el('mermaLote').addEventListener('change', actualizarResumen);
     let esperando = false;
     let registrado = false;
     let origenDetalle = null;
@@ -233,6 +275,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 Motivo: m.motivo, Observacion: m.observacion || 'Sin observación.', Fecha: m.fecha,
                 Responsable: m.responsable, Bodega: m.bodega, Estado: m.estado};
             Object.entries(datos).forEach(([id, texto]) => { el('detalleMerma' + id).textContent = texto; });
+            window.SmartStockLotes?.mostrar(el('detalleMermaLotes'), json.data.lotes);
             el('datosDetalleMerma').classList.remove('d-none');
             el('estadoDetalleMerma').textContent = '';
         } catch (error) {
@@ -248,12 +291,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         const cantidad = Number(el('mermaCantidad').value);
         const valida = Number.isInteger(cantidad) && cantidad > 0 && cantidad <= 2147483647;
         const disponible = producto ? Number(producto.stock_disponible) : 0;
-        const suficiente = producto && valida && cantidad <= disponible;
+        const loteElegido = lotesMerma.get(el('mermaLote').value);
+        const suficiente = producto && valida && cantidad <= disponible && (!el('mermaLote').value || loteElegido && cantidad <= loteElegido.cantidad);
         el('mermaStockDisponible').textContent = producto ?
             'Disponible en ' + producto.bodega + ': ' + disponible + ' unidades.' :
             'Selecciona un producto para consultar el stock de la bodega elegida.';
         const texto = !producto ? 'Selecciona un producto e indica la cantidad a descontar.' :
             !valida ? 'Ingresa una cantidad entera mayor que cero.' :
+            loteElegido && cantidad > loteElegido.cantidad ? 'El lote seleccionado solo tiene ' + loteElegido.cantidad + ' unidades disponibles.' :
             !suficiente ? 'Stock insuficiente: solicitas ' + cantidad + ' y hay ' + disponible + ' unidades disponibles.' :
             'Se descontarán ' + cantidad + ' unidades de ' + producto.nombre + '. Stock disponible en ' + producto.bodega +
                 ': ' + disponible + '. Stock restante estimado: ' + (disponible - cantidad) + ' unidades.';
@@ -262,10 +307,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         el('mermaResumenConfirmacion').classList.toggle('alert-info', !producto || Boolean(suficiente));
         const completa = bodegasListas && el('mermaBodega').value && suficiente && el('mermaMotivo').value && el('mermaObservacion').value.trim();
         el('btnGuardarMerma').disabled = esperando || registrado || cargandoProductos || !completa;
-        el('btnGuardarMerma').textContent = esperando ? 'Registrando merma...' : registrado ? 'Merma registrada' : 'Confirmar merma';
+        el('btnGuardarMerma').textContent = esperando ? 'Registrando merma…' : 'Confirmar merma';
         return Boolean(completa);
     }
     function prepararProductos() {
+        reiniciarLotes();
         cargandoProductos = true;
         producto = null;
         productos.clear();
@@ -328,6 +374,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         temporizadorProductos = setTimeout(() => cargarProductos(), 300);
     });
     select.addEventListener('change', () => {
+        reiniciarLotes();
         producto = productos.get(select.value) || null;
         aviso('errorNuevaMerma', '');
         actualizarResumen();
@@ -359,6 +406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     modalEl.addEventListener('hide.bs.modal', evento => { if (esperando) evento.preventDefault(); });
     modalEl.addEventListener('hidden.bs.modal', () => {
+        reiniciarLotes();
         ++versionProductos;
         clearTimeout(temporizadorProductos);
     });
@@ -376,13 +424,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (esperando || registrado || cargandoProductos || !modalEl.classList.contains('show') || !actualizarResumen() || !formulario.reportValidity()) return;
         const payload = {producto_id: Number(select.value), bodega_id: producto.bodega_id, cantidad: Number(el('mermaCantidad').value),
             motivo: el('mermaMotivo').value, observacion: el('mermaObservacion').value.trim()};
+        if (el('mermaLote').value) payload.lote_id = Number(el('mermaLote').value);
         esperando = true;
         bloquearFormulario(true);
         aviso('errorNuevaMerma', '');
         try {
-            const json = await consultar('/api/v1/productos/mermas/', {
+            const json = await conCarga('Registrando merma…', () => consultar('/api/v1/productos/mermas/', {
                 method: 'POST', headers: {...headers, 'Content-Type': 'application/json'}, body: JSON.stringify(payload),
-            });
+            }));
             producto.stock_disponible = json.data.stock_restante;
             registrado = true;
             esperando = false;
@@ -414,18 +463,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             const filtro = el('bodegaHistorialMermas'), anterior = bodegaInicial || filtro.value;
             filtro.replaceChildren(new Option('Todas', ''), ...d.bodegas_historial.map(b => new Option((b.etiqueta || b.nombre) + (b.activa === false ? ' (inactiva)' : ''), String(b.id))));
             filtro.value = d.bodegas_historial.some(b => String(b.id) === anterior) ? anterior : '';
-            if (bodegaInicial) {
-                bodegaInicial = null;
-                cargarHistorial();
-            }
             bodegasListas = bodegas.length > 0 && d.operar?.merma !== false;
             el('btnNuevaMerma').disabled = !bodegasListas;
             el('estadoBodegasMermas').textContent = !bodegas.length ? 'Crea o reactiva una bodega en Bodegas para registrar mermas.' : d.operar?.merma === false ? 'No tienes permiso para registrar mermas.' : '';
+            if (bodegaInicial) {
+                bodegaInicial = null;
+                return cargarHistorial();
+            }
         } catch (error) { el('estadoBodegasMermas').textContent = error.message; el('reintentarBodegasMermas').hidden = false; }
     }
     el('mermaBodega').addEventListener('change', () => { paginaProductos = 1; producto = null; cargarProductos(); });
     el('reintentarBodegasMermas').addEventListener('click', cargarBodegas);
-    if (!bodegaInicial) cargarHistorial();
-    cargarBodegas();
+    conCarga('Cargando mermas…', () => Promise.all([!bodegaInicial && cargarHistorial(), cargarBodegas()]));
 });
 
