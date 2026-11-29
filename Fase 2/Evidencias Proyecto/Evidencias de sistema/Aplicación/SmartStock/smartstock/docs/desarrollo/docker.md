@@ -108,7 +108,7 @@ Las bases locales se llaman `smartstock_central`, `ferreteria_la_fragua` y `repu
 
 ## Verificación
 
-El flujo [Docker SmartStock académico](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/actions/workflows/docker-smartstock.yml), definido en `.github/workflows/docker-smartstock.yml` de la raíz académica, ejecuta sus comandos desde `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Valida el archivo Compose, construye la imagen, inicia ambos servicios y comprueba los accesos a la central y a las empresas. También registra productos con el mismo SKU en ambas bases, comprueba el rechazo de tokens cruzados y sube imágenes diferentes con el mismo nombre. Finalmente recrea los contenedores con sus volúmenes y verifica la persistencia.
+El flujo [Docker SmartStock académico](../../.github/workflows/docker-smartstock.yml) se conserva como referencia dentro de la aplicación en Fase 2. Sus comandos están preparados para ejecutarse desde `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. La raíz académica contiene únicamente las tres fases y el README, por lo que GitHub Actions no ejecuta este flujo automáticamente. Valida el archivo Compose, construye la imagen, inicia ambos servicios y comprueba los accesos a la central y a las empresas. También registra productos con el mismo SKU en ambas bases, comprueba el rechazo de tokens cruzados y sube imágenes diferentes con el mismo nombre. Finalmente recrea los contenedores con sus volúmenes y verifica la persistencia.
 
 La preparación repetible también se comprueba con bases desechables mediante `esquema_multiempresa.pruebas_docker`.
 

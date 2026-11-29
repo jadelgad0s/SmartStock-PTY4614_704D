@@ -11,7 +11,7 @@ Repositorio académico del equipo SmartStock, Ingeniería en Informática, Duoc 
 | Instalación con Docker | [Guía Docker](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/docker.md) |
 | Configuración privada y dependencias | [Un único .env y requirements.txt](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/configuracion.md) |
 | Arquitectura, módulos y pruebas | [Documentación técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md) |
-| Comprobación de Docker | [GitHub Actions](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/actions/workflows/docker-smartstock.yml) |
+| Referencia de la comprobación de Docker | [Flujo conservado en Fase 2](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/.github/workflows/docker-smartstock.yml) |
 
 La aplicación se encuentra en `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Esa carpeta contiene `manage.py`, `Dockerfile`, `docker-compose.yml`, `.env.example` y `requirements.txt`.
 
@@ -66,9 +66,9 @@ Las evidencias previas se conservan como antecedentes. Para ejecutar la versión
 
 ## Código, verificación y despliegue
 
-La aplicación se incorporó desde `https://github.com/jadelgad0s/SmartStock-multiempresa` en la revisión `d32059041a47395dfba1a66aa8d774a1ba07903e`. Este repositorio reúne el código y las evidencias académicas. Su flujo `.github/workflows/docker-smartstock.yml` construye y prueba Docker desde la ruta anidada, incluidos el aislamiento de empresas, las imágenes y la persistencia tras reiniciar.
+La aplicación se incorporó desde `https://github.com/jadelgad0s/SmartStock-multiempresa` en la revisión `d32059041a47395dfba1a66aa8d774a1ba07903e`. Este repositorio reúne el código y las evidencias académicas. El flujo `docker-smartstock.yml` se conserva como referencia dentro de `.github/workflows` de la aplicación en Fase 2. Documenta la construcción y las comprobaciones de Docker desde la ruta anidada, incluidos el aislamiento de empresas, las imágenes y la persistencia tras reiniciar.
 
-Los flujos originales de PostgreSQL, Selenium y Windows se conservan junto a la aplicación como referencia. GitHub ejecuta los workflows ubicados en `.github/workflows` de la raíz del repositorio; consulta la guía de pruebas para ejecutar las demás suites.
+La raíz académica contiene únicamente `Fase 1`, `Fase 2`, `Fase 3` y `README.md`. Todos los workflows se conservan junto a la aplicación como referencia. GitHub Actions requiere `.github/workflows` en la raíz para activarlos, por lo que este repositorio no ejecuta pruebas automáticas. Consulta las guías de Docker y de pruebas para realizar las comprobaciones localmente.
 
 El sitio público y este clon son entornos independientes. La plantilla de Render incluida en la aplicación indica el repositorio académico y su `rootDir`; aplicarla al servicio requiere un cambio explícito de despliegue. Actualizar estos archivos no cambia por sí solo el origen del sitio publicado.
 
