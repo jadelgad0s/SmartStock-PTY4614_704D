@@ -17,7 +17,7 @@ def es_administrador(usuario):
 
 
 def puede_acceder_admin(usuario):
-    return es_administrador(usuario) and usuario.is_staff
+    return cuenta_habilitada(usuario) and usuario.is_superuser and usuario.is_staff
 
 
 def puede_supervisar_bodega(usuario):
@@ -63,6 +63,19 @@ def modulos_usuario(usuario):
         rutas.append(INICIO_BODEGA)
     if admin:
         rutas.extend([DASHBOARD, '/auditoria/', '/usuarios/', '/alertas-sms/'])
+        from apps.core.empresa import empresa_actual
+        if empresa_actual() is not None:
+            rutas.append('/soporte/')
     if puede_acceder_admin(usuario):
         rutas.append('/admin/')
     return rutas
+
+
+def datos_navegacion(usuario, modulos=None):
+    modulos = modulos_usuario(usuario) if modulos is None else modulos
+    return {'inicio': inicio_usuario(usuario, modulos), 'modulos': modulos,
+            'usuario': {'id': usuario.pk, 'email': usuario.email,
+                'nombre_completo': usuario.nombre_completo,
+                'rol': usuario.rol.codigo if usuario.rol_id else None,
+                'rol_nombre': usuario.rol.nombre if usuario.rol_id else None,
+                'is_superuser': usuario.is_superuser}}

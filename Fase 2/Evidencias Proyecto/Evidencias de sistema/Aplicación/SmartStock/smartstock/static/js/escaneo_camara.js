@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dialog = document.getElementById('ssModalCamara');
   if (!dialog) return;
   const estado = document.getElementById('ssCamaraEstado');
+  const vista = document.getElementById('ssLectorCamara');
   let lector = null;
   let apertura = null;
   let cierre = null;
@@ -109,13 +110,25 @@ document.addEventListener('DOMContentLoaded', () => {
         verbose: false,
       });
       lector = actual;
+      // La biblioteca dimensiona el lienzo de lectura con el ancho de la vista.
+      // Conserva más píxeles para decodificar sin agrandar el visor en pantallas estrechas.
+      const anchoVisible = vista?.parentElement?.clientWidth || 0;
+      const anchoLectura = 720;
+      const escala = anchoVisible > 0 && window.CSS?.supports?.('zoom', '0.5')
+        ? Math.min(1, anchoVisible / anchoLectura)
+        : 1;
+      if (vista) {
+        vista.style.minWidth = escala < 1 ? anchoLectura + 'px' : '';
+        vista.style.zoom = escala < 1 ? String(escala) : '';
+      }
+      const altoMaximo = Math.min(220, window.innerHeight * 0.38) / escala;
       const opciones = {
         fps: 10,
         qrbox: (ancho, alto) => {
-          const anchoMarco = Math.floor(ancho * 0.78);
+          const anchoMarco = Math.floor(ancho * 0.86);
           return {
             width: anchoMarco,
-            height: Math.min(Math.floor(anchoMarco * 0.55), Math.floor(alto * 0.78), 145),
+            height: Math.floor(Math.min(anchoMarco * 0.82, alto * 0.78, altoMaximo)),
           };
         },
       };

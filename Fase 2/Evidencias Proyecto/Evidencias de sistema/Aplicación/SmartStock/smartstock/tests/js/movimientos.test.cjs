@@ -77,6 +77,39 @@ async function pantalla(t, opcionesIniciales = true) {
     return {w, el, avisos, campo, enviar, responder, requests, debounce, escanear, abrirProducto, modales};
 }
 
+test('la entrada envía lote y costo y conserva la misma solicitud al reintentar', async t => {
+    const c = await pantalla(t);
+    await c.responder(0, datos());
+    await c.abrirProducto();
+    c.campo('movReferenciaLote', 'Recepción A');
+    c.campo('movCostoUnitario', '10.25');
+    c.campo('movCantidad', '4');
+    c.enviar('formRegistrarMovimiento');
+    const primera = c.requests.at(-1);
+    const payload = JSON.parse(primera.options.body);
+    assert.equal(payload.referencia_lote, 'Recepción A');
+    assert.equal(payload.costo_unitario, '10.25');
+    assert.match(payload.solicitud_id, /^[0-9a-f-]{36}$/);
+    primera.reject(new Error('Conexión interrumpida'));
+    await tick();
+    c.enviar('formRegistrarMovimiento');
+    assert.equal(c.requests.at(-1).options.body, primera.options.body);
+});
+
+test('cambiar a salida oculta y excluye los datos de recepción', async t => {
+    const c = await pantalla(t);
+    await c.responder(0, datos());
+    await c.abrirProducto();
+    c.campo('movCostoUnitario', '10');
+    c.campo('movTipo', 'SALIDA', 'change');
+    assert.equal(c.el('movDatosLote').hidden, true);
+    assert.equal(c.el('movAyudaFifo').hidden, false);
+    c.enviar('formRegistrarMovimiento');
+    const payload = JSON.parse(c.requests.at(-1).options.body);
+    assert.equal(payload.costo_unitario, undefined);
+    assert.equal(payload.referencia_lote, undefined);
+});
+
 test('historial paginado conserva búsqueda, tipo y fechas al navegar', async t => {
     const c = await pantalla(t);
     await c.responder(0, datos());
@@ -135,15 +168,18 @@ test('página eliminada recupera last y termina si el servidor sigue respondiend
     assert.equal(c.el('listaMovimientos').getAttribute('aria-busy'), 'false');
 });
 
-test('los nombres del historial se insertan como texto y el detalle muestra datos del servidor', async t => {
+test('el historial muestra el tipo y las unidades sin signo, con nombres insertados como texto', async t => {
     const c = await pantalla(t);
-    const mov = {...movimiento(), producto: '<img src=x onerror=alert(1)>'};
-    await c.responder(0, {count: 1, results: [mov]});
+    const mov = {...movimiento(), tipo: 'SALIDA', cantidad: 5, producto: '<img src=x onerror=alert(1)>'};
+    await c.responder(0, {count: 2, results: [mov, movimiento(2)]});
     assert.equal(c.el('listaMovimientos').querySelector('img'), null);
+    assert.deepEqual([...c.el('listaMovimientos').querySelectorAll('.ss-mov-operation')].map(el => el.textContent),
+        ['Salida · 5 unid.', 'Entrada · 24 unid.']);
     c.el('listaMovimientos').querySelector('button[data-detalle]').click();
     assert.equal(c.requests[1].url.pathname, '/api/v1/productos/movimientos/1/');
     await c.responder(1, {data: mov});
     assert.equal(c.el('detalleMovProducto').textContent, mov.producto);
+    assert.equal(c.el('detalleMovCantidad').textContent, '5 unid.');
     assert.equal(c.el('detalleMovReferencia').textContent, 'Guía 123');
 });
 

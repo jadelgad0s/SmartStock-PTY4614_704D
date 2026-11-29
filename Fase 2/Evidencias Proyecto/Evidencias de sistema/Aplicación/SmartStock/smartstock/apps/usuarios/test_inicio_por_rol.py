@@ -45,6 +45,35 @@ class InicioPorRolTests(TestCase):
         cliente.credentials(HTTP_AUTHORIZATION='Bearer ' + sesion['access'])
         return cliente, sesion
 
+    def test_seed_crea_un_administrador_de_negocio_con_clave_usable(self):
+        salida = StringIO()
+        call_command('seed', stdout=salida, no_color=True)
+        cuenta = Usuario.objects.get(email='admin@smartstock.cl')
+        self.assertEqual(cuenta.rol.codigo, 'administrador')
+        self.assertFalse(cuenta.is_staff)
+        self.assertFalse(cuenta.is_superuser)
+        linea_clave = next(linea for linea in salida.getvalue().splitlines() if linea.strip().startswith('Password:'))
+        clave = linea_clave.split(':', 1)[1].strip()
+        self.assertTrue(cuenta.check_password(clave))
+
+        segunda_salida = StringIO()
+        call_command('seed', stdout=segunda_salida)
+        cuenta.refresh_from_db()
+        self.assertTrue(cuenta.check_password(clave))
+        self.assertNotIn('Password:', segunda_salida.getvalue())
+
+    def test_seed_conserva_una_cuenta_tecnica_preexistente(self):
+        tecnico = Usuario.objects.create_superuser(email='admin@smartstock.cl', password=CLAVE)
+        salida = StringIO()
+        call_command('seed', stdout=salida)
+        tecnico.refresh_from_db()
+        self.assertTrue(tecnico.is_superuser)
+        self.assertTrue(tecnico.is_staff)
+        self.assertIsNone(tecnico.rol_id)
+        self.assertTrue(tecnico.check_password(CLAVE))
+        self.assertIn('privilegios técnicos', salida.getvalue())
+        self.assertNotIn('Password:', salida.getvalue())
+
     def test_urls_web_restringen_los_modulos_antes_de_renderizar(self):
         comunes = {'/productos/', '/bodegas/', '/ubicaciones/', '/movimientos/'}
         supervisor = {'/inicio-bodega/', '/transferencias/', '/mermas/', '/reportes/'}
@@ -86,24 +115,40 @@ class InicioPorRolTests(TestCase):
         self.assertEqual(cliente.post('/api/v1/auth/refresh/', {'refresh': sesion['refresh']},
                                       format='json').status_code, 401)
 
-    def test_staff_operativo_no_accede_a_django_admin(self):
+    def test_roles_de_negocio_no_acceden_a_django_admin_con_is_staff(self):
         for rol in ('operador', 'encargado_bodega', 'administrador'):
-            Usuario.objects.filter(email=f'{rol}@example.com').update(is_staff=True)
-            cliente, _ = self.iniciar(rol, web=True)
             with self.subTest(rol=rol):
-                respuesta = cliente.get('/admin/')
+                correo = f'{rol}@example.com'
+                Usuario.objects.filter(email=correo).update(is_staff=True)
+                cliente, _ = self.iniciar(rol, web=True)
+                self.assertRedirects(cliente.get('/admin/'), '/admin/login/?next=/admin/',
+                                     fetch_redirect_response=False)
                 modulos = cliente.get('/api/v1/auth/navegacion/').data['data']['modulos']
+                self.assertNotIn('/admin/', modulos)
                 if rol == 'administrador':
-                    self.assertEqual(respuesta.status_code, 200)
-                    self.assertIn('/admin/', modulos)
-                else:
-                    self.assertRedirects(respuesta, '/admin/login/?next=/admin/', fetch_redirect_response=False)
-                    self.assertNotIn('/admin/', modulos)
-                    r = APIClient().post('/admin/login/', {
-                        'username': f'{rol}@example.com', 'password': CLAVE, 'next': '/admin/',
-                    })
-                    self.assertEqual(r.status_code, 200)
-                    self.assertTrue(r.context['form'].errors)
+                    resumen = cliente.get(API + 'dashboard-resumen/')
+                    self.assertEqual(resumen.status_code, 200)
+                    self.assertFalse(resumen.data['data']['permisos']['configuracion'])
+                r = APIClient().post('/admin/login/', {
+                    'username': correo, 'password': CLAVE, 'next': '/admin/',
+                })
+                self.assertEqual(r.status_code, 200)
+                self.assertTrue(r.context['form'].errors)
+
+    def test_superusuario_tecnico_accede_a_django_admin_sin_rol_de_negocio(self):
+        correo = 'tecnico@example.com'
+        Usuario.objects.create_superuser(email=correo, password=CLAVE)
+        cliente, _ = self.iniciar('tecnico', web=True)
+        self.assertEqual(cliente.get('/admin/').status_code, 200)
+        modulos = cliente.get('/api/v1/auth/navegacion/').data['data']['modulos']
+        self.assertIn('/admin/', modulos)
+        resumen = cliente.get(API + 'dashboard-resumen/')
+        self.assertTrue(resumen.data['data']['permisos']['configuracion'])
+
+        r = APIClient().post('/admin/login/', {
+            'username': correo, 'password': CLAVE, 'next': '/admin/',
+        })
+        self.assertRedirects(r, '/admin/')
 
     def test_rol_inactivo_bloquea_token_emitido_y_sesion_web(self):
         cliente, sesion = self.iniciar('operador', web=True)
