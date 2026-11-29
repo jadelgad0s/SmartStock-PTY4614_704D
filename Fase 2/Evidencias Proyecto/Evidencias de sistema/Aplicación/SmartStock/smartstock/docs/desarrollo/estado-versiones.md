@@ -1,10 +1,12 @@
 # Estado de las versiones
 
+Esta copia académica se mantiene en [SmartStock-PTY4614_704D](https://github.com/jadelgad0s/SmartStock-PTY4614_704D) dentro de `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. El historial de publicación que sigue corresponde al repositorio de origen. La plantilla de Render se adaptó a la carpeta académica; su aplicación al servicio activo requiere un despliegue explícito.
+
 Referencia de publicación: 24 de noviembre de 2026.
 
 ## Repositorio y sitio publicado
 
-El sitio https://smartstockchile.cl/ utiliza la versión multiempresa de este repositorio desde el 24 de noviembre de 2026. El servidor del repositorio anterior, [jadelgad0s/SmartStock](https://github.com/jadelgad0s/SmartStock), se conserva como recurso de reversión.
+El sitio https://smartstockchile.cl/ utiliza la versión multiempresa del repositorio de origen desde el 24 de noviembre de 2026. El servidor del repositorio anterior, [jadelgad0s/SmartStock](https://github.com/jadelgad0s/SmartStock), se conserva como recurso de reversión.
 
 main es la referencia del código integrado. Esta consolidación reúne las mejoras funcionales recientes y conserva la organización documental. El README y las guías deben leerse junto con la rama que se esté revisando.
 
@@ -42,7 +44,7 @@ El traslado se aplicó al servicio existente `smartstock-multiempresa-pruebas`, 
 
 La comprobación pública confirmó HTTPS, `/salud/` con HTTP 200 y estado ok, la redirección de www al dominio principal y las pantallas de acceso con la marca correcta. El usuario había confirmado el acceso de ensayo desde la central. La comprobación funcional de las sesiones en los dominios definitivos se realiza con las cuentas existentes.
 
-Antes de aplicar el plan, el usuario confirmó cero dominios utilizados de dos incluidos; el plan añadió el dominio principal y un comodín para las empresas. La clave privada, las conexiones y las credenciales del bucket se conservaron. La [guía de Render](produccion-render.md) describe la configuración activa y la [guía del traslado](cambio-dominio.md) conserva el procedimiento de reversión.
+Antes de aplicar el plan, el usuario confirmó cero dominios utilizados de dos incluidos; el plan añadió el dominio principal y un comodín para las empresas. La clave privada, las conexiones y las credenciales del bucket se conservaron. La [guía de Render](produccion-render.md) describe los recursos anteriores y la plantilla académica y la [guía del traslado](cambio-dominio.md) conserva el procedimiento de reversión.
 
 El perfil esquema_multiempresa.web usa localhost y la rama de pruebas de Neon. El perfil config.settings.production corresponde al servidor anterior.
 

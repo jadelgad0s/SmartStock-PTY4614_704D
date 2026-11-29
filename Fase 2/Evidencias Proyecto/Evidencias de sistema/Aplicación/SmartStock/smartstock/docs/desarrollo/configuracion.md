@@ -2,6 +2,8 @@
 
 SmartStock utiliza un único archivo privado `.env` por instalación y un único `requirements.txt` para las dependencias Python. `.env.example` es la plantilla pública y no contiene credenciales reales.
 
+El repositorio académico es `https://github.com/jadelgad0s/SmartStock-PTY4614_704D`. La aplicación y su `.env` se encuentran en `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`, junto a `manage.py`; la raíz académica contiene las evidencias.
+
 ## Primera instalación
 
 Desde CMD, junto a `manage.py`, crea la configuración solo si todavía no existe.

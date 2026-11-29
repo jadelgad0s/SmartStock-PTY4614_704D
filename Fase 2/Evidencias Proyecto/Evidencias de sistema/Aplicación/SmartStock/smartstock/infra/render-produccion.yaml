@@ -1,4 +1,5 @@
-# Configuración activa del servicio multiempresa desde el 24 de noviembre de 2026.
+# Plantilla del servicio para el repositorio académico y su carpeta de aplicación.
+# Cambiar el origen del servicio existente requiere aplicar y revisar este ajuste.
 # El procedimiento de traslado y reversión está en docs/desarrollo/cambio-dominio.md.
 # Mantener autoSync desactivado y revisar el plan antes de aprobarlo.
 # El nombre identifica el servicio existente; no crear otro servicio con este archivo.
@@ -10,7 +11,8 @@ services:
   - type: web
     name: smartstock-multiempresa-pruebas
     runtime: python
-    repo: https://github.com/jadelgad0s/SmartStock-multiempresa
+    repo: https://github.com/jadelgad0s/SmartStock-PTY4614_704D
+    rootDir: "Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock"
     branch: main
     region: ohio
     plan: free

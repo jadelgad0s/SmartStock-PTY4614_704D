@@ -38,6 +38,6 @@ Los SMS están desactivados en el perfil local de ensayo. La demostración de ex
 
 Comprueba la rama y el commit utilizados, y consulta el [estado de las versiones](desarrollo/estado-versiones.md). Las mejoras que todavía estén en propuestas abiertas pueden no estar en main ni en el sitio publicado.
 
-Los resultados de las comprobaciones están en [GitHub Actions](https://github.com/jadelgad0s/SmartStock-multiempresa/actions). Selecciona la ejecución del commit que se revisa: hay flujos de PostgreSQL, Chrome y ejecutable de Windows. La guía de pruebas permite repetir las suites con bases desechables, sin credenciales de Neon.
+El repositorio académico ejecuta [Docker SmartStock académico](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/actions/workflows/docker-smartstock.yml) desde su carpeta de aplicación. Los flujos originales de PostgreSQL, Selenium y Windows se conservan en la subcarpeta `.github/workflows` de la aplicación como referencia; GitHub solo activa los ubicados en la raíz académica. Consulta la guía de pruebas para ejecutar las demás suites con bases desechables.
 
 Los antecedentes del proyecto original están separados en [historial](historial/README.md). Las instrucciones actuales se encuentran en el [índice de documentación](README.md).

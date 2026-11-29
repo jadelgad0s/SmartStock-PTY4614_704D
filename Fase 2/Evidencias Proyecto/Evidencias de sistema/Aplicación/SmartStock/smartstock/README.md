@@ -4,6 +4,8 @@ Proyecto académico de Ingeniería en Informática de Duoc UC para gestionar el 
 
 La versión multiempresa separa el directorio y las cuentas de SmartStock de los datos operativos de cada empresa. En producción utiliza PostgreSQL en Neon. La demostración Docker utiliza PostgreSQL local con el mismo aislamiento entre empresas.
 
+El código está dentro del [repositorio académico](https://github.com/jadelgad0s/SmartStock-PTY4614_704D), en `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Los [manuales de usuario e instalación](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/tree/main/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales) acompañan esta copia. Ejecuta los comandos desde esta carpeta, junto a `manage.py`.
+
 ## Empieza por aquí
 
 | Quiero… | Dónde revisar |
@@ -57,7 +59,7 @@ El personal de soporte consulta información del cliente mediante autorizaciones
 | [docs/](docs/) | Guías de uso, documentación técnica y antecedentes históricos. |
 | [scripts/](scripts/) | Herramientas de compilación. |
 | [recursos/](recursos/) | Identidad visual compartida y pantalla de inicio del escritorio. |
-| [.github/workflows/](.github/workflows/) | Comprobaciones automáticas en GitHub Actions. |
+| [.github/workflows/](.github/workflows/) | Flujos originales conservados como referencia; el flujo Docker activo está en la raíz del repositorio académico. |
 | [manage.py](manage.py) | Administración de Django. |
 | [desktop.py](desktop.py) | Punto de entrada de la aplicación de escritorio. |
 | [local_settings.py](local_settings.py) | Perfil de lectura de la rama de pruebas de Neon; las credenciales se leen desde un archivo privado. |
@@ -93,7 +95,7 @@ Accesos del entorno local configurado: [entrada común](http://127.0.0.1:8000/),
 
 ## Versiones y despliegue
 
-Desde el 24 de noviembre de 2026, el sitio público utiliza la versión multiempresa de este repositorio, con Render Free y bases independientes en Neon.
+Desde el 24 de noviembre de 2026, el sitio público utiliza la versión multiempresa del repositorio de origen, con Render Free y bases independientes en Neon. Esta copia académica conserva esa aplicación; cambiar el repositorio conectado a Render es un paso explícito de despliegue.
 
 | Acceso | Dirección |
 | --- | --- |

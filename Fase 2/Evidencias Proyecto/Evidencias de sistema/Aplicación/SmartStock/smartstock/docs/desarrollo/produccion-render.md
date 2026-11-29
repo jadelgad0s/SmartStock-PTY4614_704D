@@ -2,7 +2,7 @@
 
 El perfil `esquema_multiempresa.production` publica la entrada central y las empresas desde un mismo servicio web. Lee tres conexiones independientes de Neon y almacena las imágenes en un bucket privado compatible con S3. El alojamiento de Render puede mantenerse en Free; el bucket y sus cuotas dependen del proveedor que se configure.
 
-El dominio oficial utiliza este perfil desde el 24 de noviembre de 2026. Esta guía describe los recursos activos, las variables y las comprobaciones del despliegue. La [guía del traslado](cambio-dominio.md) conserva el procedimiento y la reversión.
+El dominio oficial utiliza este perfil desde el 24 de noviembre de 2026. Esta guía conserva los recursos comprobados del despliegue original y describe cómo preparar el repositorio académico para Render. La plantilla no cambia automáticamente el servicio activo. La [guía del traslado](cambio-dominio.md) conserva el procedimiento y la reversión.
 
 ## Recursos preparados en Neon
 
@@ -31,7 +31,7 @@ La credencial de S3 declara los permisos `storage:read` y `storage:write`. El cl
 
 ## Servicio público y verificación de proveedores
 
-El servicio `smartstock-multiempresa-pruebas` utiliza Render Free en Ohio y este repositorio. Su nombre identifica el recurso conservado del ensayo. La [entrada pública](https://smartstockchile.cl/) es el acceso principal; la dirección onrender.com permanece habilitada. Las actualizaciones automáticas de código e infraestructura están desactivadas.
+El servicio `smartstock-multiempresa-pruebas` se publicó con Render Free en Ohio desde `jadelgad0s/SmartStock-multiempresa`. Para usar la copia académica se debe actualizar explícitamente su repositorio y directorio raíz. Su nombre identifica el recurso conservado del ensayo. La [entrada pública](https://smartstockchile.cl/) es el acceso principal; la dirección onrender.com permanece habilitada. Las actualizaciones automáticas de código e infraestructura están desactivadas.
 
 `SS_DOMINIO_EMPRESAS=smartstockchile.cl` configura el dominio definitivo. Los accesos con `.pruebas.` pertenecen al ensayo previo al traslado. La central y las empresas conservan las bases, el almacenamiento y la clave privada que se comprobaron en ese ensayo.
 
@@ -133,13 +133,15 @@ RENDER_EXTERNAL_HOSTNAME lo proporciona Render. Se admite como entrada central j
 
 | Campo de Render | Valor |
 | --- | --- |
-| Repository | jadelgad0s/SmartStock-multiempresa |
+| Repository | jadelgad0s/SmartStock-PTY4614_704D |
 | Branch | main |
 | Runtime | Python 3.13.7, indicado en .python-version |
-| Root Directory | Vacío: manage.py está en la raíz. |
+| Root Directory | `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock` |
 | Build Command | bash scripts/build-render.sh |
 | Start Command | bash scripts/start-render.sh |
 | Health Check Path | /salud/ |
+
+Los valores de la tabla corresponden a la plantilla del repositorio académico en `infra/render-produccion.yaml`. `rootDir` se escribe relativo a la raíz del repositorio, con espacios y acento, sin las comillas como parte del valor en el panel. Los comandos Build y Start son relativos a ese directorio. Aplicar esta configuración requiere seleccionar y revisar el servicio existente; no crea ni actualiza un despliegue por guardar el archivo.
 
 El [script de construcción](../../scripts/build-render.sh) instala los requisitos, comprueba Django y recopila los archivos estáticos con manifiesto y compresión. El [inicio](../../scripts/start-render.sh) ejecuta Gunicorn en 0.0.0.0:$PORT con un proceso y cuatro hilos. WhiteNoise entrega únicamente los recursos estáticos.
 

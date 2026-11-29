@@ -4,7 +4,23 @@ Esta configuración prepara una instalación local de demostración con Django, 
 
 ## Preparación
 
-Instala Docker Desktop y comprueba que esté iniciado. En Windows utiliza los contenedores Linux. Desde la carpeta del repositorio, junto al Dockerfile, copia la configuración de ejemplo.
+Instala Docker Desktop y comprueba que esté iniciado. En Windows utiliza los contenedores Linux. Descarga el repositorio académico y entra a la carpeta de la aplicación. Desde CMD:
+
+```bat
+git clone https://github.com/jadelgad0s/SmartStock-PTY4614_704D.git
+cd SmartStock-PTY4614_704D
+cd "Fase 2\Evidencias Proyecto\Evidencias de sistema"
+cd "Aplicación\SmartStock\smartstock"
+```
+
+En Linux o macOS utiliza:
+
+```bash
+git clone https://github.com/jadelgad0s/SmartStock-PTY4614_704D.git
+cd "SmartStock-PTY4614_704D/Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock"
+```
+
+Los comandos siguientes se ejecutan desde esa carpeta, junto a `manage.py`, `Dockerfile` y `docker-compose.yml`. La ruta completa contiene espacios y un acento: conserva las comillas. Cada instalación tiene un único `.env` en esa carpeta.
 
 En CMD de Windows, ejecuta el siguiente comando.
 
@@ -92,7 +108,7 @@ Las bases locales se llaman `smartstock_central`, `ferreteria_la_fragua` y `repu
 
 ## Verificación
 
-El flujo `Docker multiempresa` de GitHub valida el archivo Compose, construye la imagen, inicia ambos servicios y comprueba los accesos a la central y a las empresas. También registra productos con el mismo SKU en ambas bases, comprueba el rechazo de tokens cruzados y sube imágenes diferentes con el mismo nombre. Finalmente recrea los contenedores con sus volúmenes y verifica la persistencia.
+El flujo [Docker SmartStock académico](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/actions/workflows/docker-smartstock.yml), definido en `.github/workflows/docker-smartstock.yml` de la raíz académica, ejecuta sus comandos desde `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Valida el archivo Compose, construye la imagen, inicia ambos servicios y comprueba los accesos a la central y a las empresas. También registra productos con el mismo SKU en ambas bases, comprueba el rechazo de tokens cruzados y sube imágenes diferentes con el mismo nombre. Finalmente recrea los contenedores con sus volúmenes y verifica la persistencia.
 
 La preparación repetible también se comprueba con bases desechables mediante `esquema_multiempresa.pruebas_docker`.
 
