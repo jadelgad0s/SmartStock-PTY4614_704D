@@ -62,6 +62,6 @@ python manage.py test esquema_multiempresa.selenium_suite --settings=esquema_mul
 | tests-selenium.yml | Navegación, permisos y pantallas en Chrome con datos desechables. |
 | desktop-windows.yml | Compilación y arranque del ejecutable con WebView2. |
 
-Los resultados vigentes se consultan en [Actions](https://github.com/jadelgad0s/SmartStock-multiempresa/actions). Los flujos tienen filtros por rutas: una modificación exclusivamente documental puede no ejecutar todas las suites.
+El repositorio académico ejecuta [Docker SmartStock académico](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/actions/workflows/docker-smartstock.yml) desde su carpeta de aplicación. Los flujos originales de PostgreSQL, Selenium y Windows se conservan en la subcarpeta `.github/workflows` de la aplicación como referencia; GitHub solo activa los ubicados en la raíz académica. Consulta la guía de pruebas para ejecutar las demás suites con bases desechables.
 
 No se debe usar el perfil web ni el de migración para ejecutar pruebas sobre una base operativa.

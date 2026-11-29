@@ -1,309 +1,75 @@
-# SmartStock
+# SmartStock · Portafolio de Título
 
-## Sistema de Gestión de Inventario
+Repositorio académico del equipo SmartStock, Ingeniería en Informática, Duoc UC, sección 704D. Contiene las evidencias del proyecto y la aplicación de inventario multiempresa.
 
-### Descripción
+## Aplicación y manuales
 
-SmartStock es una plataforma web de gestión de inventario diseñada para pequeñas y medianas empresas del sector comercial que necesitan administrar de manera centralizada sus productos, bodegas, ubicaciones y movimientos de inventario.
+| Contenido | Ubicación |
+| --- | --- |
+| Código de SmartStock | [Aplicación multiempresa](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/) |
+| Manual de usuario y manual de instalación | [Manuales](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/) |
+| Instalación con Docker | [Guía Docker](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/docker.md) |
+| Configuración privada y dependencias | [Un único .env y requirements.txt](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/configuracion.md) |
+| Arquitectura, módulos y pruebas | [Documentación técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md) |
+| Comprobación de Docker | [GitHub Actions](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/actions/workflows/docker-smartstock.yml) |
 
-El sistema permite:
+La aplicación se encuentra en `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Esa carpeta contiene `manage.py`, `Dockerfile`, `docker-compose.yml`, `.env.example` y `requirements.txt`.
 
-- Registrar y administrar productos identificados por SKU y códigos de barras o QR, con autocompletado desde la base pública Open Food Facts.
-- Configurar múltiples bodegas y representar su estructura mediante pasillos, estanterías, niveles y ubicaciones de almacenamiento, adaptándose a la organización física de cada empresa.
-- Registrar entradas, salidas, transferencias entre bodegas y mermas, manteniendo un historial de movimientos para facilitar la trazabilidad.
-- Generar alertas internas y alertas SMS reales mediante Twilio cuando el stock baja o se agota.
-- Enviar correos de recuperación de contraseña vía API HTTPS.
-- Dashboard de KPIs, reportes de inventario, Kardex por producto y auditoría completa de todas las acciones del sistema.
+## Demostración local con Docker
 
-El proyecto contempla una aplicación web desplegada en producción y una aplicación de escritorio para el administrador.
+Instala e inicia Docker Desktop con contenedores Linux. En CMD de Windows:
 
-### Problema que resuelve
-
-Muchas PYMEs gestionan su inventario de forma manual mediante planillas Excel o registros en papel. Esto provoca quiebres de stock no detectados a tiempo, pérdidas por diferencias de inventario no trazadas y la imposibilidad de conocer la cantidad y ubicación real de cada producto en sus bodegas. SmartStock centraliza y automatiza este proceso, notificando por SMS en tiempo real cuando se requiere reponer.
-
-## Tecnologías
-
-| Capa | Tecnología |
-|---|---|
-| Lenguaje | Python 3.13 |
-| Framework web | Django 5.2 |
-| API REST | Django REST Framework |
-| Autenticación | SimpleJWT (access + refresh con blacklist y CHECK_REVOKE_TOKEN) |
-| Base de datos | PostgreSQL 16 (Neon Cloud en producción) |
-| ORM | Django ORM con CONN_MAX_AGE=600 para pooling |
-| Aplicación de escritorio | SmartStock.exe (PyInstaller + pywebview + Microsoft WebView2) |
-| Frontend | Django Templates + Bootstrap 5.3 + JavaScript vanilla |
-| Gráficos | Chart.js |
-| Escáner móvil | html5-qrcode (EAN, UPC, Code128, QR) |
-| SMS reales | Twilio (con callback firmado por X-Twilio-Signature) |
-| Email transaccional | Resend (API HTTPS, backend personalizado) |
-| Catálogo externo | Open Food Facts API (con caché y cupo compartido) |
-| Archivos estáticos | Whitenoise (compresión + hash de caché) |
-| Servidor WSGI | Gunicorn |
-| Deploy | smartstockchile.cl en Render con HTTPS (Cloudflare) |
-| Base de datos cloud | dj-database-url + DATABASE_URL |
-| Variables de entorno | python-decouple |
-| Control de versiones | Git + GitHub |
-| Gestión de proyecto | Jira (Scrum) |
-
-## Arquitectura SmartStock
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                                                                             │
-│   PC del Administrador              Celulares (Encargado / Operador)        │
-│  ┌──────────────────────┐           ┌──────────────────────┐                │
-│  │  SmartStock.exe      │           │ Navegador móvil      │                │
-│  │  (PyInstaller)       │           │  (Chrome / Safari)   │                │
-│  │                      │           │                      │                │
-│  │  • pywebview         │           │  • Interfaz web      │                │
-│  │  • Microsoft         │           │  • Escáner cámara    │                │
-│  │    WebView2          │           │    (html5-qrcode)    │                │
-│  │   (gui=edgechromium) │           │  • Notificaciones    │                │
-│  │  • Ventana nativa    │           │                      │                │
-│  └──────────┬───────────┘           └──────────┬───────────┘                │
-│             │                                  │                            │
-│             │ HTTPS                            │ HTTPS                      │
-│             │ smartstockchile.cl               │ smartstockchile.cl         │
-│             │                                  │                            │
-│             └──────────┬───────────────────────┘                            │
-│                        │                                                    │
-│                        ▼                                                    │
-│                ┌──────────────┐                                             │
-│                │  Cloudflare  │                                             │
-│                │  (DNS + SSL) │                                             │
-│                └──────┬───────┘                                             │
-│                       │                                                     │
-│                       ▼                                                     │
-│                ┌──────────────┐                                             │
-│                │ Render Cloud │                                             │
-│                │ (Gunicorn +  │                                             │
-│                │  Whitenoise) │                                             │
-│                └──────┬───────┘                                             │
-│                       │                                                     │
-│                       ▼                                                     │
-│      ┌─────────────────────────────────────────────────────┐                │
-│      │              Django 5.2 Backend                     │                │
-│      │        API REST  /api/v1/ (45+ endpoints) + JWT     │                │
-│      │                                                     │                │
-│      │  apps/core        apps/usuarios      apps/productos │                │
-│      │  ──────────       ─────────────      ─────────────  │                │
-│      │  • Modelos        • Usuario          • Producto     │                │
-│      │    abstractos     • Rol / Permiso    • CodigoBarra  │                │
-│      │  • Auditoría      • RolPermiso       • Bodega       │                │
-│      │    transversal    • Sesion           • StockBodega  │                │
-│      │  • Middleware     • JWT              • Movimiento   │                │
-│      │  • safe_delete      (SimpleJWT)      • Merma        │                │
-│      │  • Responses      • Permisos         • Transferencia│                │
-│      │    uniformes        granulares (24)  • Alerta       │                │
-│      │                   • Email backend    • Notificación │                │
-│      │                   • Recuperación     • Reporte      │                │
-│      │                     por token        • SMS Twilio   │                │
-│      │                                      • Consulta     │                │
-│      │                                        externa      │                │
-│      │                                                     │                │
-│      │  DRF + SimpleJWT + django-cors-headers + Twilio SDK │                │
-│      └──┬───────────────────────┬──────────────────────┬───┘                │
-│         │                       │                      │                    │
-│         │ Django ORM            │ HTTPS                │ HTTPS              │
-│         │ (psycopg 3.2,         │                      │                    │
-│         │ CONN_MAX_AGE=600)     │                      │                    │
-│         │                       ▼                      ▼                    │
-│         │               ┌──────────────┐       ┌──────────────┐             │
-│         │               │   Twilio     │       │   Resend     │             │
-│         │               │   (SMS)      │       │   (Email)    │             │
-│         │               └──────┬───────┘       └──────────────┘             │
-│         │                      │                                            │
-│         │                      │ Callback firmado                           │
-│         │                      │ X-Twilio-Signature                         │
-│         │                      └──> smartstockchile.cl                      │
-│         │                           /api/v1/alertas-sms/twilio/estado/      │
-│         │                                                                   │
-│         │               ┌──────────────┐                                    │
-│         │               │ Open Food    │                                    │
-│         ├──────────────>│  Facts API   │ (caché 1 día + cupo 12/min)        │
-│         │               └──────────────┘                                    │
-│         ▼                                                                   │
-│      ┌─────────────────────────────────────────────────────┐                │
-│      │       PostgreSQL 16  ·  Neon Cloud (AWS US-East)    │                │
-│      │                                                     │                │
-│      │              36 tablas normalizadas (3FN)           │                │
-│      │                                                     │                │
-│      │  Usuarios / Seguridad:  usuarios, roles, permisos,  │                │
-│      │                         rol_permiso, sesiones,      │                │
-│      │                         auditoria                   │                │
-│      │                                                     │                │
-│      │  Productos:             productos, codigos_barra,   │                │
-│      │                         fichas_producto_externas,   │                │
-│      │                         cupos_consulta_externa      │                │
-│      │                                                     │                │
-│      │  Bodegas:               bodegas, pasillos,          │                │
-│      │                         estanterias, niveles,       │                │
-│      │                         ubicaciones,                │                │
-│      │                         producto_ubicacion          │                │
-│      │                                                     │                │
-│      │  Movimientos:           stock_bodega, stock_minimo, │                │
-│      │                         tipo_movimiento,            │                │
-│      │                         movimientos,                │                │
-│      │                         detalle_movimiento,         │                │
-│      │                         transferencias,             │                │
-│      │                         detalle_transferencia,      │                │
-│      │                         historial_movimientos       │                │
-│      │                                                     │                │
-│      │  Mermas:                mermas, motivo_merma        │                │
-│      │                                                     │                │
-│      │  Alertas:               alertas, tipo_alerta,       │                │
-│      │                         log_alertas                 │                │
-│      │                                                     │                │
-│      │  SMS (Twilio):          envios_alertas_sms,         │                │
-│      │                         estado_stock_sms,           │                │
-│      │                         limite_diario_sms           │                │
-│      │                                                     │                │
-│      │  Notificaciones:        notificaciones              │                │
-│      │                                                     │                │
-│      │  Reportes:              reportes, tipo_reporte      │                │
-│      └─────────────────────────────────────────────────────┘                │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
+```bat
+git clone https://github.com/jadelgad0s/SmartStock-PTY4614_704D.git
+cd SmartStock-PTY4614_704D
+cd "Fase 2\Evidencias Proyecto\Evidencias de sistema"
+cd "Aplicación\SmartStock\smartstock"
+if not exist .env copy .env.example .env
+docker compose config --quiet
+docker compose up --build -d --wait
 ```
 
-La aplicación de escritorio se distribuye como **SmartStock.exe**, empaquetado con **PyInstaller**. Al ejecutarlo, **pywebview** abre una ventana nativa de Windows usando **Microsoft WebView2** como motor de renderizado (forzado con `gui='edgechromium'`) y carga directamente la aplicación desplegada en producción en smartstockchile.cl. El usuario no necesita Python ni dependencias instaladas — solo el WebView2 Runtime, que viene preinstalado en Windows 10/11.
+En Linux o macOS, entra a la misma carpeta con las rutas entre comillas y utiliza `test -f .env || cp .env.example .env` para crear la configuración.
 
-## Módulos principales
+| Acceso local | Cuenta de demostración |
+| --- | --- |
+| http://localhost:8000/ | tecnico@smartstock.test |
+| http://la-fragua.localhost:8000/ | admin.lafragua@smartstock.test |
+| http://punto-motor.localhost:8000/ | admin.puntomotor@smartstock.test |
 
-### Autenticación y Seguridad
-- JWT con access (60 min) + refresh (7 días) y rotación con blacklist
-- PBKDF2 para hashing de contraseñas
-- Bloqueo por 5 intentos fallidos (15 min)
-- 24 permisos granulares en 7 módulos
-- 3 roles predefinidos: administrador, encargado_bodega, operador
-- Soft delete universal con validación de relaciones (`safe_delete`)
-- Auditoría transversal via middleware (IP, user-agent, usuario, timestamp)
-- Recuperación de contraseña por email con token de un solo uso
+La contraseña inicial se define en `SS_DOCKER_DEMO_PASSWORD` de `.env`; la plantilla utiliza `Demo-SmartStock-2026!`. Las tres bases PostgreSQL y las imágenes persisten en volúmenes locales. El catálogo inicial está vacío. La guía Docker explica cómo detener, reiniciar y cambiar contraseñas; el manual de instalación incluye respaldos y recuperación.
 
-### Gestión de Inventario
-- CRUD de productos con SKU único, códigos de barras/QR y autocompletado externo
-- Jerarquía de bodegas: Bodega → Pasillo → Estantería → Nivel → Ubicación
-- Control de stock por bodega con constraints de integridad
-- Stock mínimo configurable por producto y bodega
-- Dashboard con KPIs en tiempo real
+Para actualizar un clon existente, revisa `git status`, conserva tus cambios y tu `.env`, descarga `main` y reconstruye desde la carpeta de la aplicación. Cada instalación tiene su propio archivo privado `.env`; Git solo conserva la plantilla `.env.example`.
 
-### Movimientos
-- Entradas, salidas, transferencias entre bodegas
-- Mermas con motivo y observación
-- Historial unificado de movimientos
-- Validación de stock con `SELECT FOR UPDATE` para concurrencia
+## Funciones y alcance
 
-### Alertas SMS con Twilio
-- Cola persistente de SMS procesada después del commit
-- Cuota diaria compartida
-- Ciclos por producto/bodega para no repetir avisos
-- Callback de estado con firma `X-Twilio-Signature`
-- Mensajes compactos de hasta 160 caracteres GSM
-- Manejo de rate-limit (429) con reintentos acotados
+- Catálogo con SKU y códigos de barras o QR internos.
+- Bodegas y ubicaciones físicas: pasillos, estanterías, niveles y ubicaciones.
+- Entradas, salidas, lotes FIFO con costos por recepción, transferencias y mermas.
+- Stock y mínimos por bodega, reportes, Kardex, comparación de productos y auditoría.
+- Usuarios y permisos de empresa, panel central y soporte temporal autorizado por el cliente.
+- Correo, SMS y contacto sujetos a la configuración de sus proveedores.
 
-### Reportes
-- Kardex por producto con saldo histórico
-- Inventario valorizado
-- Exportación a CSV y PDF
-- Reportes de auditoría con filtros
+SmartStock controla inventario; no incluye ventas, facturación ni control de temperatura o caducidad de productos perecibles. Las salidas de inventario no equivalen por sí solas a ventas.
 
-## APIs expuestas
+La arquitectura separa una base central de SmartStock de las bases operativas de La Fragua y Punto Motor. Utiliza Python 3.13.7, Django 5.2, PostgreSQL 16, HTML, CSS y JavaScript. Docker prepara bases locales; los perfiles de pruebas y producción pueden usar Neon. Los permisos de soporte se validan en el servidor y requieren autorización vigente de la empresa.
 
-El backend expone **45+ endpoints REST** bajo el prefijo `/api/v1/`:
+## Evidencias académicas
 
-- `/auth/` → login, logout, refresh, me, cambiar-password
-- `/usuarios/` → CRUD + roles + permisos
-- `/productos/` → CRUD + búsqueda + consulta externa
-- `/bodegas/` + `/ubicaciones/` → gestión física
-- `/alertas-sms/` → 9 endpoints (estado, historial, procesar, callback Twilio)
-- `/auditoria/` → 6 endpoints (listar, exportar, reporte)
-- `/reportes/` → Kardex y stock
+| Carpeta | Contenido |
+| --- | --- |
+| [Fase 1/](Fase%201/) | Evidencias grupales e individuales de definición. |
+| [Fase 2/](Fase%202/) | Desarrollo, documentación, pruebas y aplicación. |
+| [Fase 3/](Fase%203/) | Evidencias de la fase final. |
 
-## APIs externas consumidas
+Las evidencias previas se conservan como antecedentes. Para ejecutar la versión multiempresa, utiliza los manuales y las guías vinculados arriba. El equipo trabaja con Scrum, Jira, GitHub, Planning Poker y priorización MoSCoW.
 
-| Servicio | Uso |
-|---|---|
-| **Twilio** | Envío de SMS reales con callback firmado |
-| **Open Food Facts** | Autocompletar productos por GTIN (con caché y cupo) |
-| **Resend** | Emails transaccionales vía API HTTPS |
+## Código, verificación y despliegue
 
-## Instrucciones para ejecutar el proyecto localmente
+La aplicación se incorporó desde `https://github.com/jadelgad0s/SmartStock-multiempresa` en la revisión `d32059041a47395dfba1a66aa8d774a1ba07903e`. Este repositorio reúne el código y las evidencias académicas. Su flujo `.github/workflows/docker-smartstock.yml` construye y prueba Docker desde la ruta anidada, incluidos el aislamiento de empresas, las imágenes y la persistencia tras reiniciar.
 
-### Prerrequisitos
+Los flujos originales de PostgreSQL, Selenium y Windows se conservan junto a la aplicación como referencia. GitHub ejecuta los workflows ubicados en `.github/workflows` de la raíz del repositorio; consulta la guía de pruebas para ejecutar las demás suites.
 
-- Python 3.13.7
-- PostgreSQL 16+
-- Git
+El sitio público y este clon son entornos independientes. La plantilla de Render incluida en la aplicación indica el repositorio académico y su `rootDir`; aplicarla al servicio requiere un cambio explícito de despliegue. Actualizar estos archivos no cambia por sí solo el origen del sitio publicado.
 
-### Instalación
-
-```bash
-# 1. Clonar el repositorio
-
-# 2. Crear y activar el entorno virtual
-python -m venv venv
-source venv/bin/activate        # Linux / Mac
-venv\Scripts\activate           # Windows
-
-# 3. Instalar las dependencias
-pip install -r requirements.txt
-
-# 4. Configurar las variables de entorno
-cp .env.example .env
-# Editar el .env con las credenciales correspondientes
-
-# 5. Aplicar las migraciones
-python manage.py migrate
-
-# 6. (Opcional) Cargar datos iniciales
-python manage.py seed
-
-# 7. Crear un superusuario para acceder al admin
-python manage.py createsuperuser
-
-# 8. Levantar el servidor web
-python manage.py runserver
-# → http://127.0.0.1:8000
-
-# 9. (Opcional) Levantar la aplicación de escritorio en modo desarrollo
-python desktop.py
-```
-
-### Aplicación de escritorio en producción
-
-El ejecutable `SmartStock.exe` se distribuye compilado con PyInstaller. Al abrirlo carga directamente **smartstockchile.cl** en una ventana nativa con WebView2. No requiere Python ni configuración adicional.
-
-## Metodología de trabajo
-
-El equipo trabaja con **Scrum**:
-
-- Sprints semanales con entregables incrementales.
-- Ceremonias: Sprint Planning, Daily Standup, Sprint Review, Sprint Retrospective.
-- Artefactos: Product Backlog, Sprint Backlog, Burndown Chart.
-- Herramientas: Jira para gestión de tareas, GitHub para control de versiones.
-- Estimación: Planning Poker con escala de Fibonacci (1, 2, 3, 5, 8, 13).
-- Priorización: MoSCoW (Must have, Should have, Could have, Won't have).
-
-## Estructura del repositorio
-
-```
-SmartStock-PTY4614_704D/
-├── Fase 1/
-│   ├── Evidencias Grupales/
-│   └── Evidencias Individuales/
-├── Fase 2/
-│   ├── Evidencias Grupales/
-│   ├── Evidencias Individuales/
-│   └── Evidencias Proyecto/
-│       ├── Evidencias de documentación/
-│       └── Evidencias de sistema/
-├── Fase 3/
-│   ├── Evidencias Grupales/
-│   └── Evidencias Individuales/
-└── README.md
-```
-
----
-
-**Proyecto académico** — Portafolio de Título - Grupo 8, Ingeniería en Informática, Duoc UC.
+**Docente y cliente académico:** Julio Manuel Tapia Acevedo. **Equipo SmartStock:** Javier Delgado, Iván Díaz, Joaquín Valenzuela y Angelo Figueroa.

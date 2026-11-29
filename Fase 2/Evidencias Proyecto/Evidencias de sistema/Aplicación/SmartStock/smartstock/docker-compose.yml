@@ -1,3 +1,6 @@
+# Ejecutar desde la carpeta de la aplicación, junto a manage.py.
+# Las rutas de build y volúmenes se resuelven junto a este archivo.
+# Instrucciones: docs/desarrollo/docker.md
 name: smartstock-local
 
 services:

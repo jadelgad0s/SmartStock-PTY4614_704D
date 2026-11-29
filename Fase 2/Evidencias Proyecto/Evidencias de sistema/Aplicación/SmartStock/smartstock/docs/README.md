@@ -4,6 +4,8 @@ Este índice organiza las guías del repositorio. Para una primera revisión, co
 
 El [recorrido de revisión académica](presentacion.md) relaciona las funciones que se pueden demostrar con el código y las pruebas que las comprueban.
 
+Los [manuales de usuario e instalación](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/tree/main/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales) contienen los procedimientos completos de uso, Docker, respaldo y recuperación para el repositorio académico.
+
 ## Desarrollo y ejecución
 
 | Documento | Para qué sirve |
