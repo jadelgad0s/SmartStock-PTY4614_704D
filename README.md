@@ -1,23 +1,229 @@
-# SmartStock · Portafolio de Título
+# SmartStock
 
-Repositorio académico del equipo SmartStock, Ingeniería en Informática, Duoc UC, sección 704D. Contiene las evidencias del proyecto y la aplicación de inventario multiempresa.
+## Sistema de Gestión de Inventario
 
-## Aplicación y manuales
+### Descripción
 
-| Contenido | Ubicación |
+SmartStock es una plataforma web de gestión de inventario para pequeñas y medianas empresas del sector comercial. Permite administrar productos, bodegas, ubicaciones y movimientos, con datos y permisos independientes para cada empresa.
+
+El proyecto académico utiliza **Ferretería La Fragua** y **Repuestos Punto Motor** como empresas de demostración. Cada una dispone de su propia base de datos, usuarios, catálogo, existencias e historial. El equipo de SmartStock administra la plataforma desde un panel central.
+
+El sistema permite:
+
+- Registrar productos con SKU y códigos de barras o QR internos, buscar y escanear códigos dentro del catálogo de la empresa.
+- Crear bodegas y organizar pasillos, estanterías, niveles y ubicaciones físicas.
+- Registrar entradas, salidas, transferencias y mermas, manteniendo trazabilidad por producto y bodega.
+- Gestionar lotes con fecha de recepción y costo unitario opcional, aplicando FIFO a las salidas.
+- Consultar existencias, mínimos, indicadores, comparación de productos, reportes y Kardex.
+- Desactivar y reactivar productos conservando su historial.
+- Administrar usuarios, roles y permisos dentro de cada empresa.
+- Solicitar soporte y autorizar accesos temporales con permisos específicos, duración, revocación y auditoría.
+- Consultar notificaciones y alertas internas, y utilizar SMS, recuperación por correo y buzón de contacto según la configuración de sus proveedores.
+
+El proyecto contempla una aplicación web y un cliente de escritorio para Windows. Su alcance comprende cantidades, costos por recepción y movimientos de inventario. Ventas, facturación, control de temperatura y gestión de vencimientos mediante FEFO quedan fuera del alcance actual.
+
+### Problema que resuelve
+
+Las planillas y los registros en papel dificultan conocer las existencias de cada bodega, detectar diferencias y reconstruir movimientos. SmartStock reúne esa información por empresa, permite identificar necesidades de reposición y conserva la trazabilidad de las operaciones. La comparación de productos y los reportes apoyan las decisiones sobre inventario.
+
+## Tecnologías
+
+| Capa | Tecnología |
 | --- | --- |
-| Código de SmartStock | [Aplicación multiempresa](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/) |
-| Manual de usuario y manual de instalación | [Manuales](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/) |
-| Instalación con Docker | [Guía Docker](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/docker.md) |
-| Configuración privada y dependencias | [Un único .env y requirements.txt](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/configuracion.md) |
-| Arquitectura, módulos y pruebas | [Documentación técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md) |
-| Referencia de la comprobación de Docker | [Flujo conservado en Fase 2](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/.github/workflows/docker-smartstock.yml) |
+| Lenguaje | Python 3.13.7 |
+| Framework web | Django 5.2 |
+| API REST | Django REST Framework |
+| Autenticación | Sesiones Django y SimpleJWT para la API, con validación del ámbito empresarial |
+| Base de datos | PostgreSQL 16; Neon para los entornos configurados en la nube |
+| Arquitectura de datos | Base central y una base operativa independiente por empresa |
+| Acceso a datos | Django ORM, enrutador de bases y psycopg |
+| Aplicación de escritorio | pywebview, Microsoft WebView2 y compilación con PyInstaller |
+| Frontend | Django Templates, Bootstrap 5.3, HTML, CSS y JavaScript |
+| Gráficos | Chart.js |
+| Escáner por cámara | html5-qrcode |
+| SMS | Twilio |
+| Correo transaccional | Resend mediante API HTTPS |
+| Buzón de contacto | Zoho Mail, mediante autorización y configuración del servicio |
+| Consulta de códigos | Catálogo propio de cada empresa; referencia de Open Food Facts en el perfil general anterior |
+| Imágenes de empresas | Almacenamiento privado compatible con S3 en producción |
+| Archivos estáticos | WhiteNoise |
+| Servidor WSGI | Gunicorn |
+| Despliegue web | Render, dominio smartstockchile.cl y DNS en Cloudflare |
+| Demostración local | Dockerfile y Docker Compose con Django y PostgreSQL |
+| Variables de entorno | python-decouple y dj-database-url; un archivo privado `.env` por instalación |
+| Dependencias Python | Un único `requirements.txt`, con condiciones según el sistema operativo |
+| Pruebas | Django, PostgreSQL aislado, Selenium y pruebas JavaScript con Node.js |
+| Control de versiones | Git y GitHub |
+| Gestión de proyecto | Jira y Scrum |
 
-La aplicación se encuentra en `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Esa carpeta contiene `manage.py`, `Dockerfile`, `docker-compose.yml`, `.env.example` y `requirements.txt`.
+## Arquitectura SmartStock
 
-## Demostración local con Docker
+SmartStock utiliza un **monolito modular Django con arquitectura multiempresa y bases de datos independientes por empresa**. La central conserva el directorio, las cuentas internas, los pases de acceso, las atenciones de soporte y el buzón. Las bases empresariales conservan los usuarios operativos y el inventario de cada organización.
 
-Instala e inicia Docker Desktop con contenedores Linux. En CMD de Windows:
+```mermaid
+flowchart TB
+    Web["Navegador web o móvil"] --> App["SmartStock · Django en Render"]
+    Win["Cliente Windows · WebView2"] --> App
+
+    subgraph Datos["Bases PostgreSQL en Neon"]
+        Central["Central · directorio, equipo y soporte"]
+        Fragua["La Fragua · usuarios e inventario"]
+        Motor["Punto Motor · usuarios e inventario"]
+    end
+
+    App --> Central
+    App --> Fragua
+    App --> Motor
+    App --> Imagenes["Almacenamiento privado compatible con S3"]
+    App --> Servicios["Twilio, Resend y Zoho Mail"]
+```
+
+El middleware identifica la empresa mediante el host. El enrutador dirige consultas y migraciones a la base correspondiente. Las sesiones, permisos, JWT e imágenes se validan dentro de ese ámbito.
+
+| Base / alias | Responsabilidad |
+| --- | --- |
+| `central` | Empresas registradas, equipo de SmartStock, acceso central, soporte, autorizaciones y contacto. |
+| `ferreteria` | Usuarios, permisos, productos, bodegas, lotes, stock, movimientos e historial de La Fragua. |
+| `repuestos` | Usuarios, permisos, productos, bodegas, lotes, stock, movimientos e historial de Punto Motor. |
+
+Los módulos principales son `apps/core`, `apps/usuarios`, `apps/productos` y `esquema_multiempresa`. Las relaciones de inventario permanecen dentro de cada base empresarial. La demostración Docker crea tres bases PostgreSQL locales y conserva los datos e imágenes en volúmenes. [Arquitectura y organización](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/arquitectura.md).
+
+El cliente Windows abre la aplicación web mediante WebView2. Los accesos públicos documentados son:
+
+| Ámbito | Dirección |
+| --- | --- |
+| Central SmartStock | https://smartstockchile.cl/ |
+| Ferretería La Fragua | https://la-fragua.smartstockchile.cl/ |
+| Repuestos Punto Motor | https://punto-motor.smartstockchile.cl/ |
+
+El código académico y el despliegue público tienen su propia configuración. La actualización del repositorio se acompaña de un procedimiento explícito de despliegue. [Estado de las versiones](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/estado-versiones.md).
+
+## Módulos principales
+
+### Autenticación y Seguridad
+
+- Acceso común con redirección a la empresa y acceso directo desde su subdominio.
+- Sesiones propias por host y pases de acceso central de un solo uso.
+- Autenticación JWT para la API y contraseñas protegidas mediante hashing.
+- Perfiles empresariales **Administrador**, **Encargado de bodega** y **Operador**.
+- Perfiles internos **Superusuario técnico**, **Administrador de plataforma** y **Soporte técnico**.
+- Cuenta exclusiva de **Contacto**, con acceso a su buzón.
+- Validación de permisos y separación empresarial en el servidor.
+- Administración de Django restringida al superusuario técnico en el recorrido multiempresa.
+- Recuperación de contraseña por enlace al correo registrado.
+- Auditoría operativa por empresa y auditoría del panel central.
+
+### Gestión de Inventario
+
+- Catálogo con SKU, códigos de barras y QR, búsqueda, filtros y paginación.
+- Desactivación y reactivación de productos con conservación del historial.
+- Organización física mediante **Bodega → Pasillo → Estantería → Nivel → Ubicación**.
+- Existencias y mínimos por producto y bodega, con restricciones de integridad.
+- Resumen de inventario, estados vacíos explicados y comparación de productos.
+- Identidad visual y accesos asociados a la empresa.
+
+La búsqueda por código consulta productos activos e inactivos del catálogo empresarial, detecta coincidencias y permite completar manualmente una ficha nueva. [Guía de búsqueda y registro de códigos](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/codigos-producto.md).
+
+### Movimientos
+
+- Entradas, salidas y transferencias entre bodegas.
+- Mermas con motivo y observación.
+- Historial y detalle de movimientos con producto, bodega y responsable.
+- Operaciones transaccionales y bloqueos de filas para controlar escrituras concurrentes.
+- Confirmaciones que reconocen el reintento de una misma solicitud en los recorridos implementados.
+
+### Lotes y FIFO
+
+- Cada entrada crea un lote con fecha y hora de recepción, referencia opcional y costo unitario opcional en CLP.
+- Las salidas consumen primero el lote más antiguo con existencias en esa bodega.
+- Las transferencias conservan el lote, su fecha original y su costo.
+- Las mermas aplican FIFO y permiten seleccionar un lote concreto cuando corresponde.
+- El detalle del producto permite consultar lotes y existencias.
+- Los saldos anteriores se incorporan como lotes de saldo anterior, conservando cantidades y dejando el costo sin registrar.
+
+Por ejemplo, una salida de 12 unidades sobre un lote A con 10 y un lote B posterior con 8 consume **10 de A y 2 de B**. Quedan **6 unidades en B**. [Guía de lotes y FIFO](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/lotes-fifo.md).
+
+### Alertas SMS con Twilio
+
+- Alertas de stock bajo o agotado por producto y bodega.
+- Cola de envíos, historial de estados y procesamiento de pendientes.
+- Límites configurables y control de avisos repetidos.
+- Callback de estado con validación de firma.
+- Diagnóstico de envíos y permisos específicos para su gestión.
+
+Los envíos reales dependen de las credenciales, destinatarios y condiciones del proveedor. Docker mantiene los SMS desactivados de forma predeterminada. [Guía de alertas SMS](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/alertas-sms.md).
+
+### Reportes
+
+- Existencias, stock crítico, movimientos y mermas.
+- Kardex por producto, bodega y período.
+- Comparación de entradas y salidas de productos.
+- Exportación CSV e impresión para guardar como PDF, según el reporte y los permisos del usuario.
+- Auditoría con filtros y consulta del historial.
+
+### Administración de empresas y soporte
+
+- Resumen general y directorio de empresas, con ficha de identificación y contacto.
+- Gestión de cuentas internas y estado del servicio empresarial.
+- Atenciones con empresa, asunto, descripción, responsable, estado, resultado e historial.
+- Solicitud de permisos temporales durante 15, 30 o 60 minutos.
+- Autorización o rechazo por el administrador de la empresa.
+- Consultas limitadas a los módulos aprobados y a la vigencia del acceso.
+- Revocación por vencimiento, cierre, reasignación o suspensión del servicio.
+- Permisos adicionales para recuperar acceso, gestionar usuarios o exportar reportes, según el perfil.
+- Notificaciones propias del equipo y avisos de soporte para la empresa.
+
+Consultar el inventario de un cliente requiere autorización vigente, incluso para el superusuario central. Las consultas de soporte y las acciones permitidas quedan registradas. [Procedimiento y matriz de soporte](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/permisos-soporte.md).
+
+## APIs expuestas
+
+La API REST utiliza el prefijo `/api/v1/`. Las operaciones requieren el contexto empresarial y los permisos correspondientes.
+
+| Ruta | Función |
+| --- | --- |
+| `/api/v1/auth/` | Autenticación y operaciones de la cuenta. |
+| `/api/v1/usuarios/` | Usuarios, roles y permisos. |
+| `/api/v1/productos/` | Catálogo, consulta de códigos, movimientos, mermas, transferencias, resumen y notificaciones. |
+| `/api/v1/bodegas/` | Gestión de bodegas. |
+| `/api/v1/ubicaciones/` | Organización física del almacenamiento. |
+| `/api/v1/reportes/` | Consultas de inventario y Kardex. |
+| `/api/v1/alertas-sms/` | Estado, historial, pendientes y callback de Twilio. |
+| `/api/v1/auditoria/` | Historial, filtros, exportación y reportes de auditoría. |
+
+El panel interno utiliza `/sistema/` y cada empresa dispone de `/soporte/` para sus consultas y autorizaciones. Las rutas específicas se definen en los archivos de URLs y se describen en las guías de módulos. [Documentación técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md).
+
+## APIs externas consumidas
+
+| Servicio | Uso |
+| --- | --- |
+| **Twilio** | Alertas SMS y recepción de estados firmados. |
+| **Open Food Facts** | Consulta externa conservada como referencia del perfil general anterior. La búsqueda del catálogo empresarial utiliza exclusivamente su propia base. |
+| **Resend** | Correos transaccionales, incluidos enlaces de recuperación. |
+| **Zoho Mail** | Acceso autorizado al buzón de contacto de SmartStock. |
+| **Almacenamiento compatible con S3** | Conservación privada de imágenes por empresa en producción. |
+
+Las integraciones requieren configuración del entorno. En Docker, los correos se muestran en los registros y las imágenes se guardan en un volumen local.
+
+## Instrucciones para ejecutar el proyecto localmente
+
+### Prerrequisitos
+
+Para la demostración local:
+
+- Git.
+- Docker Desktop iniciado con contenedores Linux, o Docker Engine y el complemento Compose en Linux.
+- Navegador web.
+
+Para ejecutar directamente desde Python:
+
+- Python 3.13.7 y un entorno virtual.
+- Dependencias de `requirements.txt`.
+- Conexión autorizada a las bases de pruebas descritas en la guía de instalación.
+- Node.js 20 o posterior para las pruebas JavaScript y Chrome para Selenium.
+
+### Instalación
+
+La aplicación está dentro de Fase 2. Los siguientes comandos de **CMD de Windows** entran a su carpeta, junto a `manage.py`, y preparan la demostración Docker.
 
 ```bat
 git clone https://github.com/jadelgad0s/SmartStock-PTY4614_704D.git
@@ -26,50 +232,138 @@ cd "Fase 2\Evidencias Proyecto\Evidencias de sistema"
 cd "Aplicación\SmartStock\smartstock"
 if not exist .env copy .env.example .env
 docker compose config --quiet
-docker compose up --build -d --wait
+docker compose up --build --detach --wait
 ```
 
-En Linux o macOS, entra a la misma carpeta con las rutas entre comillas y utiliza `test -f .env || cp .env.example .env` para crear la configuración.
+En Linux o macOS, entra a la misma carpeta con la ruta entre comillas y utiliza `test -f .env || cp .env.example .env` para preparar el archivo privado.
 
-| Acceso local | Cuenta de demostración |
+Compose construye la imagen, crea las tres bases locales, aplica las migraciones por alias y prepara las empresas, los roles y las cuentas iniciales.
+
+| Acceso Docker | Cuenta inicial |
 | --- | --- |
-| http://localhost:8000/ | tecnico@smartstock.test |
-| http://la-fragua.localhost:8000/ | admin.lafragua@smartstock.test |
-| http://punto-motor.localhost:8000/ | admin.puntomotor@smartstock.test |
+| http://localhost:8000/ | `tecnico@smartstock.test` |
+| http://la-fragua.localhost:8000/ | `admin.lafragua@smartstock.test` |
+| http://punto-motor.localhost:8000/ | `admin.puntomotor@smartstock.test` |
 
-La contraseña inicial se define en `SS_DOCKER_DEMO_PASSWORD` de `.env`; la plantilla utiliza `Demo-SmartStock-2026!`. Las tres bases PostgreSQL y las imágenes persisten en volúmenes locales. El catálogo inicial está vacío. La guía Docker explica cómo detener, reiniciar y cambiar contraseñas; el manual de instalación incluye respaldos y recuperación.
+La contraseña inicial se define en `SS_DOCKER_DEMO_PASSWORD` de `.env`. La plantilla utiliza `Demo-SmartStock-2026!`. El catálogo local comienza vacío. Las bases e imágenes persisten en volúmenes.
 
-Para actualizar un clon existente, revisa `git status`, conserva tus cambios y tu `.env`, descarga `main` y reconstruye desde la carpeta de la aplicación. Cada instalación tiene su propio archivo privado `.env`; Git solo conserva la plantilla `.env.example`.
+```bat
+docker compose ps
+docker compose logs --follow web
+```
 
-## Funciones y alcance
+Para detener los servicios conservando los volúmenes, utiliza `docker compose down`. Para iniciarlos de nuevo, utiliza `docker compose up --detach --wait`. [Guía de Docker](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/docker.md).
 
-- Catálogo con SKU y códigos de barras o QR internos.
-- Bodegas y ubicaciones físicas: pasillos, estanterías, niveles y ubicaciones.
-- Entradas, salidas, lotes FIFO con costos por recepción, transferencias y mermas.
-- Stock y mínimos por bodega, reportes, Kardex, comparación de productos y auditoría.
-- Usuarios y permisos de empresa, panel central y soporte temporal autorizado por el cliente.
-- Correo, SMS y contacto sujetos a la configuración de sus proveedores.
+**Ejecución desde Python con una instalación de pruebas ya preparada**
 
-SmartStock controla inventario; no incluye ventas, facturación ni control de temperatura o caducidad de productos perecibles. Las salidas de inventario no equivalen por sí solas a ventas.
+```bat
+py -3.13 -m venv .venv
+call .venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+if not exist .env copy .env.example .env
+```
 
-La arquitectura separa una base central de SmartStock de las bases operativas de La Fragua y Punto Motor. Utiliza Python 3.13.7, Django 5.2, PostgreSQL 16, HTML, CSS y JavaScript. Docker prepara bases locales; los perfiles de pruebas y producción pueden usar Neon. Los permisos de soporte se validan en el servidor y requieren autorización vigente de la empresa.
+Configura en ese `.env` la clave y las variables de la rama de pruebas autorizada, incluida `SS_PRUEBAS_CENTRAL_URL`. Después ejecuta:
 
-## Evidencias académicas
+```bat
+python manage.py check --settings=esquema_multiempresa.web
+python manage.py runserver --settings=esquema_multiempresa.web
+```
 
-| Carpeta | Contenido |
+Para una instalación nueva, la guía detalla las migraciones en `central`, `ferreteria` y `repuestos`, el registro de empresas y la preparación de cuentas. [Instalación con Python y Neon](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/multiempresa.md).
+
+Cada instalación utiliza **un único archivo privado `.env` y un único `requirements.txt`**. La plantilla pública es `.env.example`. En Render, las variables privadas se configuran en el servicio. [Configuración y dependencias](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/configuracion.md).
+
+### Aplicación de escritorio en producción
+
+El cliente Windows utiliza pywebview y Microsoft WebView2 Runtime. El ejecutable compilado abre por defecto `https://smartstockchile.cl/`. También permite indicar otra dirección mediante `--url`.
+
+Con el servidor local iniciado, abre otra ventana de CMD con el entorno virtual activado:
+
+```bat
+python desktop.py --no-server --url http://127.0.0.1:8000/
+```
+
+Para compilarlo en Windows:
+
+```bat
+scripts\build-desktop.cmd
+```
+
+El resultado se genera en `dist\SmartStock.exe`. [Guía de escritorio y compilación](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/escritorio.md).
+
+### Pruebas y comprobaciones
+
+Las suites cubren usuarios, permisos, separación de empresas, inventario, FIFO, soporte, auditoría e interfaz. Utilizan bases desechables y simulan proveedores externos.
+
+Desde la carpeta de la aplicación, con el entorno activado:
+
+```bat
+set "SS_TEST_POSTGRES="
+python manage.py check --settings=esquema_multiempresa.testing
+python manage.py test apps.productos.test_fifo --settings=config.settings.testing --noinput
+python manage.py test esquema_multiempresa.pruebas_web esquema_multiempresa.pruebas_login esquema_multiempresa.pruebas_soporte --settings=esquema_multiempresa.testing --noinput
+npm --prefix tests/js ci
+npm --prefix tests/js test
+```
+
+Las comprobaciones de bloqueo y concurrencia requieren PostgreSQL aislado. Las pruebas de navegador requieren Chrome. Los workflows se conservan dentro de Fase 2 como referencia; la raíz académica contiene las tres fases y el README, por lo que GitHub Actions no los ejecuta automáticamente. [Guía completa de pruebas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/pruebas.md).
+
+### Manuales y documentación
+
+| Documento | Ubicación |
 | --- | --- |
-| [Fase 1/](Fase%201/) | Evidencias grupales e individuales de definición. |
-| [Fase 2/](Fase%202/) | Desarrollo, documentación, pruebas y aplicación. |
-| [Fase 3/](Fase%203/) | Evidencias de la fase final. |
+| Manual de usuario y manual de instalación | [Carpeta de manuales](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/) |
+| Documentación técnica por módulo | [Índice de guías](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md) |
+| Arquitectura y organización | [Guía técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/arquitectura.md) |
+| Despliegue en Render | [Guía de producción](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/produccion-render.md) |
 
-Las evidencias previas se conservan como antecedentes. Para ejecutar la versión multiempresa, utiliza los manuales y las guías vinculados arriba. El equipo trabaja con Scrum, Jira, GitHub, Planning Poker y priorización MoSCoW.
+Este repositorio reúne el código y las evidencias académicas. La aplicación se incorporó desde `jadelgad0s/SmartStock-multiempresa` en la revisión `d32059041a47395dfba1a66aa8d774a1ba07903e`.
 
-## Código, verificación y despliegue
+## Metodología de trabajo
 
-La aplicación se incorporó desde `https://github.com/jadelgad0s/SmartStock-multiempresa` en la revisión `d32059041a47395dfba1a66aa8d774a1ba07903e`. Este repositorio reúne el código y las evidencias académicas. El flujo `docker-smartstock.yml` se conserva como referencia dentro de `.github/workflows` de la aplicación en Fase 2. Documenta la construcción y las comprobaciones de Docker desde la ruta anidada, incluidos el aislamiento de empresas, las imágenes y la persistencia tras reiniciar.
+El equipo trabaja con **Scrum**:
 
-La raíz académica contiene únicamente `Fase 1`, `Fase 2`, `Fase 3` y `README.md`. Todos los workflows se conservan junto a la aplicación como referencia. GitHub Actions requiere `.github/workflows` en la raíz para activarlos, por lo que este repositorio no ejecuta pruebas automáticas. Consulta las guías de Docker y de pruebas para realizar las comprobaciones localmente.
+- Entregas incrementales organizadas en sprints.
+- Ceremonias de Sprint Planning, Daily Standup, Sprint Review y Sprint Retrospective.
+- Product Backlog, Sprint Backlog, historias de usuario y criterios de aceptación.
+- Seguimiento mediante Burndown Chart y evidencias de desarrollo y pruebas.
+- Jira para gestión de tareas y GitHub para control de versiones.
+- Estimación mediante Planning Poker y escala de Fibonacci.
+- Priorización MoSCoW.
+- Incorporación de retroalimentación del docente, incluidos los cambios de roles, trazabilidad, comparación de productos y lotes FIFO.
 
-El sitio público y este clon son entornos independientes. La plantilla de Render incluida en la aplicación indica el repositorio académico y su `rootDir`; aplicarla al servicio requiere un cambio explícito de despliegue. Actualizar estos archivos no cambia por sí solo el origen del sitio publicado.
+## Estructura del repositorio
 
-**Docente y cliente académico:** Julio Manuel Tapia Acevedo. **Equipo SmartStock:** Javier Delgado, Iván Díaz, Joaquín Valenzuela y Angelo Figueroa.
+La raíz contiene exactamente las tres fases y este README.
+
+| Ruta | Contenido |
+| --- | --- |
+| [Fase 1/](Fase%201/) | Evidencias Grupales y Evidencias Individuales de la definición del proyecto. |
+| [Fase 2/](Fase%202/) | Evidencias Grupales, Evidencias Individuales y Evidencias Proyecto. |
+| [Fase 3/](Fase%203/) | Evidencias Grupales y Evidencias Individuales de la fase final. |
+| [README.md](README.md) | Presentación, arquitectura y guía de acceso al proyecto. |
+
+Dentro de **Fase 2 → Evidencias Proyecto** se encuentran las evidencias de documentación y las evidencias de sistema. La aplicación está en **Evidencias de sistema → Aplicación → SmartStock → smartstock**.
+
+| Carpeta de la aplicación | Contenido |
+| --- | --- |
+| `apps/` | Módulos de usuarios, inventario y funciones compartidas. |
+| `esquema_multiempresa/` | Directorio central, selección de base, acceso común, soporte y panel interno. |
+| `config/` | Configuración general y puntos de entrada Django. |
+| `templates/` y `static/` | Pantallas, estilos y JavaScript. |
+| `docs/` | Guías técnicas, módulos e historial documental. |
+| `tests/` | Pruebas JavaScript y recursos de comprobación. |
+| `scripts/` e `infra/` | Compilación, migraciones y preparación de Docker. |
+| `recursos/` | Identidad visual y recursos del cliente Windows. |
+| `.github/workflows/` | Flujos conservados como referencia dentro de Fase 2. |
+
+[Consultar el código de SmartStock](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/).
+
+---
+
+**Proyecto académico** — Portafolio de Título, Grupo 8, Ingeniería en Informática, Duoc UC, sección 704D.
+
+**Docente y cliente académico:** Julio Manuel Tapia Acevedo.
+
+**Equipo SmartStock:** Javier Delgado, Iván Díaz, Joaquín Valenzuela y Angelo Figueroa.
