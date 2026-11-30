@@ -313,6 +313,7 @@ Las comprobaciones de bloqueo y concurrencia requieren PostgreSQL aislado. Las p
 
 | Documento | Ubicación |
 | --- | --- |
+| Visión del producto | [Leer en GitHub](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/An%C3%A1lisis%20y%20Requisitos/Vision_del_Producto_SmartStock.md) · [Documento Word](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/An%C3%A1lisis%20y%20Requisitos/Vision_del_Producto_SmartStock.docx) |
 | Manual de usuario y manual de instalación | [Carpeta de manuales](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/) |
 | Documentación técnica por módulo | [Índice de guías](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md) |
 | Arquitectura y organización | [Guía técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/arquitectura.md) |
