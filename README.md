@@ -10,7 +10,8 @@ El proyecto académico utiliza **Ferretería La Fragua** y **Repuestos Punto Mot
 
 El sistema permite:
 
-- Registrar productos con SKU y códigos de barras o QR internos, buscar y escanear códigos dentro del catálogo de la empresa.
+- Registrar productos con SKU y códigos de barras o QR, buscar y escanear códigos dentro del catálogo de la empresa.
+- Visualizar los códigos, descargar sus imágenes en PNG o SVG e imprimir etiquetas individuales o por selección en la versión publicada.
 - Crear bodegas y organizar pasillos, estanterías, niveles y ubicaciones físicas.
 - Registrar entradas, salidas, transferencias y mermas, manteniendo trazabilidad por producto y bodega.
 - Gestionar lotes con fecha de recepción y costo unitario opcional, aplicando FIFO a las salidas.
@@ -24,7 +25,7 @@ El sistema permite:
 
 SmartStock está dirigido a **pequeñas y medianas empresas de los rubros ferretero y de repuestos automotrices**, como ferreterías y tiendas de repuestos. Gestiona el inventario de herramientas, materiales, insumos y piezas almacenados en sus bodegas. Ferretería La Fragua y Repuestos Punto Motor representan estos rubros en la demostración académica.
 
-El alcance funcional comprende catálogo con SKU y códigos de barras o QR, bodegas y ubicaciones físicas, existencias y mínimos, entradas, salidas, transferencias, mermas, lotes FIFO y costos por recepción. También incluye reportes, Kardex, comparación de productos, auditoría, notificaciones, usuarios y permisos, separación de datos por empresa y soporte técnico con autorización temporal.
+El alcance funcional comprende catálogo con SKU y códigos de barras o QR, imágenes y etiquetas de identificación, bodegas y ubicaciones físicas, existencias y mínimos, entradas, salidas, transferencias, mermas, lotes FIFO y costos por recepción. También incluye reportes, Kardex, comparación de productos, auditoría, notificaciones, usuarios y permisos, separación de datos por empresa y soporte técnico con autorización temporal.
 
 El acceso se realiza mediante la aplicación web y un cliente de escritorio para Windows. Las integraciones de SMS, correo y buzón de contacto requieren la configuración de sus proveedores.
 
@@ -42,17 +43,18 @@ En ferreterías y tiendas de repuestos automotrices, las planillas y los registr
 | Framework web | Django 5.2 |
 | API REST | Django REST Framework |
 | Autenticación | Sesiones Django y SimpleJWT para la API, con validación del ámbito empresarial |
-| Base de datos | PostgreSQL 16; Neon para los entornos configurados en la nube |
+| Base de datos | PostgreSQL 16 en Docker y PostgreSQL administrado en Neon para los entornos en la nube |
 | Arquitectura de datos | Base central y una base operativa independiente por empresa |
 | Acceso a datos | Django ORM, enrutador de bases y psycopg |
 | Aplicación de escritorio | pywebview, Microsoft WebView2 y compilación con PyInstaller |
 | Frontend | Django Templates, Bootstrap 5.3, HTML, CSS y JavaScript |
 | Gráficos | Chart.js |
 | Escáner por cámara | html5-qrcode |
+| Imágenes de códigos y etiquetas | JsBarcode 3.12.3 para CODE128 y qrcode-generator 1.4.4 para QR; bibliotecas MIT incluidas en la versión publicada |
 | SMS | Twilio |
 | Correo transaccional | Resend mediante API HTTPS |
 | Buzón de contacto | Zoho Mail, mediante autorización y configuración del servicio |
-| Consulta de códigos | Catálogo propio de cada empresa; referencia de Open Food Facts en el perfil general anterior |
+| Consulta de códigos | Catálogo propio de cada empresa, con búsqueda por SKU o código asociado |
 | Imágenes de empresas | Almacenamiento privado compatible con S3 en producción |
 | Archivos estáticos | WhiteNoise |
 | Servidor WSGI | Gunicorn |
@@ -66,7 +68,7 @@ En ferreterías y tiendas de repuestos automotrices, las planillas y los registr
 
 ## Arquitectura SmartStock
 
-SmartStock utiliza un **monolito modular Django con arquitectura multiempresa y bases de datos independientes por empresa**. La central conserva el directorio, las cuentas internas, los pases de acceso, las atenciones de soporte y el buzón. Las bases empresariales conservan los usuarios operativos y el inventario de cada organización.
+SmartStock utiliza una **arquitectura monolítica modular multicapa con enfoque multiempresa (multi-tenant)**, implementada en Django y con bases de datos independientes por empresa. Organiza la presentación web, los servicios y reglas de negocio, y el acceso a datos mediante el ORM y el enrutador empresarial. La central conserva el directorio, las cuentas internas, los pases de acceso, las atenciones de soporte y el buzón. Las bases empresariales conservan los usuarios operativos y el inventario de cada organización.
 
 ```mermaid
 flowchart TB
@@ -129,8 +131,28 @@ El código académico y el despliegue público tienen su propia configuración. 
 - Existencias y mínimos por producto y bodega, con restricciones de integridad.
 - Resumen de inventario, estados vacíos explicados y comparación de productos.
 - Identidad visual y accesos asociados a la empresa.
+- Consulta de códigos dentro del catálogo empresarial, con conservación de los valores ya registrados.
 
 La búsqueda por código consulta productos activos e inactivos del catálogo empresarial, detecta coincidencias y permite completar manualmente una ficha nueva. [Guía de búsqueda y registro de códigos](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/codigos-producto.md).
+
+### Códigos de barras, QR y etiquetas
+
+La versión publicada incorpora:
+
+- Imágenes de cada código en **Catálogo → Ver detalle → Códigos asociados**, con identificación del principal.
+- Descarga de imágenes en **PNG** y **SVG**, conservando el valor del código.
+- Impresión individual desde el detalle o desde **Más acciones → Imprimir etiqueta**.
+- Selección de productos entre páginas para imprimir hasta **200 productos**, con entre **1 y 50 copias** por producto y un máximo de **1.000 etiquetas** por operación.
+- Vista previa **A4**, con empresa, nombre del producto, SKU e imagen del código. La impresión conjunta utiliza el código principal.
+- Creación opcional de un código interno **CODE128** al registrar un producto sin códigos, o desde su detalle si el usuario tiene permiso de edición.
+- Identificadores internos con formato `SS-` seguido de 12 caracteres hexadecimales. Se conservan los códigos del fabricante y los identificadores existentes.
+- Generación local de imágenes mediante JsBarcode y qrcode-generator, incluidos en los archivos estáticos de SmartStock.
+- Validación de permisos y empresa en el servidor. Descargar e imprimir no modifica existencias ni genera movimientos o SMS.
+
+Al cambiar los filtros o el orden se limpia la selección. Para las etiquetas, utiliza **escala 100 %**, desactiva los encabezados y pies del navegador y prueba una etiqueta con el lector antes de imprimir toda la selección. La vista previa de **100 etiquetas de productos activos de La Fragua** y la descarga PNG se comprobaron en producción el **30/11/2026**.
+
+La incorporación de estas funciones se documenta en el [PR #33 del repositorio operativo](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33) y en su [guía actualizada de códigos y etiquetas](https://github.com/jadelgad0s/SmartStock-multiempresa/blob/e3b80190758137b407be0483e2ff57dc50631938/docs/modulos/codigos-producto.md). El estado de la copia académica se indica en **Manuales y documentación**.
+
 
 ### Movimientos
 
@@ -158,8 +180,9 @@ Por ejemplo, una salida de 12 unidades sobre un lote A con 10 y un lote B poster
 - Límites configurables y control de avisos repetidos.
 - Callback de estado con validación de firma.
 - Diagnóstico de envíos y permisos específicos para su gestión.
+- Separación de la cola y del historial de envíos por empresa.
 
-Los envíos reales dependen de las credenciales, destinatarios y condiciones del proveedor. Docker mantiene los SMS desactivados de forma predeterminada. [Guía de alertas SMS](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/alertas-sms.md).
+La integración se verificó en producción mediante un SMS de prueba con estado **entregado** y recepción del callback firmado de Twilio. Los envíos reales dependen de las credenciales, destinatarios autorizados, cuota configurada y condiciones del proveedor. Docker mantiene los SMS desactivados de forma predeterminada. [Guía de alertas SMS](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/alertas-sms.md).
 
 ### Reportes
 
@@ -185,13 +208,15 @@ Consultar el inventario de un cliente requiere autorización vigente, incluso pa
 
 ## APIs expuestas
 
-La API REST utiliza el prefijo `/api/v1/`. Las operaciones requieren el contexto empresarial y los permisos correspondientes.
+La API REST de la versión publicada utiliza el prefijo `/api/v1/`. Las operaciones requieren el contexto empresarial y los permisos correspondientes.
 
 | Ruta | Función |
 | --- | --- |
 | `/api/v1/auth/` | Autenticación y operaciones de la cuenta. |
 | `/api/v1/usuarios/` | Usuarios, roles y permisos. |
 | `/api/v1/productos/` | Catálogo, consulta de códigos, movimientos, mermas, transferencias, resumen y notificaciones. |
+| `GET /api/v1/productos/etiquetas/?ids=1,2,3` | Datos de los productos seleccionados y sus códigos para preparar etiquetas en la versión publicada. |
+| `POST /api/v1/productos/{id}/codigo-interno/` | Creación de un código interno si el producto carece de códigos, con permiso de edición y registro en auditoría. |
 | `/api/v1/bodegas/` | Gestión de bodegas. |
 | `/api/v1/ubicaciones/` | Organización física del almacenamiento. |
 | `/api/v1/reportes/` | Consultas de inventario y Kardex. |
@@ -205,12 +230,13 @@ El panel interno utiliza `/sistema/` y cada empresa dispone de `/soporte/` para 
 | Servicio | Uso |
 | --- | --- |
 | **Twilio** | Alertas SMS y recepción de estados firmados. |
-| **Open Food Facts** | Consulta externa conservada como referencia del perfil general anterior. La búsqueda del catálogo empresarial utiliza exclusivamente su propia base. |
 | **Resend** | Correos transaccionales, incluidos enlaces de recuperación. |
 | **Zoho Mail** | Acceso autorizado al buzón de contacto de SmartStock. |
 | **Almacenamiento compatible con S3** | Conservación privada de imágenes por empresa en producción. |
 
 Las integraciones requieren configuración del entorno. En Docker, los correos se muestran en los registros y las imágenes se guardan en un volumen local.
+
+La consulta por SKU o código asociado utiliza la base de datos de la empresa. Las imágenes de códigos de barras y QR se generan localmente con bibliotecas incluidas en SmartStock.
 
 ## Instrucciones para ejecutar el proyecto localmente
 
@@ -304,6 +330,8 @@ El resultado se genera en `dist\SmartStock.exe`. [Guía de escritorio y compilac
 
 Las suites cubren usuarios, permisos, separación de empresas, inventario, FIFO, soporte, auditoría e interfaz. Utilizan bases desechables y simulan proveedores externos.
 
+La mejora de códigos y etiquetas se validó en el repositorio operativo con **730 pruebas del servidor en PostgreSQL**, **19 pruebas de navegador con Chrome** y **385 pruebas JavaScript**. El recorrido de etiquetas comprueba la descarga real PNG/SVG, el XML del SVG, la vista previa de impresión, la creación de un código interno, las copias y la vista móvil. Además, un lector de software recuperó el valor exacto de imágenes CODE128 y QR. [Revisión y comprobaciones de la mejora](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33).
+
 Desde la carpeta de la aplicación, con el entorno activado:
 
 ```bat
@@ -327,7 +355,15 @@ Las comprobaciones de bloqueo y concurrencia requieren PostgreSQL aislado. Las p
 | Arquitectura y organización | [Guía técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/arquitectura.md) |
 | Despliegue en Render | [Guía de producción](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/produccion-render.md) |
 
-Este repositorio reúne el código y las evidencias académicas. La aplicación se incorporó desde `jadelgad0s/SmartStock-multiempresa` en la revisión `d32059041a47395dfba1a66aa8d774a1ba07903e`.
+Este repositorio reúne el código y las evidencias académicas. El estado comprobado al **30/11/2026** es:
+
+| Componente | Revisión y estado |
+| --- | --- |
+| Aplicación incluida en Fase 2 | Incorporada desde `jadelgad0s/SmartStock-multiempresa` en `d32059041a47395dfba1a66aa8d774a1ba07903e`. |
+| Repositorio operativo y versión publicada | [Revisión `e3b8019`](https://github.com/jadelgad0s/SmartStock-multiempresa/commit/e3b80190758137b407be0483e2ff57dc50631938), con las imágenes de códigos y etiquetas del [PR #33](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33). |
+| Comprobaciones en producción | Migración FIFO aplicada en ambas bases empresariales, SMS de prueba entregado y vista previa de 100 etiquetas de La Fragua verificada. |
+
+**La copia de la aplicación incluida en Fase 2 todavía debe sincronizarse con la revisión de etiquetas publicada.** Las instrucciones locales de este README corresponden al código incluido en este repositorio. La [guía actualizada de etiquetas](https://github.com/jadelgad0s/SmartStock-multiempresa/blob/e3b80190758137b407be0483e2ff57dc50631938/docs/modulos/codigos-producto.md) corresponde a la versión operativa indicada en la tabla.
 
 ## Metodología de trabajo
 
