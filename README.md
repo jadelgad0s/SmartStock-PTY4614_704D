@@ -350,7 +350,7 @@ Las comprobaciones de bloqueo y concurrencia requieren PostgreSQL aislado. Las p
 | Documento | Ubicación |
 | --- | --- |
 | Visión del producto | [Leer en GitHub](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/An%C3%A1lisis%20y%20Requisitos/Vision_del_Producto_SmartStock.md) · [Documento Word](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/An%C3%A1lisis%20y%20Requisitos/Vision_del_Producto_SmartStock.docx) |
-| Manual de usuario y manual de instalación | [Carpeta de manuales](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/) |
+| Manual de usuario 1.3 y manual de instalación 1.4 | [Manuales actualizados el 30/11/2026](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales/), con códigos y etiquetas, Docker, respaldos y configuración de despliegue. |
 | Documentación técnica por módulo | [Índice de guías](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/README.md) |
 | Arquitectura y organización | [Guía técnica](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/arquitectura.md) |
 | Despliegue en Render | [Guía de producción](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/desarrollo/produccion-render.md) |
@@ -412,3 +412,4 @@ Dentro de **Fase 2 → Evidencias Proyecto** se encuentran las evidencias de doc
 **Docente y cliente académico:** Julio Manuel Tapia Acevedo.
 
 **Equipo SmartStock:** Javier Delgado, Iván Díaz, Joaquín Valenzuela y Angelo Figueroa.
+
