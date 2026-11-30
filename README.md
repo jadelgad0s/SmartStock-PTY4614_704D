@@ -11,7 +11,7 @@ El proyecto académico utiliza **Ferretería La Fragua** y **Repuestos Punto Mot
 El sistema permite:
 
 - Registrar productos con SKU y códigos de barras o QR, buscar y escanear códigos dentro del catálogo de la empresa.
-- Visualizar los códigos, descargar sus imágenes en PNG o SVG e imprimir etiquetas individuales o por selección en la versión publicada.
+- Visualizar los códigos, descargar sus imágenes en PNG o SVG e imprimir etiquetas individuales o por selección.
 - Crear bodegas y organizar pasillos, estanterías, niveles y ubicaciones físicas.
 - Registrar entradas, salidas, transferencias y mermas, manteniendo trazabilidad por producto y bodega.
 - Gestionar lotes con fecha de recepción y costo unitario opcional, aplicando FIFO a las salidas.
@@ -50,7 +50,7 @@ En ferreterías y tiendas de repuestos automotrices, las planillas y los registr
 | Frontend | Django Templates, Bootstrap 5.3, HTML, CSS y JavaScript |
 | Gráficos | Chart.js |
 | Escáner por cámara | html5-qrcode |
-| Imágenes de códigos y etiquetas | JsBarcode 3.12.3 para CODE128 y qrcode-generator 1.4.4 para QR; bibliotecas MIT incluidas en la versión publicada |
+| Imágenes de códigos y etiquetas | JsBarcode 3.12.3 para CODE128 y qrcode-generator 1.4.4 para QR; bibliotecas MIT incluidas en los archivos estáticos |
 | SMS | Twilio |
 | Correo transaccional | Resend mediante API HTTPS |
 | Buzón de contacto | Zoho Mail, mediante autorización y configuración del servicio |
@@ -137,7 +137,7 @@ La búsqueda por código consulta productos activos e inactivos del catálogo em
 
 ### Códigos de barras, QR y etiquetas
 
-La versión publicada incorpora:
+El catálogo incorpora:
 
 - Imágenes de cada código en **Catálogo → Ver detalle → Códigos asociados**, con identificación del principal.
 - Descarga de imágenes en **PNG** y **SVG**, conservando el valor del código.
@@ -151,7 +151,7 @@ La versión publicada incorpora:
 
 Al cambiar los filtros o el orden se limpia la selección. Para las etiquetas, utiliza **escala 100 %**, desactiva los encabezados y pies del navegador y prueba una etiqueta con el lector antes de imprimir toda la selección. La vista previa de **100 etiquetas de productos activos de La Fragua** y la descarga PNG se comprobaron en producción el **30/11/2026**.
 
-La incorporación de estas funciones se documenta en el [PR #33 del repositorio operativo](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33) y en su [guía actualizada de códigos y etiquetas](https://github.com/jadelgad0s/SmartStock-multiempresa/blob/e3b80190758137b407be0483e2ff57dc50631938/docs/modulos/codigos-producto.md). El estado de la copia académica se indica en **Manuales y documentación**.
+La incorporación de estas funciones se documenta en el [PR #33 del repositorio operativo](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33) y en su [guía actualizada de códigos y etiquetas](https://github.com/jadelgad0s/SmartStock-multiempresa/blob/e3b80190758137b407be0483e2ff57dc50631938/docs/modulos/codigos-producto.md). La copia académica incluye estas funciones y su revisión de origen se indica en **Manuales y documentación**.
 
 
 ### Movimientos
@@ -208,14 +208,14 @@ Consultar el inventario de un cliente requiere autorización vigente, incluso pa
 
 ## APIs expuestas
 
-La API REST de la versión publicada utiliza el prefijo `/api/v1/`. Las operaciones requieren el contexto empresarial y los permisos correspondientes.
+La API REST utiliza el prefijo `/api/v1/`. Las operaciones requieren el contexto empresarial y los permisos correspondientes.
 
 | Ruta | Función |
 | --- | --- |
 | `/api/v1/auth/` | Autenticación y operaciones de la cuenta. |
 | `/api/v1/usuarios/` | Usuarios, roles y permisos. |
 | `/api/v1/productos/` | Catálogo, consulta de códigos, movimientos, mermas, transferencias, resumen y notificaciones. |
-| `GET /api/v1/productos/etiquetas/?ids=1,2,3` | Datos de los productos seleccionados y sus códigos para preparar etiquetas en la versión publicada. |
+| `GET /api/v1/productos/etiquetas/?ids=1,2,3` | Datos de los productos seleccionados y sus códigos para preparar etiquetas. |
 | `POST /api/v1/productos/{id}/codigo-interno/` | Creación de un código interno si el producto carece de códigos, con permiso de edición y registro en auditoría. |
 | `/api/v1/bodegas/` | Gestión de bodegas. |
 | `/api/v1/ubicaciones/` | Organización física del almacenamiento. |
@@ -359,11 +359,11 @@ Este repositorio reúne el código y las evidencias académicas. El estado compr
 
 | Componente | Revisión y estado |
 | --- | --- |
-| Aplicación incluida en Fase 2 | Incorporada desde `jadelgad0s/SmartStock-multiempresa` en `d32059041a47395dfba1a66aa8d774a1ba07903e`. |
+| Aplicación incluida en Fase 2 | Código operativo sincronizado con `jadelgad0s/SmartStock-multiempresa` en `e3b80190758137b407be0483e2ff57dc50631938`, incluidas las imágenes de códigos y etiquetas. Conserva la configuración y documentación adaptadas al repositorio académico. |
 | Repositorio operativo y versión publicada | [Revisión `e3b8019`](https://github.com/jadelgad0s/SmartStock-multiempresa/commit/e3b80190758137b407be0483e2ff57dc50631938), con las imágenes de códigos y etiquetas del [PR #33](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33). |
 | Comprobaciones en producción | Migración FIFO aplicada en ambas bases empresariales, SMS de prueba entregado y vista previa de 100 etiquetas de La Fragua verificada. |
 
-**La copia de la aplicación incluida en Fase 2 todavía debe sincronizarse con la revisión de etiquetas publicada.** Las instrucciones locales de este README corresponden al código incluido en este repositorio. La [guía actualizada de etiquetas](https://github.com/jadelgad0s/SmartStock-multiempresa/blob/e3b80190758137b407be0483e2ff57dc50631938/docs/modulos/codigos-producto.md) corresponde a la versión operativa indicada en la tabla.
+La aplicación de Fase 2 incluye el código, las bibliotecas y las pruebas de etiquetas de esta revisión. Las instrucciones locales de este README y la [guía de códigos y etiquetas](Fase%202/Evidencias%20Proyecto/Evidencias%20de%20sistema/Aplicaci%C3%B3n/SmartStock/smartstock/docs/modulos/codigos-producto.md) corresponden a la copia académica sincronizada.
 
 ## Metodología de trabajo
 
