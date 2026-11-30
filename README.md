@@ -20,7 +20,15 @@ El sistema permite:
 - Solicitar soporte y autorizar accesos temporales con permisos específicos, duración, revocación y auditoría.
 - Consultar notificaciones y alertas internas, y utilizar SMS, recuperación por correo y buzón de contacto según la configuración de sus proveedores.
 
-El proyecto contempla una aplicación web y un cliente de escritorio para Windows. Su alcance comprende cantidades, costos por recepción y movimientos de inventario de artículos de ferretería y repuestos automotrices. Ventas, facturación, control de temperatura y gestión de vencimientos mediante FEFO quedan fuera del alcance actual.
+### Alcance del producto
+
+SmartStock está dirigido a **pequeñas y medianas empresas de los rubros ferretero y de repuestos automotrices**, como ferreterías y tiendas de repuestos. Gestiona el inventario de herramientas, materiales, insumos y piezas almacenados en sus bodegas. Ferretería La Fragua y Repuestos Punto Motor representan estos rubros en la demostración académica.
+
+El alcance funcional comprende catálogo con SKU y códigos de barras o QR, bodegas y ubicaciones físicas, existencias y mínimos, entradas, salidas, transferencias, mermas, lotes FIFO y costos por recepción. También incluye reportes, Kardex, comparación de productos, auditoría, notificaciones, usuarios y permisos, separación de datos por empresa y soporte técnico con autorización temporal.
+
+El acceso se realiza mediante la aplicación web y un cliente de escritorio para Windows. Las integraciones de SMS, correo y buzón de contacto requieren la configuración de sus proveedores.
+
+**Fuera del alcance actual:** ventas, facturación, control de temperatura y gestión de vencimientos mediante FEFO.
 
 ### Problema que resuelve
 
