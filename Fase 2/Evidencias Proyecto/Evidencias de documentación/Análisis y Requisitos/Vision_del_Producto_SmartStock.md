@@ -1,16 +1,16 @@
 # Visión del producto SmartStock
 
-**Versión 1.0 · 29 de noviembre de 2026**
+**Versión 1.1 · 29 de noviembre de 2026**
 
 Este documento define a quién se dirige SmartStock, las necesidades que atiende y el valor que busca aportar. Orienta el alcance y las prioridades del producto en el proyecto académico de Ingeniería en Informática de Duoc UC.
 
 ## Visión
 
-Facilitar que las pequeñas y medianas empresas mantengan un inventario organizado y trazable, con información confiable sobre las existencias y los movimientos de sus productos, para apoyar la operación de sus bodegas y las decisiones de reposición.
+Facilitar que las pequeñas y medianas empresas de los rubros ferretero y de repuestos automotrices mantengan un inventario organizado y trazable, con información confiable sobre las existencias y los movimientos de sus productos, para apoyar la operación de sus bodegas y las decisiones de reposición.
 
 ## Usuarios y empresas destinatarias
 
-SmartStock está dirigido a pequeñas y medianas empresas comerciales que administran productos almacenados en bodegas, especialmente negocios como ferreterías y tiendas de repuestos.
+SmartStock está dirigido a pequeñas y medianas empresas del comercio ferretero y de repuestos automotrices. Su público objetivo son ferreterías y tiendas de repuestos que necesitan controlar el inventario de sus herramientas, materiales, insumos y piezas almacenados en bodegas.
 
 | Usuario | Necesidad |
 | --- | --- |
@@ -19,11 +19,11 @@ SmartStock está dirigido a pequeñas y medianas empresas comerciales que admini
 | Operador | Registrar y consultar las operaciones permitidas por su perfil. |
 | Equipo de SmartStock | Administrar la plataforma y atender solicitudes de soporte con autorización de la empresa. |
 
-Ferretería La Fragua y Repuestos Punto Motor se utilizan como empresas de demostración del proyecto académico.
+Ferretería La Fragua y Repuestos Punto Motor representan estos dos rubros y se utilizan como empresas de demostración del proyecto académico.
 
 ## Problema y necesidades
 
-El uso de registros manuales y planillas dispersas dificulta conocer las existencias disponibles, localizar productos y reconstruir sus movimientos. Esto puede provocar diferencias de inventario, reposiciones tardías y dificultades para identificar el origen de una operación.
+En estos negocios, el uso de registros manuales y planillas dispersas dificulta conocer las existencias disponibles, localizar productos y reconstruir sus movimientos. Esto puede provocar diferencias de inventario, reposiciones tardías y dificultades para identificar el origen de una operación.
 
 - Consultar cantidades disponibles por producto y bodega.
 - Identificar productos mediante SKU y códigos de barras o QR.
@@ -34,13 +34,13 @@ El uso de registros manuales y planillas dispersas dificulta conocer las existen
 
 ## Propuesta de valor
 
-SmartStock reúne el catálogo, las bodegas, las existencias y los movimientos en una plataforma accesible desde el navegador y un cliente Windows.
+SmartStock reúne el catálogo, las bodegas, las existencias y los movimientos de ferreterías y tiendas de repuestos automotrices en una plataforma accesible desde el navegador y un cliente Windows.
 
 Cada empresa mantiene sus datos y permisos en una base independiente. Los lotes permiten seguir las recepciones y el consumo de existencias, mientras que los reportes, el Kardex y la auditoría permiten revisar lo ocurrido. El soporte técnico se realiza mediante permisos temporales autorizados por el administrador de la empresa.
 
 ## Objetivos del producto
 
-1. Facilitar el registro y la consulta del inventario.
+1. Facilitar el registro y la consulta del inventario en ferreterías y tiendas de repuestos automotrices.
 2. Disminuir errores asociados a registros dispersos y operaciones duplicadas.
 3. Mejorar la trazabilidad de productos, lotes y movimientos.
 4. Apoyar decisiones de reposición mediante existencias, alertas y reportes.
@@ -50,7 +50,7 @@ Estos objetivos deben evaluarse mediante pruebas funcionales, comprobaciones de 
 
 ## Alcance
 
-El producto comprende catálogo, bodegas, ubicaciones físicas, stock, movimientos, lotes FIFO, mermas, reportes, auditoría, usuarios y soporte autorizado.
+El producto comprende la gestión del inventario de artículos de ferretería y repuestos automotrices, mediante catálogo, bodegas, ubicaciones físicas, stock, movimientos, lotes FIFO, mermas, reportes, auditoría, usuarios y soporte autorizado.
 
 Ventas, facturación, control de temperatura y gestión de vencimientos mediante FEFO quedan fuera del alcance actual.
 

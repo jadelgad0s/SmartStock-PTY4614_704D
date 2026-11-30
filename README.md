@@ -4,9 +4,9 @@
 
 ### Descripción
 
-SmartStock es una plataforma web de gestión de inventario para pequeñas y medianas empresas del sector comercial. Permite administrar productos, bodegas, ubicaciones y movimientos, con datos y permisos independientes para cada empresa.
+SmartStock es una plataforma web de gestión de inventario dirigida a pequeñas y medianas empresas de los rubros ferretero y de repuestos automotrices. Su público objetivo son ferreterías y tiendas de repuestos que administran herramientas, materiales, insumos y piezas en sus bodegas. Permite administrar productos, bodegas, ubicaciones y movimientos, con datos y permisos independientes para cada empresa.
 
-El proyecto académico utiliza **Ferretería La Fragua** y **Repuestos Punto Motor** como empresas de demostración. Cada una dispone de su propia base de datos, usuarios, catálogo, existencias e historial. El equipo de SmartStock administra la plataforma desde un panel central.
+El proyecto académico utiliza **Ferretería La Fragua** y **Repuestos Punto Motor** como empresas de demostración que representan estos dos rubros. Cada una dispone de su propia base de datos, usuarios, catálogo, existencias e historial. El equipo de SmartStock administra la plataforma desde un panel central.
 
 El sistema permite:
 
@@ -20,11 +20,11 @@ El sistema permite:
 - Solicitar soporte y autorizar accesos temporales con permisos específicos, duración, revocación y auditoría.
 - Consultar notificaciones y alertas internas, y utilizar SMS, recuperación por correo y buzón de contacto según la configuración de sus proveedores.
 
-El proyecto contempla una aplicación web y un cliente de escritorio para Windows. Su alcance comprende cantidades, costos por recepción y movimientos de inventario. Ventas, facturación, control de temperatura y gestión de vencimientos mediante FEFO quedan fuera del alcance actual.
+El proyecto contempla una aplicación web y un cliente de escritorio para Windows. Su alcance comprende cantidades, costos por recepción y movimientos de inventario de artículos de ferretería y repuestos automotrices. Ventas, facturación, control de temperatura y gestión de vencimientos mediante FEFO quedan fuera del alcance actual.
 
 ### Problema que resuelve
 
-Las planillas y los registros en papel dificultan conocer las existencias de cada bodega, detectar diferencias y reconstruir movimientos. SmartStock reúne esa información por empresa, permite identificar necesidades de reposición y conserva la trazabilidad de las operaciones. La comparación de productos y los reportes apoyan las decisiones sobre inventario.
+En ferreterías y tiendas de repuestos automotrices, las planillas y los registros en papel dificultan conocer las existencias de cada bodega, detectar diferencias y reconstruir movimientos. SmartStock reúne esa información por empresa, permite identificar necesidades de reposición y conserva la trazabilidad de las operaciones. La comparación de productos y los reportes apoyan las decisiones sobre inventario.
 
 ## Tecnologías
 
