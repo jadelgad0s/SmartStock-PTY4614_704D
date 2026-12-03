@@ -1,0 +1,656 @@
+// SmartStock | smartstock_empresarial.dbml
+// Actualizado: 30/11/2026. Código académico: 72d2d6becb6c35ab6ca6b06c0a7eff6850825c0c.
+// Fuente: DBML del 25/11 contrastado con modelos actuales y productos.0008_lotes_fifo.
+// Esquema esperado según código; no certifica el estado de las bases activas.
+// El DBML no almacena las posiciones: se conservan en el diagrama guardado en dbdiagram.io.
+
+Project smartstock_empresarial {
+  database_type: 'PostgreSQL'
+  Note: 'Esquema común a ferreteria_la_fragua y repuestos_punto_motor, en bases independientes. No se declaran FK entre bases distintas.'
+}
+
+// ==========================================================================
+// 01. CATÁLOGO Y STOCK
+// ==========================================================================
+
+Table productos {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  activo boolean [not null]
+  sku varchar(50) [not null, unique]
+  nombre varchar(200) [not null]
+  descripcion text [not null]
+  precio_referencia numeric(12,2) [not null]
+  imagen varchar(100) [null]
+  ficha_externa_id bigint [null, note: 'Relación heredada que se conserva en el modelo; no significa que exista consulta externa activa en la aplicación empresarial.']
+}
+
+Table codigos_barra {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(100) [not null, unique]
+  tipo varchar(10) [not null]
+  es_principal boolean [not null]
+  producto_id bigint [not null]
+}
+
+Table stock_bodega {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  cantidad_total integer [not null]
+  bodega_id bigint [not null]
+  producto_id bigint [not null]
+
+  indexes {
+    (producto_id, bodega_id) [unique]
+  }
+  // CHECK stock_cantidad_rango=(((cantidad_total >= 0) AND (cantidad_total <= 2147483647)))
+}
+
+Table stock_minimo {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  cantidad_minima integer [not null]
+  bodega_id bigint [not null]
+  producto_id bigint [not null]
+
+  indexes {
+    (producto_id, bodega_id) [unique]
+  }
+  // CHECK minimo_cantidad_rango=(((cantidad_minima >= 0) AND (cantidad_minima <= 2147483647)))
+}
+
+// ==========================================================================
+// 02. BODEGAS Y UBICACIONES
+// ==========================================================================
+
+Table bodegas {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  nombre varchar(100) [not null]
+  direccion varchar(200) [not null]
+  activa boolean [not null]
+}
+
+Table pasillos {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(20) [not null]
+  bodega_id bigint [not null]
+}
+
+Table estanterias {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(20) [not null]
+  pasillo_id bigint [not null]
+}
+
+Table niveles {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(20) [not null]
+  estanteria_id bigint [not null]
+}
+
+Table ubicaciones {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(20) [not null]
+  capacidad_maxima integer [not null]
+  nivel_id bigint [not null]
+}
+
+Table producto_ubicacion {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  cantidad integer [not null]
+  producto_id bigint [not null]
+  ubicacion_id bigint [not null]
+}
+
+// ==========================================================================
+// 03. OPERACIONES
+// ==========================================================================
+
+Table tipo_movimiento {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  nombre varchar(50) [not null]
+  operacion varchar(1) [not null]
+}
+
+Table movimientos {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  documento_referencia varchar(100) [not null]
+  bodega_id bigint [not null]
+  usuario_id bigint [not null]
+  tipo_id bigint [not null]
+  solicitud_id uuid [null, unique, note: 'Identificador único opcional para reconocer una solicitud de movimiento.']
+  confirmacion jsonb [not null, note: 'Datos de confirmación de la operación.']
+}
+
+Table detalle_movimiento {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  cantidad integer [not null]
+  producto_id bigint [not null]
+  movimiento_id bigint [not null]
+  // CHECK detalle_mov_cantidad_rango=(((cantidad >= 1) AND (cantidad <= 2147483647)))
+}
+
+Table transferencias {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  estado varchar(20) [not null]
+  bodega_destino_id bigint [not null]
+  bodega_origen_id bigint [not null]
+  usuario_id bigint [not null]
+}
+
+Table detalle_transferencia {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  cantidad integer [not null]
+  producto_id bigint [not null]
+  transferencia_id bigint [not null]
+  // CHECK detalle_transfer_cantidad_rango=(((cantidad >= 1) AND (cantidad <= 2147483647)))
+}
+
+Table motivo_merma {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  descripcion varchar(100) [not null]
+}
+
+Table mermas {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  cantidad integer [not null]
+  bodega_id bigint [not null]
+  producto_id bigint [not null]
+  usuario_id bigint [not null]
+  motivo_id bigint [not null]
+  observacion text [not null]
+  // CHECK merma_cantidad_rango=(((cantidad >= 1) AND (cantidad <= 2147483647)))
+}
+
+Table historial_movimientos {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  tipo_registro varchar(50) [not null]
+  registro_id integer [not null]
+  descripcion text [not null]
+  producto_id bigint [not null]
+}
+
+// ==========================================================================
+// 04. LOTES Y FIFO
+// ==========================================================================
+
+Table lotes {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  producto_id bigint [not null]
+  codigo varchar(40) [not null, unique]
+  referencia varchar(100) [not null]
+  fecha_recepcion timestamptz [not null]
+  cantidad_inicial integer [not null]
+  costo_unitario numeric(12,2) [null, note: 'Puede ser NULL cuando no se conoce el costo de la recepción; NULL no equivale a costo cero.']
+  es_saldo_inicial boolean [not null]
+
+  Note: 'Recepciones de producto con fecha y costo. La prioridad FIFO conserva la recepción original al transferir existencias.'
+  // CHECK lote_cantidad_rango: cantidad_inicial entre 1 y 2147483647
+  // CHECK lote_costo_no_negativo: costo_unitario nulo o >= 0
+}
+
+Table existencias_lote {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  lote_id bigint [not null]
+  bodega_id bigint [not null]
+  cantidad integer [not null]
+
+  indexes {
+    (lote_id, bodega_id) [unique]
+  }
+
+  Note: 'Saldo de un lote por bodega. El par lote_id y bodega_id es único.'
+  // CHECK existencia_lote_rango: cantidad entre 0 y 2147483647
+}
+
+Table detalles_lote {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  lote_id bigint [not null]
+  detalle_movimiento_id bigint [null]
+  merma_id bigint [null]
+  cantidad integer [not null]
+
+  indexes {
+    (lote_id, detalle_movimiento_id) [unique]
+    (lote_id, merma_id) [unique]
+  }
+
+  Note: 'Desglose de consumo por lote. Exactamente uno de detalle_movimiento_id o merma_id debe tener valor; nunca ambos.'
+  // CHECK detalle_lote_rango: cantidad entre 1 y 2147483647
+  // CHECK detalle_lote_origen_unico: exactamente uno de detalle_movimiento_id o merma_id no es nulo
+}
+
+// ==========================================================================
+// 05. ALERTAS Y NOTIFICACIONES
+// ==========================================================================
+
+Table tipo_alerta {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  nombre varchar(50) [not null]
+  nivel_gravedad integer [not null]
+}
+
+Table alertas {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  mensaje text [not null]
+  activa boolean [not null]
+  producto_id bigint [not null]
+  bodega_id bigint [not null]
+  tipo_id bigint [not null]
+}
+
+Table log_alertas {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  accion varchar(100) [not null]
+  alerta_id bigint [not null]
+  usuario_id bigint [null]
+}
+
+Table estado_stock_sms {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  ciclo uuid [not null]
+  nivel_maximo smallint [not null]
+  bodega_id bigint [not null]
+  producto_id bigint [not null]
+
+  indexes {
+    (producto_id, bodega_id) [unique]
+  }
+  // CHECK estado_stock_sms_nivel_maximo_check=((nivel_maximo >= 0))
+}
+
+Table envios_alertas_sms {
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  id uuid [pk, not null]
+  ciclo uuid [not null]
+  nivel smallint [not null]
+  sku varchar(50) [not null]
+  producto_nombre varchar(200) [not null]
+  bodega_nombre varchar(100) [not null]
+  cantidad integer [not null]
+  minimo integer [not null]
+  destinatario varchar(16) [not null]
+  mensaje varchar(160) [not null]
+  estado varchar(20) [not null]
+  intentos smallint [not null]
+  ultimo_intento timestamptz [null]
+  proximo_intento timestamptz [null]
+  twilio_sid varchar(34) [null, unique]
+  codigo_error varchar(12) [not null]
+  detalle varchar(200) [not null]
+  bodega_id bigint [null]
+  producto_id bigint [null]
+
+  indexes {
+    (ciclo, nivel, destinatario) [unique]
+  }
+  // CHECK envios_alertas_sms_intentos_check=((intentos >= 0))
+  // CHECK envios_alertas_sms_nivel_check=((nivel >= 0))
+}
+
+Table limite_diario_sms {
+  id bigint [pk, not null, increment]
+  fecha date [not null, unique]
+  intentos integer [not null]
+  // CHECK limite_diario_sms_intentos_check=((intentos >= 0))
+}
+
+Table notificaciones {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  tipo varchar(20) [not null]
+  titulo varchar(150) [not null]
+  mensaje text [not null]
+  link varchar(200) [not null]
+  leida boolean [not null]
+  usuario_destino_id bigint [not null]
+}
+
+// ==========================================================================
+// 06. REPORTES
+// ==========================================================================
+
+Table tipo_reporte {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  nombre varchar(50) [not null]
+  formato varchar(10) [not null]
+}
+
+Table reportes {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  archivo varchar(100) [not null]
+  parametros jsonb [null]
+  usuario_id bigint [null]
+  tipo_id bigint [not null]
+}
+
+// ==========================================================================
+// 07. IDENTIDAD Y AUDITORÍA
+// ==========================================================================
+
+Table usuarios {
+  id bigint [pk, not null, increment]
+  password varchar(128) [not null]
+  last_login timestamptz [null]
+  is_superuser boolean [not null]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  activo boolean [not null]
+  email varchar(254) [not null, unique]
+  nombres varchar(100) [not null]
+  apellidos varchar(100) [not null]
+  telefono varchar(20) [not null]
+  ultimo_login timestamptz [null]
+  intentos_fallidos integer [not null]
+  bloqueado_hasta timestamptz [null]
+  is_staff boolean [not null]
+  rol_id bigint [null]
+  // CHECK usuarios_intentos_fallidos_check=((intentos_fallidos >= 0))
+}
+
+Table roles {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  activo boolean [not null]
+  nombre varchar(50) [not null, unique]
+  codigo varchar(50) [not null, unique]
+  descripcion text [not null]
+  es_sistema boolean [not null]
+}
+
+Table rol_permiso {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  permiso_id bigint [not null]
+  rol_id bigint [not null]
+
+  indexes {
+    (rol_id, permiso_id) [unique]
+  }
+}
+
+Table permisos {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(100) [not null, unique]
+  nombre varchar(150) [not null]
+  descripcion text [not null]
+  modulo varchar(50) [not null]
+}
+
+Table sesiones {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  token_jti varchar(255) [not null, unique]
+  ip_address inet [null]
+  user_agent text [not null]
+  activa boolean [not null]
+  fecha_expiracion timestamptz [not null]
+  usuario_id bigint [not null]
+}
+
+Table auditoria {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  accion varchar(20) [not null]
+  modelo varchar(100) [not null]
+  objeto_id varchar(50) [not null]
+  descripcion text [not null]
+  ip_address inet [null]
+  user_agent text [not null]
+  usuario_id bigint [null]
+  actor jsonb [not null]
+  atencion_id uuid [null, note: 'Referencia lógica a una atención central; no hay FK entre bases independientes.']
+  cambios jsonb [not null]
+  empresa_codigo varchar(100) [not null]
+  empresa_nombre varchar(200) [not null]
+  modulo varchar(100) [not null]
+  operacion varchar(120) [not null]
+  resultado varchar(15) [not null]
+}
+
+// ==========================================================================
+// 08. TABLAS DE DJANGO Y JWT
+// ==========================================================================
+
+Table auth_group {
+  id integer [pk, not null, increment]
+  name varchar(150) [not null, unique]
+}
+
+Table usuarios_groups {
+  id bigint [pk, not null, increment]
+  usuario_id bigint [not null]
+  group_id integer [not null]
+
+  indexes {
+    (usuario_id, group_id) [unique]
+  }
+}
+
+Table auth_group_permissions {
+  id bigint [pk, not null, increment]
+  group_id integer [not null]
+  permission_id integer [not null]
+
+  indexes {
+    (group_id, permission_id) [unique]
+  }
+}
+
+Table auth_permission {
+  id integer [pk, not null, increment]
+  name varchar(255) [not null]
+  content_type_id integer [not null]
+  codename varchar(100) [not null]
+
+  indexes {
+    (content_type_id, codename) [unique]
+  }
+}
+
+Table usuarios_user_permissions {
+  id bigint [pk, not null, increment]
+  usuario_id bigint [not null]
+  permission_id integer [not null]
+
+  indexes {
+    (usuario_id, permission_id) [unique]
+  }
+}
+
+Table django_content_type {
+  id integer [pk, not null, increment]
+  app_label varchar(100) [not null]
+  model varchar(100) [not null]
+
+  indexes {
+    (app_label, model) [unique]
+  }
+}
+
+Table django_admin_log {
+  id integer [pk, not null, increment]
+  action_time timestamptz [not null]
+  object_id text [null]
+  object_repr varchar(200) [not null]
+  action_flag smallint [not null]
+  change_message text [not null]
+  content_type_id integer [null]
+  user_id bigint [not null]
+  // CHECK django_admin_log_action_flag_check=((action_flag >= 0))
+}
+
+Table token_blacklist_outstandingtoken {
+  id bigint [pk, not null, increment]
+  token text [not null]
+  created_at timestamptz [null]
+  expires_at timestamptz [not null]
+  user_id bigint [null]
+  jti varchar(255) [not null, unique]
+}
+
+Table token_blacklist_blacklistedtoken {
+  id bigint [pk, not null, increment]
+  blacklisted_at timestamptz [not null]
+  token_id bigint [not null, unique]
+}
+
+Table django_session {
+  session_key varchar(40) [pk, not null]
+  session_data text [not null]
+  expire_date timestamptz [not null]
+}
+
+Table django_migrations {
+  id bigint [pk, not null, increment]
+  app varchar(255) [not null]
+  name varchar(255) [not null]
+  applied timestamptz [not null]
+}
+
+// ==========================================================================
+// 09. TABLAS HEREDADAS DE CONSULTA EXTERNA
+// ==========================================================================
+
+Table fichas_producto_externas {
+  id bigint [pk, not null, increment]
+  gtin varchar(14) [not null, unique]
+  datos jsonb [not null]
+  vence timestamptz [not null]
+  fecha_consulta timestamptz [not null]
+
+  Note: 'Tabla heredada que permanece en el esquema. Su presencia no implica que Open Food Facts u otra API de consulta esté activa.'
+}
+
+Table cupos_consulta_externa {
+  proveedor varchar(40) [pk, not null]
+  intentos jsonb [not null]
+  bloqueado_hasta timestamptz [null]
+
+  Note: 'Control heredado de consultas externas; se conserva por fidelidad al modelo actual.'
+}
+
+// ==========================================================================
+// CLAVES FORÁNEAS FÍSICAS DEL MISMO ESQUEMA
+// ==========================================================================
+
+Ref: alertas.bodega_id > bodegas.id
+Ref: alertas.producto_id > productos.id
+Ref: alertas.tipo_id > tipo_alerta.id
+Ref: auditoria.usuario_id >? usuarios.id
+Ref: auth_group_permissions.permission_id > auth_permission.id
+Ref: auth_group_permissions.group_id > auth_group.id
+Ref: auth_permission.content_type_id > django_content_type.id
+Ref: codigos_barra.producto_id > productos.id
+Ref: detalle_movimiento.movimiento_id > movimientos.id
+Ref: detalle_movimiento.producto_id > productos.id
+Ref: detalle_transferencia.transferencia_id > transferencias.id
+Ref: detalle_transferencia.producto_id > productos.id
+Ref: django_admin_log.content_type_id >? django_content_type.id
+Ref: django_admin_log.user_id > usuarios.id
+Ref: envios_alertas_sms.bodega_id >? bodegas.id
+Ref: envios_alertas_sms.producto_id >? productos.id
+Ref: estado_stock_sms.bodega_id > bodegas.id
+Ref: estado_stock_sms.producto_id > productos.id
+Ref: estanterias.pasillo_id > pasillos.id
+Ref: historial_movimientos.producto_id > productos.id
+Ref: log_alertas.alerta_id > alertas.id
+Ref: log_alertas.usuario_id >? usuarios.id
+Ref: mermas.bodega_id > bodegas.id
+Ref: mermas.motivo_id > motivo_merma.id
+Ref: mermas.producto_id > productos.id
+Ref: mermas.usuario_id > usuarios.id
+Ref: movimientos.bodega_id > bodegas.id
+Ref: movimientos.tipo_id > tipo_movimiento.id
+Ref: movimientos.usuario_id > usuarios.id
+Ref: niveles.estanteria_id > estanterias.id
+Ref: notificaciones.usuario_destino_id > usuarios.id
+Ref: pasillos.bodega_id > bodegas.id
+Ref: producto_ubicacion.producto_id > productos.id
+Ref: producto_ubicacion.ubicacion_id > ubicaciones.id
+Ref: productos.ficha_externa_id >? fichas_producto_externas.id
+Ref: reportes.tipo_id > tipo_reporte.id
+Ref: reportes.usuario_id >? usuarios.id
+Ref: rol_permiso.permiso_id > permisos.id
+Ref: rol_permiso.rol_id > roles.id
+Ref: sesiones.usuario_id > usuarios.id
+Ref: stock_bodega.bodega_id > bodegas.id
+Ref: stock_bodega.producto_id > productos.id
+Ref: stock_minimo.bodega_id > bodegas.id
+Ref: stock_minimo.producto_id > productos.id
+Ref: token_blacklist_outstandingtoken.id - token_blacklist_blacklistedtoken.token_id
+Ref: token_blacklist_outstandingtoken.user_id >? usuarios.id
+Ref: transferencias.bodega_destino_id > bodegas.id
+Ref: transferencias.bodega_origen_id > bodegas.id
+Ref: transferencias.usuario_id > usuarios.id
+Ref: ubicaciones.nivel_id > niveles.id
+Ref: usuarios.rol_id >? roles.id
+Ref: usuarios_groups.group_id > auth_group.id
+Ref: usuarios_groups.usuario_id > usuarios.id
+Ref: usuarios_user_permissions.permission_id > auth_permission.id
+Ref: usuarios_user_permissions.usuario_id > usuarios.id
+Ref: lotes.producto_id > productos.id
+Ref: existencias_lote.lote_id > lotes.id
+Ref: existencias_lote.bodega_id > bodegas.id
+Ref: detalles_lote.lote_id > lotes.id
+Ref: detalles_lote.detalle_movimiento_id >? detalle_movimiento.id
+Ref: detalles_lote.merma_id >? mermas.id
