@@ -1,0 +1,359 @@
+// SmartStock | smartstock_central.dbml
+// Actualizado: 30/11/2026. Código académico: 72d2d6becb6c35ab6ca6b06c0a7eff6850825c0c.
+// Fuente: DBML del 25/11 contrastado con modelos actuales y productos.0008_lotes_fifo.
+// Esquema esperado según código; no certifica el estado de las bases activas.
+// El DBML no almacena las posiciones: se conservan en el diagrama guardado en dbdiagram.io.
+
+Project smartstock_central {
+  database_type: 'PostgreSQL'
+  Note: 'Base central de administración de SmartStock. No se declaran FK entre bases distintas.'
+}
+
+// ==========================================================================
+// 01. DIRECTORIO Y SOPORTE
+// ==========================================================================
+
+Table empresas {
+  id bigint [pk, not null, increment]
+  codigo varchar(60) [not null, unique]
+  nombre varchar(160) [not null]
+  alias_bd varchar(64) [not null, unique]
+  activa boolean [not null]
+  razon_social varchar(200) [not null]
+  rut varchar(12) [not null]
+  rubro varchar(20) [not null]
+  contacto_nombre varchar(160) [not null]
+  contacto_email varchar(254) [not null]
+  contacto_telefono varchar(30) [not null]
+  direccion varchar(250) [not null]
+  comuna varchar(100) [not null]
+  region varchar(100) [not null]
+  creada_en timestamptz [null]
+  actualizada_en timestamptz [null]
+  contacto_apellidos varchar(160) [not null]
+  // CREATE UNIQUE INDEX empresa_rut_unico ON public.empresas USING btree (rut) WHERE (NOT ((rut)::text = ''::text))
+}
+
+Table tickets_acceso {
+  id uuid [pk, not null]
+  usuario_id bigint [not null, note: 'Referencia lógica al usuario de la empresa indicada por empresa_id. No es una FK entre bases.']
+  huella_clave varchar(64) [not null]
+  origen varchar(300) [not null]
+  fecha_expiracion timestamptz [not null]
+  empresa_id bigint [not null]
+  // CHECK tickets_acceso_usuario_id_check=((usuario_id >= 0))
+}
+
+Table atenciones_soporte {
+  id uuid [pk, not null]
+  asunto varchar(160) [not null]
+  motivo text [not null]
+  estado varchar(12) [not null]
+  creada_en timestamptz [not null]
+  cerrada_en timestamptz [null]
+  resolucion text [not null]
+  empresa_id bigint [not null]
+  tecnico_id bigint [null]
+}
+
+Table accesos_soporte {
+  id uuid [pk, not null]
+  alcances jsonb [not null]
+  motivo text [not null]
+  minutos smallint [not null]
+  estado varchar(12) [not null]
+  solicitado_en timestamptz [not null]
+  decidido_en timestamptz [null]
+  expira_en timestamptz [null]
+  aprobador_id bigint [null, note: 'Identidad histórica del administrador empresarial que decide la solicitud. No es FK hacia otra base.']
+  aprobador_email varchar(254) [not null]
+  tecnico_id bigint [null]
+  atencion_id uuid [not null]
+  // CHECK accesos_soporte_aprobador_id_check=((aprobador_id >= 0))
+  // CHECK accesos_soporte_minutos_check=((minutos >= 0))
+  // CHECK soporte_aprobacion_completa=(((NOT ((estado)::text = 'aprobado'::text)) OR ((aprobador_id IS NOT NULL) AND (decidido_en IS NOT NULL) AND (expira_en IS NOT NULL) AND (expira_en > decidido_en))))
+  // CHECK soporte_duracion_acotada=((minutos = ANY (ARRAY[15, 30, 60])))
+  // CREATE UNIQUE INDEX soporte_una_solicitud_pendiente ON public.accesos_soporte USING btree (atencion_id) WHERE ((estado)::text = 'pendiente'::text)
+}
+
+Table notificaciones_sistema {
+  id uuid [pk, not null]
+  titulo varchar(150) [not null]
+  mensaje text [not null]
+  empresa_nombre varchar(160) [not null]
+  link varchar(300) [not null]
+  leida boolean [not null]
+  fecha_creacion timestamptz [not null]
+  destinatario_id bigint [not null]
+}
+
+// ==========================================================================
+// 02. IDENTIDAD Y AUDITORÍA
+// ==========================================================================
+
+Table usuarios {
+  id bigint [pk, not null, increment]
+  password varchar(128) [not null]
+  last_login timestamptz [null]
+  is_superuser boolean [not null]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  activo boolean [not null]
+  email varchar(254) [not null, unique]
+  nombres varchar(100) [not null]
+  apellidos varchar(100) [not null]
+  telefono varchar(20) [not null]
+  ultimo_login timestamptz [null]
+  intentos_fallidos integer [not null]
+  bloqueado_hasta timestamptz [null]
+  is_staff boolean [not null]
+  rol_id bigint [null]
+  // CHECK usuarios_intentos_fallidos_check=((intentos_fallidos >= 0))
+}
+
+Table roles {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  activo boolean [not null]
+  nombre varchar(50) [not null, unique]
+  codigo varchar(50) [not null, unique]
+  descripcion text [not null]
+  es_sistema boolean [not null]
+}
+
+Table rol_permiso {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  permiso_id bigint [not null]
+  rol_id bigint [not null]
+
+  indexes {
+    (rol_id, permiso_id) [unique]
+  }
+}
+
+Table permisos {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  codigo varchar(100) [not null, unique]
+  nombre varchar(150) [not null]
+  descripcion text [not null]
+  modulo varchar(50) [not null]
+}
+
+Table sesiones {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  token_jti varchar(255) [not null, unique]
+  ip_address inet [null]
+  user_agent text [not null]
+  activa boolean [not null]
+  fecha_expiracion timestamptz [not null]
+  usuario_id bigint [not null]
+}
+
+Table auditoria {
+  id bigint [pk, not null, increment]
+  fecha_creacion timestamptz [not null]
+  fecha_modificacion timestamptz [not null]
+  accion varchar(20) [not null]
+  modelo varchar(100) [not null]
+  objeto_id varchar(50) [not null]
+  descripcion text [not null]
+  ip_address inet [null]
+  user_agent text [not null]
+  usuario_id bigint [null]
+  actor jsonb [not null]
+  atencion_id uuid [null, note: 'Identificador histórico de atención; el esquema recibido no declara una FK para este campo.']
+  cambios jsonb [not null]
+  empresa_codigo varchar(100) [not null]
+  empresa_nombre varchar(200) [not null]
+  modulo varchar(100) [not null]
+  operacion varchar(120) [not null]
+  resultado varchar(15) [not null]
+}
+
+// ==========================================================================
+// 03. CONTACTO
+// ==========================================================================
+
+Table buzon_contacto {
+  id smallint [pk, not null]
+  cuenta_zoho varchar(40) [not null]
+  ultima_consulta timestamptz [null]
+  siguiente_pagina integer [not null]
+  historial_completo boolean [not null]
+  bloqueo uuid [null]
+  iniciado_en timestamptz [null]
+  comprobado_en timestamptz [null]
+  conexion_estado varchar(20) [not null]
+  credenciales_cifradas text [not null]
+  ultimo_error varchar(400) [not null]
+
+  Note: 'Configuración del buzón de contacto. Solo se documentan columnas; no se incluyen valores ni credenciales.'
+  // CHECK buzon_contacto_id_check=((id >= 0))
+  // CHECK buzon_contacto_siguiente_pagina_check=((siguiente_pagina >= 0))
+  // CHECK buzon_contacto_unico=((id = 1))
+}
+
+Table mensajes_contacto {
+  id bigint [pk, not null, increment]
+  cuenta_zoho varchar(40) [not null]
+  mensaje_zoho varchar(40) [not null]
+  carpeta_zoho varchar(40) [not null]
+  remitente_nombre varchar(200) [not null]
+  remitente_email varchar(254) [not null]
+  asunto varchar(300) [not null]
+  resumen text [not null]
+  contenido text [not null]
+  contenido_cargado boolean [not null]
+  tiene_adjuntos boolean [not null]
+  recibido_en timestamptz [not null]
+  leido boolean [not null]
+  estado varchar(20) [not null]
+  categoria varchar(20) [not null]
+  seguimiento date [null]
+  version integer [not null]
+
+  indexes {
+    (cuenta_zoho, mensaje_zoho) [unique]
+  }
+  // CHECK mensajes_contacto_version_check=((version >= 0))
+}
+
+Table notas_contacto {
+  id bigint [pk, not null, increment]
+  texto text [not null]
+  creada_en timestamptz [not null]
+  mensaje_id bigint [not null]
+}
+
+Table respuestas_contacto {
+  id uuid [pk, not null]
+  texto text [not null]
+  estado varchar(20) [not null]
+  version integer [not null]
+  creada_en timestamptz [not null]
+  enviada_en timestamptz [null]
+  iniciado_en timestamptz [null]
+  mensaje_zoho varchar(40) [not null]
+  mensaje_id bigint [not null]
+  // CHECK respuestas_contacto_version_check=((version >= 0))
+  // CREATE UNIQUE INDEX contacto_un_borrador ON public.respuestas_contacto USING btree (mensaje_id) WHERE ((estado)::text = 'borrador'::text)
+}
+
+// ==========================================================================
+// 04. TABLAS DE DJANGO
+// ==========================================================================
+
+Table auth_group {
+  id integer [pk, not null, increment]
+  name varchar(150) [not null, unique]
+}
+
+Table usuarios_groups {
+  id bigint [pk, not null, increment]
+  usuario_id bigint [not null]
+  group_id integer [not null]
+
+  indexes {
+    (usuario_id, group_id) [unique]
+  }
+}
+
+Table auth_group_permissions {
+  id bigint [pk, not null, increment]
+  group_id integer [not null]
+  permission_id integer [not null]
+
+  indexes {
+    (group_id, permission_id) [unique]
+  }
+}
+
+Table auth_permission {
+  id integer [pk, not null, increment]
+  name varchar(255) [not null]
+  content_type_id integer [not null]
+  codename varchar(100) [not null]
+
+  indexes {
+    (content_type_id, codename) [unique]
+  }
+}
+
+Table usuarios_user_permissions {
+  id bigint [pk, not null, increment]
+  usuario_id bigint [not null]
+  permission_id integer [not null]
+
+  indexes {
+    (usuario_id, permission_id) [unique]
+  }
+}
+
+Table django_content_type {
+  id integer [pk, not null, increment]
+  app_label varchar(100) [not null]
+  model varchar(100) [not null]
+
+  indexes {
+    (app_label, model) [unique]
+  }
+}
+
+Table django_admin_log {
+  id integer [pk, not null, increment]
+  action_time timestamptz [not null]
+  object_id text [null]
+  object_repr varchar(200) [not null]
+  action_flag smallint [not null]
+  change_message text [not null]
+  content_type_id integer [null]
+  user_id bigint [not null]
+  // CHECK django_admin_log_action_flag_check=((action_flag >= 0))
+}
+
+Table django_session {
+  session_key varchar(40) [pk, not null]
+  session_data text [not null]
+  expire_date timestamptz [not null]
+}
+
+Table django_migrations {
+  id bigint [pk, not null, increment]
+  app varchar(255) [not null]
+  name varchar(255) [not null]
+  applied timestamptz [not null]
+}
+
+// ==========================================================================
+// CLAVES FORÁNEAS FÍSICAS DEL MISMO ESQUEMA
+// ==========================================================================
+
+Ref: accesos_soporte.atencion_id > atenciones_soporte.id
+Ref: accesos_soporte.tecnico_id >? usuarios.id
+Ref: atenciones_soporte.empresa_id > empresas.id
+Ref: atenciones_soporte.tecnico_id >? usuarios.id
+Ref: auditoria.usuario_id >? usuarios.id
+Ref: auth_group_permissions.permission_id > auth_permission.id
+Ref: auth_group_permissions.group_id > auth_group.id
+Ref: auth_permission.content_type_id > django_content_type.id
+Ref: django_admin_log.content_type_id >? django_content_type.id
+Ref: django_admin_log.user_id > usuarios.id
+Ref: notas_contacto.mensaje_id > mensajes_contacto.id
+Ref: notificaciones_sistema.destinatario_id > usuarios.id
+Ref: respuestas_contacto.mensaje_id > mensajes_contacto.id
+Ref: rol_permiso.permiso_id > permisos.id
+Ref: rol_permiso.rol_id > roles.id
+Ref: sesiones.usuario_id > usuarios.id
+Ref: tickets_acceso.empresa_id > empresas.id
+Ref: usuarios.rol_id >? roles.id
+Ref: usuarios_groups.group_id > auth_group.id
+Ref: usuarios_groups.usuario_id > usuarios.id
+Ref: usuarios_user_permissions.permission_id > auth_permission.id
+Ref: usuarios_user_permissions.usuario_id > usuarios.id
