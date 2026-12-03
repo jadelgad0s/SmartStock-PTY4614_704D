@@ -1,0 +1,238 @@
+<mxfile host="app.diagrams.net" agent="SmartStock" pages="2">
+  <diagram name="01. Producción" id="d1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1300" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=25;fontColor=#17466c;fontStyle=1;" value="&lt;div&gt;SMARTSTOCK | Diagrama de despliegue&lt;/div&gt;" vertex="1">
+          <mxGeometry height="36" width="1450" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#17466c;" value="Producción pública · Arquitectura monolítica modular multiempresa · Configuración documentada al 24/11/2026" vertex="1">
+          <mxGeometry height="30" width="1450" x="20" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-3" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«device» Dispositivos de usuario" vertex="1">
+          <mxGeometry height="160" width="790" x="20" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-4" parent="X0PS7ydPzJfMwtjz3-Pi-3" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;PC Windows&lt;/b&gt;&lt;br&gt;«artifact» SmartStock.exe&lt;br&gt;pywebview · Microsoft Edge WebView2" vertex="1">
+          <mxGeometry height="88" width="350" x="25" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-5" parent="X0PS7ydPzJfMwtjz3-Pi-3" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;PC / tablet / celular&lt;/b&gt;&lt;br&gt;«executionEnvironment» Navegador web&lt;br&gt;Escaneo por cámara o lector USB" vertex="1">
+          <mxGeometry height="88" width="360" x="405" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-6" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«node» Cloudflare · DNS" vertex="1">
+          <mxGeometry height="160" width="610" x="860" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-7" parent="X0PS7ydPzJfMwtjz3-Pi-6" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;smartstockchile.cl&lt;/b&gt; · acceso central&lt;br&gt;la-fragua.smartstockchile.cl&lt;br&gt;punto-motor.smartstockchile.cl&lt;br&gt;Comodín *.smartstockchile.cl · DNS only" vertex="1">
+          <mxGeometry height="94" width="560" x="25" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-8" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«node» Render Cloud · Ohio · Free · 1 instancia" vertex="1">
+          <mxGeometry height="250" width="1000" x="20" y="327" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-9" parent="X0PS7ydPzJfMwtjz3-Pi-8" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;spacing=5;" value="«executionEnvironment» Proxy HTTPS / TLS de Render&lt;br&gt;Certificado gestionado por Render" vertex="1">
+          <mxGeometry height="55" width="950" x="25" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-10" parent="X0PS7ydPzJfMwtjz3-Pi-8" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#172b42;fontSize=14;spacing=5;" value="«executionEnvironment» Python · Gunicorn · 1 worker / 4 hilos&lt;br&gt;&lt;b&gt;«artifact» SmartStock · Django 5.2 / DRF · esquema_multiempresa.production&lt;/b&gt;&lt;br&gt;EmpresaMiddleware · RouterEsquema · WhiteNoise · /salud/ (respuesta HTTP)" vertex="1">
+          <mxGeometry height="87" width="950" x="25" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-11" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#ffe6cc;swimlaneFillColor=#ffffff;strokeColor=#d79b00;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«node» Proveedores externos" vertex="1">
+          <mxGeometry height="410" width="340" x="1130" y="327" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-12" parent="X0PS7ydPzJfMwtjz3-Pi-11" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Resend&lt;/b&gt;&lt;br&gt;Recuperación e invitaciones" vertex="1">
+          <mxGeometry height="62" width="296" x="22" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-13" parent="X0PS7ydPzJfMwtjz3-Pi-11" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Twilio&lt;/b&gt;&lt;br&gt;SMS si se habilita; callback firmado" vertex="1">
+          <mxGeometry height="72" width="296" x="22" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-14" parent="X0PS7ydPzJfMwtjz3-Pi-11" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Zoho Mail API&lt;/b&gt;&lt;br&gt;Buzón de Contacto · OAuth" vertex="1">
+          <mxGeometry height="72" width="296" x="22" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-15" parent="X0PS7ydPzJfMwtjz3-Pi-11" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Neon Object Storage&lt;/b&gt;&lt;br&gt;Bucket privado S3 · por alias" vertex="1">
+          <mxGeometry height="55" width="296" x="22" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-16" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«node» Neon PostgreSQL · rama produccion-multiempresa" vertex="1">
+          <mxGeometry height="195" width="1000" x="20" y="662" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-17" parent="X0PS7ydPzJfMwtjz3-Pi-16" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#172b42;fontSize=14;spacing=5;shape=cylinder3;boundedLbl=1;size=16;" value="&lt;b&gt;smartstock_central&lt;/b&gt;&lt;br&gt;24 tablas · plataforma" vertex="1">
+          <mxGeometry height="97" width="290" x="25" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-18" parent="X0PS7ydPzJfMwtjz3-Pi-16" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#172b42;fontSize=14;spacing=5;shape=cylinder3;boundedLbl=1;size=16;" value="&lt;b&gt;ferreteria_la_fragua&lt;/b&gt;&lt;br&gt;46 tablas · inventario" vertex="1">
+          <mxGeometry height="97" width="290" x="355" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-19" parent="X0PS7ydPzJfMwtjz3-Pi-16" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#172b42;fontSize=14;spacing=5;shape=cylinder3;boundedLbl=1;size=16;" value="&lt;b&gt;repuestos_punto_motor&lt;/b&gt;&lt;br&gt;46 tablas · inventario" vertex="1">
+          <mxGeometry height="97" width="290" x="685" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-20" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-4" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.184;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-9" value="HTTPS / 443">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-21" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-5" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.589;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-9" value="HTTPS / 443">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-22" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-7" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;entryX=0.94;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-9" value="DNS (no proxy)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1165" y="284" />
+              <mxPoint x="938" y="284" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-23" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-9" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-10" value="HTTP interno / $PORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-24" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.153;exitY=1;entryX=0.5;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-17" value="TCP 5432 / TLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-25" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-18" value="TCP 5432 / TLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-26" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.847;exitY=1;entryX=0.5;entryY=0;" target="X0PS7ydPzJfMwtjz3-Pi-19" value="TCP 5432 / TLS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-27" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.15;entryX=0;entryY=0.5;" target="X0PS7ydPzJfMwtjz3-Pi-12" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1032" y="470.05" />
+              <mxPoint x="1032" y="418" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-28" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.42;entryX=0;entryY=0.5;" target="X0PS7ydPzJfMwtjz3-Pi-13" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1055" y="493.54" />
+              <mxPoint x="1055" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-29" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.68;entryX=0;entryY=0.5;" target="X0PS7ydPzJfMwtjz3-Pi-14" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1078" y="516.16" />
+              <mxPoint x="1078" y="613" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-30" edge="1" parent="1" source="X0PS7ydPzJfMwtjz3-Pi-10" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.9;entryX=0;entryY=0.5;" target="X0PS7ydPzJfMwtjz3-Pi-15" value="S3 / HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1101" y="535.3" />
+              <mxPoint x="1101" y="694" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="X0PS7ydPzJfMwtjz3-Pi-31" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#17466c;" value="Los clientes no acceden directamente a PostgreSQL. El servidor conserva las credenciales privadas y reutiliza conexiones mediante psycopg. /salud/ no verifica los proveedores ni las bases." vertex="1">
+          <mxGeometry height="48" width="1450" x="20" y="872" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="HkGesEa4Je02KSWAaiPJ" name="02. Desarrollo y pruebas">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=25;fontColor=#17466c;fontStyle=1;" value="SMARTSTOCK | Entorno de desarrollo y pruebas" vertex="1">
+          <mxGeometry height="36" width="1210" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#17466c;" value="Vista complementaria · Separada de producción · No representa conexiones de usuarios finales" vertex="1">
+          <mxGeometry height="30" width="1210" x="80" y="117" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-3" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«device» Equipo autorizado de desarrollo · Windows" vertex="1">
+          <mxGeometry height="375" width="785" x="80" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-4" parent="NuNGCFq_cvO3HOWlVm3i-3" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Navegador / pywebview&lt;/b&gt;&lt;br&gt;desktop.py --no-server&lt;br&gt;o SmartStock.exe --url local" vertex="1">
+          <mxGeometry height="90" width="330" x="30" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-5" parent="NuNGCFq_cvO3HOWlVm3i-3" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#172b42;fontSize=14;spacing=5;" value="«executionEnvironment» Python / Django&lt;br&gt;&lt;b&gt;Servidor local 127.0.0.1:8000&lt;/b&gt;&lt;br&gt;esquema_multiempresa.web" vertex="1">
+          <mxGeometry height="90" width="330" x="420" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-6" parent="NuNGCFq_cvO3HOWlVm3i-3" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Pruebas automatizadas&lt;/b&gt;&lt;br&gt;Django Test · bases desechables&lt;br&gt;JavaScript / Selenium según suite" vertex="1">
+          <mxGeometry height="90" width="330" x="420" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-7" parent="NuNGCFq_cvO3HOWlVm3i-3" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Git / IDE / entorno virtual&lt;/b&gt;&lt;br&gt;Repositorio SmartStock-multiempresa&lt;br&gt;Variables privadas fuera de Git" vertex="1">
+          <mxGeometry height="90" width="330" x="30" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-8" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«node» Neon · entorno de pruebas" vertex="1">
+          <mxGeometry height="185" width="785" x="80" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-9" parent="NuNGCFq_cvO3HOWlVm3i-8" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#172b42;fontSize=14;spacing=5;shape=cylinder3;boundedLbl=1;size=16;" value="Central&lt;br&gt;pruebas-multiempresa" vertex="1">
+          <mxGeometry height="85" width="235" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-10" parent="NuNGCFq_cvO3HOWlVm3i-8" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#172b42;fontSize=14;spacing=5;shape=cylinder3;boundedLbl=1;size=16;" value="La Fragua&lt;br&gt;pruebas-multiempresa" vertex="1">
+          <mxGeometry height="85" width="235" x="275" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-11" parent="NuNGCFq_cvO3HOWlVm3i-8" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#172b42;fontSize=14;spacing=5;shape=cylinder3;boundedLbl=1;size=16;" value="Punto Motor&lt;br&gt;pruebas-multiempresa" vertex="1">
+          <mxGeometry height="85" width="235" x="530" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-12" parent="1" style="swimlane;html=1;startSize=32;horizontal=1;rounded=1;container=1;collapsible=0;recursiveResize=0;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;fontStyle=1;" value="«node» GitHub / Render" vertex="1">
+          <mxGeometry height="375" width="365" x="925" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-13" parent="NuNGCFq_cvO3HOWlVm3i-12" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;GitHub · rama main&lt;/b&gt;&lt;br&gt;Versionado y revisión de código" vertex="1">
+          <mxGeometry height="70" width="315" x="25" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-14" parent="NuNGCFq_cvO3HOWlVm3i-12" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#172b42;fontSize=14;spacing=5;" value="&lt;b&gt;Render · despliegue manual&lt;/b&gt;&lt;br&gt;build + start · autoDeploy desactivado" vertex="1">
+          <mxGeometry height="80" width="315" x="25" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-15" parent="1" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#172b42;fontSize=14;spacing=5;" value="«executionEnvironment» Base de pruebas desechable&lt;br&gt;SQLite o PostgreSQL según suite&lt;br&gt;Sin credenciales de producción" vertex="1">
+          <mxGeometry height="130" width="365" x="925" y="628" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-16" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-4" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="NuNGCFq_cvO3HOWlVm3i-5" value="HTTP local">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-17" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-7" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="NuNGCFq_cvO3HOWlVm3i-13" value="Git / HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="95" y="423" />
+              <mxPoint x="95" y="548" />
+              <mxPoint x="890" y="548" />
+              <mxPoint x="890" y="258" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-18" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-13" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="NuNGCFq_cvO3HOWlVm3i-14" value="Publicación autorizada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-19" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-5" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" target="NuNGCFq_cvO3HOWlVm3i-9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="582.5" y="333" />
+              <mxPoint x="880" y="333" />
+              <mxPoint x="880" y="568" />
+              <mxPoint x="217" y="568" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-20" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-5" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="NuNGCFq_cvO3HOWlVm3i-10" value="PostgreSQL / TLS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="345" />
+              <mxPoint x="889" y="345" />
+              <mxPoint x="889" y="580" />
+              <mxPoint x="472" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-21" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-5" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;entryX=0.5;entryY=0;" target="NuNGCFq_cvO3HOWlVm3i-11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="747.5" y="357" />
+              <mxPoint x="898" y="357" />
+              <mxPoint x="898" y="592" />
+              <mxPoint x="727" y="592" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-22" edge="1" parent="1" source="NuNGCFq_cvO3HOWlVm3i-6" style="html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=open;endFill=0;strokeColor=#53677c;strokeWidth=1.5;fontSize=12;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="NuNGCFq_cvO3HOWlVm3i-15" value="Pruebas aisladas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="905" y="423" />
+              <mxPoint x="905" y="693" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NuNGCFq_cvO3HOWlVm3i-23" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#17466c;" value="Las bases de prueba no son producción. Los SMS del perfil de ensayo se mantienen desactivados; el correo de desarrollo se registra en consola. Las migraciones se aplican por alias de forma explícita." vertex="1">
+          <mxGeometry height="45" width="1210" x="80" y="828" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
