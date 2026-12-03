@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="smartstock-architecture" name="Arquitectura SmartStock">
+    <mxGraphModel dx="1704" dy="939" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1220" background="#FFFFFF" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#17323D;fontSize=16;fontSize=25;fontStyle=1;html=1;" value="Arquitectura de SmartStock" vertex="1">
+          <mxGeometry height="38" width="940" x="20" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#17323D;fontSize=16;fontSize=17;html=1;" value="Monolítica modular multicapa · Multi-tenant con una base por empresa" vertex="1">
+          <mxGeometry height="28" width="940" x="20" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="clients" parent="1" style="swimlane;horizontal=1;startSize=34;collapsible=0;rounded=0;whiteSpace=wrap;align=left;spacingLeft=12;fontFamily=Helvetica;fontSize=17;fontStyle=1;strokeWidth=1.4;fillColor=#EFF3F6;swimlaneFillColor=#FAFCFD;strokeColor=#A5B6C2;html=1;" value="Clientes" vertex="1">
+          <mxGeometry height="112" width="940" x="20" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="clients" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=#A5B6C2;html=1;" value="&lt;b&gt;Navegador web y móvil&lt;/b&gt;&lt;br&gt;HTML · CSS · JavaScript" vertex="1">
+          <mxGeometry height="54" width="430" x="20" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="desktop" parent="clients" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=#A5B6C2;html=1;" value="&lt;b&gt;Cliente Windows&lt;/b&gt;&lt;br&gt;pywebview · Microsoft WebView2" vertex="1">
+          <mxGeometry height="54" width="430" x="490" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#E5EEF7;strokeColor=#688DAD;html=1;" value="&lt;b&gt;Acceso HTTPS&lt;/b&gt;&lt;br&gt;DNS Cloudflare · Render / Gunicorn" vertex="1">
+          <mxGeometry height="56" width="500" x="240" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="monolith" parent="1" style="swimlane;horizontal=1;startSize=34;collapsible=0;rounded=0;whiteSpace=wrap;align=left;spacingLeft=12;fontFamily=Helvetica;fontSize=17;fontStyle=1;strokeWidth=1.4;fillColor=#D6EEE7;swimlaneFillColor=#F7FCFA;strokeColor=#3B8F7A;html=1;" value="Una aplicación Django · Despliegue en Render" vertex="1">
+          <mxGeometry height="557" width="680" x="20" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="context" parent="monolith" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#FFF1D8;strokeColor=#CAA66A;fontSize=15;html=1;" value="&lt;b&gt;Contexto multiempresa y seguridad transversal&lt;/b&gt;&lt;br&gt;Host → empresa · sesiones / JWT · roles · soporte autorizado y temporal" vertex="1">
+          <mxGeometry height="64" width="640" x="20" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="presentation" parent="monolith" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#E4EFF9;strokeColor=#7A9EBB;html=1;" value="&lt;b&gt;1  Presentación&lt;/b&gt;&lt;br&gt;Django Templates · Bootstrap · JavaScript · Chart.js" vertex="1">
+          <mxGeometry height="56" width="640" x="20" y="143" as="geometry" />
+        </mxCell>
+        <mxCell id="application" parent="monolith" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#DCEFEA;strokeColor=#5E9D8D;html=1;" value="&lt;b&gt;2  Aplicación&lt;/b&gt;&lt;br&gt;Vistas Django · API REST / DRF · validación de solicitudes" vertex="1">
+          <mxGeometry height="56" width="640" x="20" y="229" as="geometry" />
+        </mxCell>
+        <mxCell id="business" parent="monolith" style="swimlane;horizontal=1;startSize=34;collapsible=0;rounded=0;whiteSpace=wrap;align=left;spacingLeft=12;fontFamily=Helvetica;fontSize=17;fontStyle=1;strokeWidth=1.4;startSize=31;fillColor=#E1EBE6;swimlaneFillColor=#FFFFFF;strokeColor=#6B9E8D;fontSize=16;html=1;" value="3  Lógica de negocio · Módulos Django" vertex="1">
+          <mxGeometry height="135" width="640" x="20" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="core" parent="business" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#EFF7F3;strokeColor=#83AB9A;fontSize=15;spacing=4;html=1;" value="&lt;b&gt;Core&lt;/b&gt;&lt;br&gt;Auditoría y&lt;br&gt;utilidades" vertex="1">
+          <mxGeometry height="80" width="145" x="10" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="business" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#EFF7F3;strokeColor=#83AB9A;fontSize=15;spacing=4;html=1;" value="&lt;b&gt;Usuarios&lt;/b&gt;&lt;br&gt;Cuentas, roles&lt;br&gt;y recuperación" vertex="1">
+          <mxGeometry height="80" width="145" x="168" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="products" parent="business" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#EFF7F3;strokeColor=#83AB9A;fontSize=15;spacing=4;html=1;" value="&lt;b&gt;Productos&lt;/b&gt;&lt;br&gt;Inventario, FIFO&lt;br&gt;y reportes" vertex="1">
+          <mxGeometry height="80" width="145" x="326" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="tenants" parent="business" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#EFF7F3;strokeColor=#83AB9A;fontSize=15;spacing=4;html=1;" value="&lt;b&gt;Multiempresa&lt;/b&gt;&lt;br&gt;Directorio, soporte&lt;br&gt;y contacto" vertex="1">
+          <mxGeometry height="80" width="145" x="484" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="dataaccess" parent="monolith" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#E9E5F6;strokeColor=#927DAE;html=1;" value="&lt;b&gt;4  Acceso a datos&lt;/b&gt;&lt;br&gt;Modelos y ORM Django · RouterEsquema · transacciones por base" vertex="1">
+          <mxGeometry height="57" width="640" x="20" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="monolith" source="context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;" target="presentation" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="monolith" source="presentation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;" target="application" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="monolith" source="application" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;" target="business" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="monolith" source="business" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;" target="dataaccess" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="external" parent="1" style="swimlane;horizontal=1;startSize=34;collapsible=0;rounded=0;whiteSpace=wrap;align=left;spacingLeft=12;fontFamily=Helvetica;fontSize=17;fontStyle=1;strokeWidth=1.4;fillColor=#EFF1F4;swimlaneFillColor=#FAFBFC;strokeColor=#A4ADB8;html=1;" value="Servicios externos" vertex="1">
+          <mxGeometry height="557" width="240" x="720" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="images" parent="external" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#EEF0F4;strokeColor=#A4ADB8;html=1;" value="&lt;b&gt;Almacenamiento S3&lt;/b&gt;&lt;br&gt;Imágenes privadas&lt;br&gt;por empresa" vertex="1">
+          <mxGeometry height="82" width="200" x="20" y="143" as="geometry" />
+        </mxCell>
+        <mxCell id="providers" parent="external" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;fillColor=#EEF0F4;strokeColor=#A4ADB8;html=1;" value="&lt;b&gt;Integraciones HTTPS&lt;/b&gt;&lt;br&gt;Twilio · SMS&lt;br&gt;Resend · correo&lt;br&gt;Zoho Mail · buzón" vertex="1">
+          <mxGeometry height="110" width="200" x="20" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-note" parent="external" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#17323D;fontSize=16;align=center;fontSize=14;fontColor=#5D6C78;html=1;" value="Disponibilidad según&lt;br&gt;la configuración&lt;br&gt;de cada proveedor" vertex="1">
+          <mxGeometry height="68" width="200" x="20" y="457" as="geometry" />
+        </mxCell>
+        <mxCell id="persistence" parent="1" style="swimlane;horizontal=1;startSize=34;collapsible=0;rounded=0;whiteSpace=wrap;align=left;spacingLeft=12;fontFamily=Helvetica;fontSize=17;fontStyle=1;strokeWidth=1.4;fillColor=#E9E2F2;swimlaneFillColor=#FBF9FD;strokeColor=#9A83AF;html=1;" value="Persistencia · PostgreSQL en Neon · Bases independientes" vertex="1">
+          <mxGeometry height="158" width="940" x="20" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="centraldb" parent="persistence" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=13;fillColor=#F1EBF7;strokeColor=#927BA8;fontSize=15;html=1;" value="&lt;b&gt;Central · central&lt;/b&gt;&lt;br&gt;Directorio y equipo interno&lt;br&gt;Atenciones y autorizaciones" vertex="1">
+          <mxGeometry height="94" width="270" x="20" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="fraguadb" parent="persistence" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=13;fillColor=#F1EBF7;strokeColor=#927BA8;fontSize=15;html=1;" value="&lt;b&gt;La Fragua · ferreteria&lt;/b&gt;&lt;br&gt;Usuarios e inventario&lt;br&gt;Lotes, stock e historial" vertex="1">
+          <mxGeometry height="94" width="270" x="335" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="motordb" parent="persistence" style="rounded=1;arcSize=10;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;spacing=8;strokeWidth=1.4;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=13;fillColor=#F1EBF7;strokeColor=#927BA8;fontSize=15;html=1;" value="&lt;b&gt;Punto Motor · repuestos&lt;/b&gt;&lt;br&gt;Usuarios e inventario&lt;br&gt;Lotes, stock e historial" vertex="1">
+          <mxGeometry height="94" width="270" x="650" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#17323D;fontSize=16;fontSize=14;fontColor=#536472;html=1;" value="Flecha continua = petición o acceso · Flecha discontinua = integración externa" vertex="1">
+          <mxGeometry height="28" width="940" x="20" y="1106" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontColor=#17323D;fontSize=16;fontSize=14;fontColor=#536472;html=1;" value="Capas lógicas dentro del mismo monolito. Los módulos corresponden a apps/core, apps/usuarios,&lt;br&gt;apps/productos y esquema_multiempresa. Docker Compose prepara una demostración local con PostgreSQL." vertex="1">
+          <mxGeometry height="50" width="940" x="20" y="1139" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="web" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" target="entry" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="desktop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" target="entry" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" target="context" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="dataaccess" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;exitX=0.18;exitY=1;entryX=0.5;entryY=0;" target="centraldb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="dataaccess" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;exitX=0.67;exitY=1;entryX=0.5;entryY=0;" target="fraguadb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="dataaccess" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#527E78;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;exitX=0.94;exitY=1;entryX=0.5;entryY=0;" target="motordb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="application" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#8A95A2;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" target="images" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="business" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#8A95A2;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;fontColor=#475C65;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.65;entryX=0;entryY=0.5;" target="providers" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
