@@ -6,7 +6,7 @@ from unittest.mock import patch
 from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
 from django.core import mail
-from django.core.cache import cache
+from django.core.cache import cache, caches
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -30,6 +30,7 @@ class RecuperacionClaveTests(TestCase):
         self.url = reverse('recuperar_clave')
         mail.outbox.clear()
         cache.clear()
+        caches['accesos'].clear()
 
     def _solicitar(self, email):
         return self.client.post(self.url, {'email': email})
@@ -90,8 +91,8 @@ class RecuperacionClaveTests(TestCase):
     def test_token_jwt_anterior_queda_revocado_al_cambiar_clave(self):
         from rest_framework.exceptions import AuthenticationFailed
         from rest_framework_simplejwt.authentication import JWTAuthentication
-        from rest_framework_simplejwt.tokens import RefreshToken
-        access = str(RefreshToken.for_user(self.user).access_token)
+        from apps.usuarios.serializers import CustomTokenObtainPairSerializer
+        access = str(CustomTokenObtainPairSerializer.get_token(self.user).access_token)
         auth = JWTAuthentication()
         validado = auth.get_validated_token(access)
         self.assertEqual(auth.get_user(validado).pk, self.user.pk)

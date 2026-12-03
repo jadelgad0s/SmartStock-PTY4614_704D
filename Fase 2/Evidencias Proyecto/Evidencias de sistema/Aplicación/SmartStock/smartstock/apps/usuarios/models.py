@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, router, transaction
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.core.validators import RegexValidator
 from apps.core.models import TimestampedModel, SoftDeleteModel
@@ -55,6 +55,23 @@ class Usuario(AbstractBaseUser, PermissionsMixin, SoftDeleteModel):
     REQUIRED_FIELDS = ['nombres', 'apellidos']
     class Meta: db_table = 'usuarios'
 
+    def save(self, force_insert=False, force_update=False, using=None, update_fields=None):
+        alias = using or self._state.db or router.db_for_write(type(self), instance=self)
+        opciones = dict(force_insert=force_insert, force_update=force_update,
+                        using=alias, update_fields=update_fields)
+        if self.pk is None or (update_fields is not None and 'password' not in update_fields):
+            return super().save(**opciones)
+        # Todas las vías (API, recuperación, formularios y Django admin) pasan
+        # por aquí. La contraseña y la revocación se confirman juntas y solo
+        # en la base a la que pertenece la cuenta.
+        with transaction.atomic(using=alias):
+            anterior = type(self).objects.using(alias).select_for_update().filter(
+                pk=self.pk).values_list('password', flat=True).first()
+            resultado = super().save(**opciones)
+            if anterior is not None and anterior != self.password:
+                Sesion.objects.using(alias).filter(usuario_id=self.pk, activa=True).update(activa=False)
+            return resultado
+
     @property
     def nombre_completo(self): return f'{self.nombres} {self.apellidos}'.strip()
     @property
@@ -71,10 +88,18 @@ class Usuario(AbstractBaseUser, PermissionsMixin, SoftDeleteModel):
     def registrar_intento_fallido(self, max_intentos=5, minutos_bloqueo=15):
         from django.utils import timezone
         from datetime import timedelta
-        self.intentos_fallidos += 1
-        if self.intentos_fallidos >= max_intentos:
-            self.bloqueado_hasta = timezone.now() + timedelta(minutes=minutos_bloqueo)
-        self.save(update_fields=['intentos_fallidos', 'bloqueado_hasta'])
+        # El incremento y el bloqueo se deciden en la misma sentencia SQL:
+        # dos solicitudes con instancias antiguas no pierden intentos fallidos.
+        type(self).objects.using(self._state.db).filter(pk=self.pk).update(
+            intentos_fallidos=models.F('intentos_fallidos') + 1,
+            bloqueado_hasta=models.Case(
+                models.When(intentos_fallidos__gte=max_intentos - 1,
+                            then=models.Value(timezone.now() + timedelta(minutes=minutos_bloqueo))),
+                default=models.F('bloqueado_hasta'),
+                output_field=models.DateTimeField(),
+            ),
+        )
+        self.refresh_from_db(fields=['intentos_fallidos', 'bloqueado_hasta'])
     def resetear_intentos(self):
         from django.utils import timezone
         self.intentos_fallidos = 0

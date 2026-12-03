@@ -10,6 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const continuar = transicion ? await transicion.mostrar(datos) : true;
     if (continuar && intento === epoca) accion();
   };
+  const abrirInicio = async (datos, destino) => {
+    if (transicion?.prepararInicio(datos, destino)) window.location.href = destino;
+    else await navegar(datos, () => { window.location.href = destino; });
+  };
   const abrirSesion = async d => {
     if (!d || typeof d.access !== 'string' || !d.access || typeof d.refresh !== 'string' || !d.refresh || !Number.isSafeInteger(d.usuario?.id) || d.usuario.id < 1) throw new Error('La respuesta de inicio de sesión está incompleta. Inténtalo nuevamente.');
     try {
@@ -22,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const campoClave = document.getElementById('password');
     if (campoClave) campoClave.value = '';
-    await navegar({}, () => { window.location.href = /^\/[a-z-]+\/$/.test(d.inicio) ? d.inicio : '/'; });
+    await abrirInicio({}, /^\/[a-z-]+\/$/.test(d.inicio) ? d.inicio : '/');
   };
   const datosSesion = document.getElementById('datos-sesion');
   if (datosSesion) {
@@ -43,6 +47,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const form = document.getElementById('login-form');
   if (!form) return;
+  if (form.dataset.sesionServidor === 'ausente') {
+    // Sin cookie autenticada, no conservamos credenciales anteriores tras un
+    // cambio de contraseña, un cierre o la vuelta desde otra pestaña.
+    for (const key of ['access_token', 'refresh_token', 'usuario', 'smartstock-sesion-estado']) {
+      try { localStorage.removeItem(key); } catch (_) {}
+    }
+  }
   const correo = document.getElementById('email'), clave = document.getElementById('password');
   const boton = document.getElementById('login-submit');
   const opciones = document.getElementById('opciones-acceso');
@@ -57,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const estado = () => {
     const ocupado = enviando || completado;
     boton.disabled = ocupado;
-    boton.textContent = completado ? 'Abriendo SmartStock…' : enviando ? 'Iniciando sesión…' : 'Iniciar sesión';
+    boton.textContent = completado && !navegando ? 'Abriendo SmartStock…' : enviando || navegando ? 'Iniciando sesión…' : 'Iniciar sesión';
     form.setAttribute('aria-busy', String(ocupado));
     correo.readOnly = ocupado; clave.readOnly = ocupado;
   };
@@ -80,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     entrega.appendChild(ticket); document.body.appendChild(entrega);
     opciones?.querySelectorAll('button').forEach(b => { b.disabled = true; });
     try {
-      await navegar(destino, () => entrega.submit());
+      entrega.submit();
     } catch (error) {
       navegando = false; entrega.remove();
       opciones?.querySelectorAll('button').forEach(b => { b.disabled = false; });
@@ -113,17 +124,17 @@ document.addEventListener('DOMContentLoaded', () => {
       catch (_) { throw new Error('El servidor no respondió como esperábamos. Inténtalo nuevamente.'); }
       if (intento !== epoca) return;
       if (!respuesta.ok || !datos?.success) {
-        const texto = respuesta.status === 401 ? 'No pudimos iniciar sesión. Revisa tu correo y contraseña o inténtalo más tarde.' : respuesta.status === 429 ? 'Has realizado varios intentos. Espera un momento antes de volver a ingresar.' :
+        const texto = respuesta.status === 401 ? 'No pudimos iniciar sesión. Revisa tu correo y contraseña o inténtalo más tarde.' : respuesta.status === 429 ? (Number.isInteger(datos?.retry_after) && datos.retry_after > 0 ? `Has realizado varios intentos. Espera ${Math.ceil(datos.retry_after / 60)} minuto(s) antes de volver a ingresar.` : 'Has realizado varios intentos. Espera un momento antes de volver a ingresar.') :
           respuesta.status >= 500 ? 'No pudimos iniciar sesión en este momento. Inténtalo nuevamente.' : typeof datos?.mensaje === 'string' ? datos.mensaje : 'No se pudo iniciar sesión. Inténtalo nuevamente.';
         throw new Error(texto);
       }
       const d = datos.data;
       if (d?.sistema === true && d.inicio === '/sistema/') {
         completado = true; clave.value = '';
-        await navegar({nombre: 'SmartStock'}, () => { window.location.href = d.inicio; });
+        await abrirInicio({nombre: 'SmartStock'}, d.inicio);
       } else if (d?.contacto === true && d.inicio === '/contacto/bandeja/') {
         completado = true; clave.value = '';
-        await navegar({nombre: 'Atención de SmartStock'}, () => { window.location.href = d.inicio; });
+        await abrirInicio({nombre: 'Atención de SmartStock'}, d.inicio);
       } else if (Array.isArray(d?.destinos) && d.destinos.length) {
         const destinos = d.destinos.map(validarDestino);
         clave.value = ''; completado = true;

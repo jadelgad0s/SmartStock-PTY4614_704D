@@ -1,8 +1,5 @@
 FROM python:3.13.7-slim-bookworm
 
-LABEL org.opencontainers.image.source="https://github.com/jadelgad0s/SmartStock-PTY4614_704D" \
-    org.opencontainers.image.title="SmartStock multiempresa"
-
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     DJANGO_SETTINGS_MODULE=esquema_multiempresa.docker

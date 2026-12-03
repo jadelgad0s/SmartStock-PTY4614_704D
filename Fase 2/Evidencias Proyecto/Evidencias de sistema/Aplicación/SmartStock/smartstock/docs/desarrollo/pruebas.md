@@ -30,7 +30,7 @@ Con SS_TEST_POSTGRES desactivado, estos perfiles usan SQLite desechable únicame
 
 pruebas_produccion comprueba además el perfil público con URLs sintéticas, estáticos, HTTPS, separación de sesiones y objetos privados. No abre conexiones a Neon ni al bucket real; la [guía de Render](produccion-render.md) distingue esas comprobaciones de la preparación del proveedor.
 
-Para validar bloqueos, restricciones y concurrencia utiliza PostgreSQL aislado. Las variables SS_TEST_DB_USER, SS_TEST_DB_PASSWORD, SS_TEST_DB_HOST y SS_TEST_DB_PORT y el indicador SS_TEST_POSTGRES=true se describen en [Integridad del stock](integridad-stock.md). El flujo de referencia de GitHub Actions prepara PostgreSQL 16 para esas comprobaciones.
+Para validar bloqueos, restricciones y concurrencia utiliza PostgreSQL aislado. Las variables SS_TEST_DB_USER, SS_TEST_DB_PASSWORD, SS_TEST_DB_HOST y SS_TEST_DB_PORT y el indicador SS_TEST_POSTGRES=true se describen en [Integridad del stock](integridad-stock.md). GitHub Actions prepara PostgreSQL 16 para esas comprobaciones.
 
 ## JavaScript
 
@@ -62,6 +62,6 @@ python manage.py test esquema_multiempresa.selenium_suite --settings=esquema_mul
 | tests-selenium.yml | Navegación, permisos y pantallas en Chrome con datos desechables. |
 | desktop-windows.yml | Compilación y arranque del ejecutable con WebView2. |
 
-El flujo [Docker SmartStock académico](../../.github/workflows/docker-smartstock.yml) y los flujos de PostgreSQL, Selenium y Windows se conservan en la subcarpeta `.github/workflows` de la aplicación en Fase 2 como referencia. La raíz académica contiene únicamente las tres fases y el README, por lo que GitHub Actions no ejecuta estos flujos automáticamente. Las comprobaciones pueden ejecutarse localmente siguiendo esta guía y la [guía Docker](docker.md), con bases desechables.
+Los resultados vigentes se consultan en [Actions](https://github.com/jadelgad0s/SmartStock-multiempresa/actions). Los flujos tienen filtros por rutas: una modificación exclusivamente documental puede no ejecutar todas las suites.
 
 No se debe usar el perfil web ni el de migración para ejecutar pruebas sobre una base operativa.

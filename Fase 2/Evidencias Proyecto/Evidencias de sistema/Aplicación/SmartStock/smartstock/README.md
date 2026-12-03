@@ -1,10 +1,8 @@
 # SmartStock · Inventario multiempresa
 
-Proyecto académico de Ingeniería en Informática de Duoc UC para gestionar el inventario de bodegas en pequeñas y medianas empresas de los rubros ferretero y de repuestos automotrices. Permite registrar entradas, salidas, transferencias y mermas, consultar existencias y mantener trazabilidad mediante auditoría.
+Proyecto académico de Ingeniería en Informática de Duoc UC para gestionar el inventario de las bodegas de una PYME. Permite registrar entradas, salidas, transferencias y mermas, consultar existencias y mantener trazabilidad mediante auditoría.
 
 La versión multiempresa separa el directorio y las cuentas de SmartStock de los datos operativos de cada empresa. En producción utiliza PostgreSQL en Neon. La demostración Docker utiliza PostgreSQL local con el mismo aislamiento entre empresas.
-
-El código está dentro del [repositorio académico](https://github.com/jadelgad0s/SmartStock-PTY4614_704D), en `Fase 2/Evidencias Proyecto/Evidencias de sistema/Aplicación/SmartStock/smartstock`. Los [manuales de usuario e instalación](https://github.com/jadelgad0s/SmartStock-PTY4614_704D/tree/main/Fase%202/Evidencias%20Proyecto/Evidencias%20de%20documentaci%C3%B3n/Manuales) acompañan esta copia. Ejecuta los comandos desde esta carpeta, junto a `manage.py`.
 
 ## Empieza por aquí
 
@@ -24,7 +22,6 @@ El código está dentro del [repositorio académico](https://github.com/jadelgad
 ## Funcionalidades
 
 - Catálogo de productos con SKU, códigos de barras y QR.
-- [Imágenes y etiquetas](docs/modulos/codigos-producto.md#imágenes-y-etiquetas): vista de códigos, descarga PNG/SVG, impresión individual o por selección y creación opcional de identificadores internos CODE128.
 - Existencias, mínimos y disponibilidad por bodega.
 - Entradas y salidas de mercadería.
 - [Lotes y FIFO](docs/modulos/lotes-fifo.md), con costos por recepción y conservación de lotes en transferencias.
@@ -60,7 +57,7 @@ El personal de soporte consulta información del cliente mediante autorizaciones
 | [docs/](docs/) | Guías de uso, documentación técnica y antecedentes históricos. |
 | [scripts/](scripts/) | Herramientas de compilación. |
 | [recursos/](recursos/) | Identidad visual compartida y pantalla de inicio del escritorio. |
-| [.github/workflows/](.github/workflows/) | Flujos conservados como referencia dentro de Fase 2; GitHub Actions solo ejecuta workflows ubicados en `.github/workflows/` de la raíz del repositorio. |
+| [.github/workflows/](.github/workflows/) | Comprobaciones automáticas en GitHub Actions. |
 | [manage.py](manage.py) | Administración de Django. |
 | [desktop.py](desktop.py) | Punto de entrada de la aplicación de escritorio. |
 | [local_settings.py](local_settings.py) | Perfil de lectura de la rama de pruebas de Neon; las credenciales se leen desde un archivo privado. |
@@ -96,9 +93,7 @@ Accesos del entorno local configurado: [entrada común](http://127.0.0.1:8000/),
 
 ## Versiones y despliegue
 
-Esta copia se sincronizó el **30/11/2026** con la revisión [`e3b8019`](https://github.com/jadelgad0s/SmartStock-multiempresa/commit/e3b80190758137b407be0483e2ff57dc50631938) del repositorio operativo. Incluye las imágenes de códigos y etiquetas del [PR #33](https://github.com/jadelgad0s/SmartStock-multiempresa/pull/33), junto con sus bibliotecas y pruebas, y conserva las adaptaciones de Docker y documentación para la carpeta académica.
-
-Desde el 24 de noviembre de 2026, el sitio público utiliza la versión multiempresa del repositorio de origen, con Render Free y bases independientes en Neon. Esta copia académica conserva esa aplicación; cambiar el repositorio conectado a Render es un paso explícito de despliegue.
+Desde el 24 de noviembre de 2026, el sitio público utiliza la versión multiempresa de este repositorio, con Render Free y bases independientes en Neon.
 
 | Acceso | Dirección |
 | --- | --- |

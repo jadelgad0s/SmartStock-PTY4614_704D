@@ -7,6 +7,7 @@ from apps.usuarios.views_recuperacion import (
 )
 from .admin_central import sitio_sistema
 from .auditoria_sistema import detalle as detalle_auditoria_sistema, exportar as exportar_auditoria_sistema, reporte as reporte_auditoria_sistema
+from .auditoria_sistema import denegacion_amigable
 from .contacto import bandeja, conexion_contacto, contenido_mensaje, cuenta_contacto, detalle_mensaje, mi_cuenta_contacto, sincronizar
 from .login import LoginCentralView, login_central
 from .recuperacion_central import SolicitarRecuperacionCentralView
@@ -20,7 +21,11 @@ from .vistas_soporte import (atenciones_sistema, nueva_atencion, detalle_atencio
                              invitar_administrador, recuperar_usuario_empresa)
 
 
+from apps.usuarios.sesiones import estado_sesion
+
+
 urlpatterns = [
+    path('sesion/', estado_sesion, name='estado_sesion'),
     path('', login_central, name='login_page'),
     path('api/v1/auth/login-web/', LoginCentralView.as_view(), name='login_web'),
     path('contacto/', TemplateView.as_view(template_name='usuarios/contacto.html'), name='contacto_page'),
@@ -57,10 +62,10 @@ urlpatterns = [
     path('sistema/notificaciones/', listar_notificaciones, name='sistema_notificaciones'),
     path('sistema/notificaciones/leer-todas/', leer_todas, name='sistema_notificaciones_leer_todas'),
     path('sistema/notificaciones/<uuid:identificador>/leer/', leer_notificacion, name='sistema_notificacion_leer'),
-    path('sistema/auditoria/', auditoria_sistema, name='sistema_auditoria'),
-    path('sistema/auditoria/exportar/', exportar_auditoria_sistema, name='sistema_auditoria_exportar'),
-    path('sistema/auditoria/reporte/', reporte_auditoria_sistema, name='sistema_auditoria_reporte'),
-    path('sistema/auditoria/<int:evento_id>/', detalle_auditoria_sistema, name='sistema_auditoria_detalle'),
+    path('sistema/auditoria/', denegacion_amigable(auditoria_sistema), name='sistema_auditoria'),
+    path('sistema/auditoria/exportar/', denegacion_amigable(exportar_auditoria_sistema), name='sistema_auditoria_exportar'),
+    path('sistema/auditoria/reporte/', denegacion_amigable(reporte_auditoria_sistema), name='sistema_auditoria_reporte'),
+    path('sistema/auditoria/<int:evento_id>/', denegacion_amigable(detalle_auditoria_sistema), name='sistema_auditoria_detalle'),
     path('sistema/inventario/', inventario_sistema, name='sistema_inventario'),
     path('sistema/catalogo/', consulta_sistema, {'modulo': 'catalogo'}, name='sistema_catalogo'),
     path('sistema/bodegas/', consulta_sistema, {'modulo': 'bodegas'}, name='sistema_bodegas'),

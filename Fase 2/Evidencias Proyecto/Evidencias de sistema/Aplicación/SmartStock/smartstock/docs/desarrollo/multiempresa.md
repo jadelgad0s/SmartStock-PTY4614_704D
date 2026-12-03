@@ -20,7 +20,7 @@ python -c "import sys; print(sys.executable)"
 python -m pip install -r requirements.txt
 ```
 
-La ruta de Python debe terminar en `Aplicación\SmartStock\smartstock\.venv\Scripts\python.exe` dentro del clon académico. La [guía Docker](docker.md#preparación) muestra los comandos para descargar el repositorio y entrar a esa carpeta.
+La ruta de Python debe terminar en `SmartStock-multiempresa\.venv\Scripts\python.exe`.
 
 Django lee la clave local y la conexión de pruebas desde un único archivo privado `.env`. Crea el archivo a partir de la plantilla si todavía no existe y completa `SS_PRUEBAS_CENTRAL_URL` con la URL directa de `smartstock_central` en la rama `pruebas-multiempresa`, incluidos sus parámetros SSL.
 

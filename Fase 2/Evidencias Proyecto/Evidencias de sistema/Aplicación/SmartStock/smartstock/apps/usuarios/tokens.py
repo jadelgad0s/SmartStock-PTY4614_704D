@@ -16,6 +16,9 @@ class TokenConEmpresa:
         if self.get('empresa') != identidad_empresa():
             raise TokenError('El token no es válido para esta empresa.')
         super().verify()
+        from .sesiones import token_tiene_sesion_vigente
+        if not token_tiene_sesion_vigente(self):
+            raise TokenError('La sesión venció por inactividad o fue cerrada.')
 
 
 class AccesoEmpresa(TokenConEmpresa, AccessToken):
@@ -24,6 +27,21 @@ class AccesoEmpresa(TokenConEmpresa, AccessToken):
 
 class RenovacionEmpresa(TokenConEmpresa, RefreshToken):
     access_token_class = AccesoEmpresa
+
+    def verify(self):
+        super().verify()
+        from .models import Usuario
+        from django.utils.crypto import constant_time_compare
+        from rest_framework_simplejwt.settings import api_settings
+        from rest_framework_simplejwt.utils import get_md5_hash_password
+        # SimpleJWT comprueba este sello al usar un access, pero no al renovar.
+        # También se valida aquí para cerrar carreras con cambios de contraseña.
+        if api_settings.CHECK_REVOKE_TOKEN:
+            password = Usuario.objects.filter(pk=self.get(api_settings.USER_ID_CLAIM)).values_list(
+                'password', flat=True).first()
+            if password is None or not constant_time_compare(
+                    self.get(api_settings.REVOKE_TOKEN_CLAIM, ''), get_md5_hash_password(password)):
+                raise TokenError('La contraseña cambió. Inicia sesión nuevamente.')
 
 
 class RecuperacionEmpresa(PasswordResetTokenGenerator):

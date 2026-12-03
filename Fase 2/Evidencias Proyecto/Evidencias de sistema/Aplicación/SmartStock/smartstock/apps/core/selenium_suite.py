@@ -96,6 +96,9 @@ class SmartStockSeleniumTests(StaticLiveServerTestCase):
         self.espera.until(EC.visibility_of_element_located((
             By.CSS_SELECTOR, '.ss-app-layout[data-ss-autorizado]',
         )))
+        self.espera.until(EC.invisibility_of_element_located((
+            By.CSS_SELECTOR, '#ss-carga.ss-bienvenida[open]',
+        )))
         self.pausa_demostracion()
 
     def preparar_stock(self):
@@ -173,10 +176,10 @@ class SmartStockSeleniumTests(StaticLiveServerTestCase):
                 self.espera.until(EC.text_to_be_present_in_element((By.ID, 'movResumenConfirmacion'), f'{saldo} unidades'))
                 self.clic('confirmarMovimiento')
                 self.espera.until(EC.invisibility_of_element_located((By.ID, 'modalAccionMovimiento')))
-                resumen = f'{tipo.capitalize()} · {cantidad} unid.'
                 self.espera.until(lambda navegador: any(
-                    fila.get_property('textContent') == resumen
-                    for fila in navegador.find_elements(By.CSS_SELECTOR, '#listaMovimientos .ss-mov-operation')
+                    fila.find_element(By.CSS_SELECTOR, '.ss-mov-type').text == tipo.capitalize()
+                    and fila.find_element(By.CSS_SELECTOR, '.ss-mov-quantity').text == f'{cantidad} unidades'
+                    for fila in navegador.find_elements(By.CSS_SELECTOR, '#listaMovimientos .ss-mov-row')
                 ))
                 stock.refresh_from_db()
                 self.assertEqual(stock.cantidad_total, saldo)

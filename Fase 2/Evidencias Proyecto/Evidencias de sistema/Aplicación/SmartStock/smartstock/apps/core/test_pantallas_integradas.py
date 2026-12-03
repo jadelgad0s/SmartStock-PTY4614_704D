@@ -10,7 +10,7 @@ class PantallasIntegradasTests(SimpleTestCase):
 
         contacto = self.client.get('/contacto/')
         self.assertTemplateUsed(contacto, 'usuarios/contacto.html')
-        self.assertContains(contacto, 'Contacta a SmartStock')
+        self.assertContains(contacto, '<h1 id="titulo-acceso">Estamos para ayudarte</h1>', html=True)
         self.assertContains(contacto, 'href="mailto:contacto@smartstockchile.cl"')
         self.assertContains(contacto, '<a href="/" class="ss-auth-back">')
 
@@ -38,7 +38,7 @@ class PantallasIntegradasTests(SimpleTestCase):
         self.assertIn('id="movBodega"', html)
         self.assertIn('for="movBodega"', html)
         self.assertIn('id="reintentarStockMovimiento"', html)
-        self.assertIn('js/movimientos.js?v=fifo-1', html)
+        self.assertIn('js/movimientos.js?v=columnas-2', html)
         self.assertIn('id="movCostoUnitario"', html)
 
     def test_logotipo_es_el_mismo_en_modulos(self):
@@ -100,7 +100,7 @@ class PantallasIntegradasTests(SimpleTestCase):
         self.assertIn('ss-login-brand-icon', html)
         self.assertIn('ss-login-form-card', html)
         self.assertIn('branding/smartstock-mark.png', html)
-        self.assertIn('d-lg-none', html)
+        self.assertIn('<div class="ss-auth-mobile-brand">', html)
         self.assertIn('id="login-form"', html)
         self.assertIn('/recuperar-clave/', html)
 
