@@ -1,0 +1,1065 @@
+<mxfile host="app.diagrams.net" agent="SmartStock" pages="6">
+  <diagram id="actividad-1" name="01 Ciclo de vida del producto">
+    <mxGraphModel dx="2525" dy="1391" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="1390" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#1565c0;" value="Actividad 1 — Ciclo de vida del producto" vertex="1">
+          <mxGeometry height="38" width="1600" x="30" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#506078;" value="Administrador y encargado según permiso · Toda acción se ejecuta en el catálogo de la empresa autenticada." vertex="1">
+          <mxGeometry height="32" width="1580" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#506078;" value="SMARTSTOCK · UML / ACTIVIDADES · Versión 2.0 · 25/11/2026  |  Azul: contexto · Violeta: actividad · Amarillo: decisión · Rojo: rechazo · Verde: confirmación · Naranja: SMS" vertex="1">
+          <mxGeometry height="23" width="1610" x="25" y="1355" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="816" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Abrir catálogo empresarial y seleccionar producto (activo o inactivo)" vertex="1">
+          <mxGeometry height="65" width="380" x="640" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="act" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Qué acción desea realizar?" vertex="1">
+          <mxGeometry height="110" width="230" x="715" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ctx" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="ctx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="act" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="perm0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Verificar permiso editar_producto" vertex="1">
+          <mxGeometry height="58" width="305" x="57.5" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="act" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="perm0" value="[Editar]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec0" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Autorizado?" vertex="1">
+          <mxGeometry height="80" width="145" x="137.5" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="perm0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dec0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="den0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Acceso denegado" vertex="1">
+          <mxGeometry height="45" width="155" x="237.5" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="denend0" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="300" y="673" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="dec0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="den0" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="den0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="denend0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="perm1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Verificar permiso eliminar_producto" vertex="1">
+          <mxGeometry height="58" width="305" x="467.5" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="act" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.3333333333333333;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="perm1" value="[Desactivar]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Autorizado?" vertex="1">
+          <mxGeometry height="80" width="145" x="547.5" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="perm1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dec1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="den1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Acceso denegado" vertex="1">
+          <mxGeometry height="45" width="155" x="647.5" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="denend1" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="710" y="673" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="dec1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="den1" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="725" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="den1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="denend1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="perm2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Verificar permiso eliminar_producto" vertex="1">
+          <mxGeometry height="58" width="305" x="887.5" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="act" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.6666666666666666;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="perm2" value="[Reactivar]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Autorizado?" vertex="1">
+          <mxGeometry height="80" width="145" x="967.5" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="perm2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dec2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="den2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Acceso denegado" vertex="1">
+          <mxGeometry height="45" width="155" x="1067.5" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="denend2" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1130" y="673" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="dec2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="den2" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1145" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="den2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="denend2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="perm3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Verificar rol Administrador" vertex="1">
+          <mxGeometry height="58" width="305" x="1297.5" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="act" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="perm3" value="[Eliminar definitivamente]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dec3" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Autorizado?" vertex="1">
+          <mxGeometry height="80" width="145" x="1377.5" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="perm3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dec3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="den3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Acceso denegado" vertex="1">
+          <mxGeometry height="45" width="155" x="1477.5" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="denend3" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1540" y="673" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="dec3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="den3" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="den3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="denend3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Modificar datos: nombre, descripción, SKU, precio de referencia, imagen o códigos" vertex="1">
+          <mxGeometry height="78" width="315" x="52.5" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Datos válidos?" vertex="1">
+          <mxGeometry height="80" width="160" x="130" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="save" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Guardar cambios del producto" vertex="1">
+          <mxGeometry height="60" width="300" x="60" y="955" as="geometry" />
+        </mxCell>
+        <mxCell id="bad" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Mostrar errores; corregir formulario" vertex="1">
+          <mxGeometry height="73" width="120" x="345" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="dec0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="edit" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="valid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="save" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bad" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="bad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="edit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="deact" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Confirmar desactivación reversible" vertex="1">
+          <mxGeometry height="60" width="300" x="470" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="deactsave" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Si estaba activo: marcar activo = falso y cancelar alertas pendientes" vertex="1">
+          <mxGeometry height="80" width="300" x="470" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="dec1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="deact" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="deact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="deactsave" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="react" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Confirmar reactivación" vertex="1">
+          <mxGeometry height="60" width="300" x="890" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="reactsave" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Si estaba inactivo: marcar activo = verdadero" vertex="1">
+          <mxGeometry height="80" width="300" x="890" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="dec2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="react" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" edge="1" parent="1" source="react" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="reactsave" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="delete" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Confirmar eliminación irreversible" vertex="1">
+          <mxGeometry height="60" width="300" x="1300" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="refs" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Tiene referencias que impiden borrar?" vertex="1">
+          <mxGeometry height="105" width="220" x="1340" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="del" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Eliminar producto definitivamente" vertex="1">
+          <mxGeometry height="60" width="290" x="1305" y="955" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Bloquear (409); conservar historial. Usar desactivación." vertex="1">
+          <mxGeometry height="73" width="190" x="1105" y="938" as="geometry" />
+        </mxCell>
+        <mxCell id="blockedend" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1185" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" edge="1" parent="1" source="dec3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="delete" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" edge="1" parent="1" source="delete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="refs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" edge="1" parent="1" source="refs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="del" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" edge="1" parent="1" source="refs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="blocked" value="[Sí]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="872" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="blocked" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="blockedend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="join" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#606060;" value="" vertex="1">
+          <mxGeometry height="34" width="34" x="813" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.0;entryY=0;entryDx=0;entryDy=0;" target="join" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="1070" />
+              <mxPoint x="830" y="1070" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="deactsave" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.3333333333333333;entryY=0;entryDx=0;entryDy=0;" target="join" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="1070" />
+              <mxPoint x="830" y="1070" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="1" source="reactsave" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.6666666666666666;entryY=0;entryDx=0;entryDy=0;" target="join" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="1070" />
+              <mxPoint x="830" y="1070" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e36" edge="1" parent="1" source="del" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1.0;entryY=0;entryDx=0;entryDy=0;" target="join" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="1070" />
+              <mxPoint x="830" y="1070" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Si hubo cambio: registrar auditoría y notificación en la transacción empresarial" vertex="1">
+          <mxGeometry height="68" width="510" x="575" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" value="Confirmar resultado y actualizar catálogo" vertex="1">
+          <mxGeometry height="54" width="400" x="630" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="815" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="1" source="join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="audit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e38" edge="1" parent="1" source="audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" edge="1" parent="1" source="ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" value="Las acciones sin cambio de estado responden sin repetir auditoría. La eliminación definitiva ignora la relación de códigos de barras, pero respeta las demás referencias protegidas." vertex="1">
+          <mxGeometry height="120" width="260" x="290" y="1160" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="actividad-2" name="02 Registrar movimiento de stock">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1560" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Actividad 2 — Registrar movimiento de stock" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#1565c0;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="15" width="1380" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Entrada o salida · Administrador, encargado de bodega y operador con permiso · Transacción en la base de la empresa." style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="58" width="1360" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="SMARTSTOCK · UML / ACTIVIDADES · Versión 2.0 · 25/11/2026  |  Azul: contexto · Violeta: actividad · Amarillo: decisión · Rojo: rechazo · Verde: confirmación · Naranja: SMS" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="25.0" y="1525" width="1390" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="706.0" y="105" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx" value="Resolver empresa por host y comprobar cuenta activa" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="510.0" y="155" width="420" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="Buscar o escanear producto; elegir entrada/salida, bodega, cantidad y observación" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="485.0" y="235" width="470" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="¿Datos y permiso válidos?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="345" width="230" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s" target="ctx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ctx" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="input" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid" value="Rechazar datos o acceso no autorizado" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="977.5" y="365" width="285" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="invalidend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1105.0" y="455" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="invalid" target="invalidend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="validate" target="invalid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lock" value="Iniciar transacción; bloquear producto, bodega y stock; leer saldo actual" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="482.5" y="480" width="475" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="validate" target="lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="¿Producto y bodega activos y saldo resultante válido?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="585.0" y="590" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lock" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="badstock" value="Rechazar: producto/bodega inválidos, stock insuficiente o límite excedido" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="962.5" y="615" width="315" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="badstockend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1105.0" y="705" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="badstock" target="badstockend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="check" target="badstock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="type" value="¿Tipo de movimiento?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="615.0" y="750" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="check" target="type">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plus" value="Entrada: sumar unidades; crear fila si no existe" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="285.0" y="885" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="minus" value="Salida: restar unidades (sin stock negativo)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="825.0" y="885" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="[Entrada]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="type" target="plus">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="[Salida]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="type" target="minus">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#606060;" vertex="1" parent="1">
+          <mxGeometry x="703.0" y="980" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="plus" target="m">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="997" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="minus" target="m">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="997" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="write" value="Actualizar stock; crear Movimiento + DetalleMovimiento; registrar auditoría y campana" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="460.0" y="1040" width="520" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m" target="write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sms" value="Evaluar mínimo/agotamiento y gestionar alerta SMS si corresponde" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="485.0" y="1145" width="470" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" value="Confirmar transacción empresarial" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="510.0" y="1235" width="420" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="Tras commit: intentar SMS si está habilitado y corresponde; registrar resultado" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="1315" width="500" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" value="Confirmar movimiento y refrescar stock e historial" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="495.0" y="1400" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="705.0" y="1480" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="write" target="sms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sms" target="commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="commit" target="post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="post" target="ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ok" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Si se detecta conflicto concurrente, se rechaza y se solicita reintentar. Una excepción de la transacción revierte las escrituras. Un fallo de Twilio no revierte el inventario confirmado." style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="110.0" y="1120" width="320" height="145" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="actividad-3" name="03 Acceso central multiempresa">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1430" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Actividad 3 — Acceso central multiempresa" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#1565c0;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="15" width="1440" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Acceso desde smartstockchile.cl · Identificación del ámbito de la cuenta y entrega segura de sesión." style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="58" width="1420" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="SMARTSTOCK · UML / ACTIVIDADES · Versión 2.0 · 25/11/2026  |  Azul: contexto · Violeta: actividad · Amarillo: decisión · Rojo: rechazo · Verde: confirmación · Naranja: SMS" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="25.0" y="1395" width="1450" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="736.0" y="105" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cred" value="Ingresar correo y contraseña en acceso central" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="540.0" y="155" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="central" value="Consultar cuentas centrales habilitadas" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="550.0" y="245" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="isc" value="¿Coincide cuenta interna o Contacto?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="335" width="260" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s" target="cred">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cred" target="central">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="central" target="isc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ct" value="¿Es cuenta Contacto?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="240.0" y="490" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="isc" target="ct">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="387" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="contact" value="Iniciar sesión central y abrir bandeja Contacto" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="635" width="280" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="team" value="Iniciar sesión central y abrir panel interno /sistema/" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="355.0" y="635" width="290" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ct" target="contact">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ct" target="team">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ce" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="165.0" y="730" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="te" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="485.0" y="730" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="contact" target="ce">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="team" target="te">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="companies" value="Consultar credenciales en empresas activas configuradas" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="857.5" y="490" width="385" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="isc" target="companies">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="387" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="match" value="¿Existe acceso empresarial válido?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="925.0" y="595" width="250" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="companies" target="match">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nomatch" value="Informar credenciales incorrectas, cuenta no disponible o error temporal de conexión" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1212.5" y="725" width="265" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="nomatchend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1330.0" y="815" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="nomatch" target="nomatchend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="[No / error]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="match" target="nomatch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345" y="647" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="many" value="¿Más de una empresa coincide?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="935.0" y="745" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="match" target="many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="choose" value="Seleccionar empresa entre accesos válidos" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="880" width="310" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="auto" value="Continuar con única empresa válida" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="925.0" y="880" width="250" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="many" target="choose">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="792" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="many" target="auto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#606060;" vertex="1" parent="1">
+          <mxGeometry x="1033.0" y="970" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="choose" target="m">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="987" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="auto" target="m">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ticket" value="POST al subdominio con pase central de un solo uso (2 min)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="840.0" y="1025" width="420" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" value="¿Pase, origen, empresa y cuenta válidos?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="922.5" y="1115" width="255" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m" target="ticket">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ticket" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bad" value="Rechazar y solicitar nuevo inicio de sesión" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1222.5" y="1150" width="255" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="badend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1335.0" y="1240" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="bad" target="badend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="valid" target="bad">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="session" value="Consumir pase; iniciar sesión y emitir JWT en la empresa; abrir inicio según rol" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="815.0" y="1245" width="470" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="valid" target="session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1035.0" y="1340" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="session" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" value="Inicio empresarial: Administrador → Dashboard; Encargado → Inicio de bodega; Operador → Movimientos. Las sesiones quedan vinculadas al host y la empresa." style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="135.0" y="875" width="420" height="140" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="actividad-4" name="04 Transferencia entre bodegas">
+    <mxGraphModel dx="2668" dy="1470" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1480" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#1565c0;" value="Actividad 4 — Transferencia entre bodegas" vertex="1">
+          <mxGeometry height="38" width="1380" x="30" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#506078;" value="Administrador o encargado autorizado · Traslado dentro de una misma empresa, sin etapa de tránsito." vertex="1">
+          <mxGeometry height="32" width="1360" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#506078;" value="SMARTSTOCK · UML / ACTIVIDADES · Versión 2.0 · 25/11/2026  |  Azul: contexto · Violeta: actividad · Amarillo: decisión · Rojo: rechazo · Verde: confirmación · Naranja: SMS" vertex="1">
+          <mxGeometry height="23" width="1390" x="25" y="1445" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="706" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Resolver empresa y comprobar permiso registrar_transferencia" vertex="1">
+          <mxGeometry height="60" width="450" x="495" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Seleccionar origen y destino distintos; buscar producto y cantidad; confirmar con UUID de solicitud" vertex="1">
+          <mxGeometry height="75" width="520" x="460" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Permiso y datos válidos?" vertex="1">
+          <mxGeometry height="95" width="225" x="607.5" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ctx" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="ctx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="input" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="valid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bad" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Rechazar solicitud inválida o sin permiso" vertex="1">
+          <mxGeometry height="65" width="285" x="972.5" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="badend" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1100" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="bad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="badend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bad" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="repeat" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿UUID ya registrado para la cuenta?" vertex="1">
+          <mxGeometry height="100" width="245" x="597.5" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="repeat" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="same" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Mismos datos?" vertex="1">
+          <mxGeometry height="85" width="180" x="210" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="repeat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="same" value="[Sí]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="recover" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" value="Devolver transferencia existente sin descontar otra vez" vertex="1">
+          <mxGeometry height="70" width="260" x="40" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="conflict" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Rechazar conflicto de UUID (409)" vertex="1">
+          <mxGeometry height="65" width="230" x="330" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="conflictend" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="430" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="conflict" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="conflictend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="same" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="recover" value="[Sí]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="same" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="conflict" value="[No]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="652" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="re" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="155" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="recover" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="re" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lock" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" value="Iniciar transacción; bloquear usuario, producto, ambas bodegas y filas de stock" vertex="1">
+          <mxGeometry height="70" width="440" x="500" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="repeat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lock" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" value="¿Activos, stock suficiente en origen y destino dentro del límite?" vertex="1">
+          <mxGeometry height="120" width="270" x="585" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="lock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="stock" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="insuf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" value="Rechazar: stock insuficiente, bodega/producto inválido o cantidad fuera de rango" vertex="1">
+          <mxGeometry height="65" width="320" x="960" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="insufend" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1105" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="insuf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="insufend" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="insuf" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="change" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Descontar origen y sumar destino; crear fila de destino si falta" vertex="1">
+          <mxGeometry height="70" width="460" x="490" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="change" value="[Sí]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="records" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" value="Crear Transferencia + detalle + salida y entrada asociadas; guardar historial, auditoría y campana" vertex="1">
+          <mxGeometry height="80" width="540" x="450" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="sms" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontColor=#202124;spacing=8;" value="Evaluar alertas SMS de las dos bodegas" vertex="1">
+          <mxGeometry height="55" width="450" x="495" y="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" value="Confirmar transacción (total de unidades conservado)" vertex="1">
+          <mxGeometry height="55" width="460" x="490" y="1145" as="geometry" />
+        </mxCell>
+        <mxCell id="post" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontColor=#202124;spacing=8;" value="Tras commit: gestionar SMS si corresponde" vertex="1">
+          <mxGeometry height="55" width="440" x="500" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" value="Mostrar comprobante e historial de transferencia" vertex="1">
+          <mxGeometry height="55" width="460" x="490" y="1305" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="705" y="1380" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="change" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="records" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="records" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sms" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="sms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="commit" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="commit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="post" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="post" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" value="Si se pierde la respuesta, verificar con el mismo UUID. Una excepción revierte el traslado completo; una devolución requiere una transferencia nueva en sentido contrario." vertex="1">
+          <mxGeometry height="132" width="340" x="95" y="980" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="actividad-5" name="05 Registrar merma o baja">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1320" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Actividad 5 — Registrar merma o baja" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#1565c0;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="15" width="1340" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Administrador o encargado con registrar_merma · Descuento de stock en la bodega seleccionada." style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="58" width="1320" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="SMARTSTOCK · UML / ACTIVIDADES · Versión 2.0 · 25/11/2026  |  Azul: contexto · Violeta: actividad · Amarillo: decisión · Rojo: rechazo · Verde: confirmación · Naranja: SMS" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="25.0" y="1285" width="1350" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="686.0" y="105" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx" value="Identificar empresa y validar cuenta y permiso registrar_merma" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="475.0" y="155" width="450" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="Elegir bodega, producto, cantidad positiva, motivo y observación" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="465.0" y="245" width="470" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="v" value="¿Datos y permiso válidos?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="582.5" y="345" width="235" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s" target="ctx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ctx" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="input" target="v">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid" value="Rechazar datos o permiso inválido" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="947.5" y="370" width="285" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="invalidend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1075.0" y="460" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="invalid" target="invalidend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v" target="invalid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lock" value="Iniciar transacción; bloquear producto, bodega y stock de esa empresa" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="465.0" y="480" width="470" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="v" target="lock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" value="¿Producto y bodega activos y stock suficiente?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="565.0" y="590" width="270" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lock" target="stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bad" value="Rechazar sin registrar merma ni descontar existencias" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="935.0" y="615" width="310" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="badend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1075.0" y="705" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="bad" target="badend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="stock" target="bad">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="subtract" value="Descontar cantidad con actualización condicionada al saldo leído" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="465.0" y="745" width="470" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="stock" target="subtract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="record" value="Registrar Merma, motivo y responsable; auditoría y notificación MERMA" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="450.0" y="840" width="500" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sms" value="Evaluar alerta de stock bajo o agotado" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="480.0" y="935" width="440" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" value="Confirmar transacción empresarial" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="490.0" y="1015" width="420" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="Después del commit: intentar SMS si corresponde" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="465.0" y="1095" width="470" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" value="Mostrar confirmación, saldo restante e historial" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="465.0" y="1175" width="470" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="685.0" y="1250" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="subtract" target="record">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="record" target="sms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sms" target="commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="commit" target="post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="post" target="ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ok" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Si el stock cambia durante la operación, se rechaza y se informa el conflicto. Una excepción revierte los registros y el descuento; los fallos de SMS no revierten una merma confirmada." style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="110.0" y="820" width="300" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="actividad-6" name="06 Atención y acceso temporal de soporte">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1530" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Actividad 6 — Atención y acceso temporal de soporte" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#1565c0;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="15" width="1440" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Ámbitos separados: administrador de empresa, equipo interno y SmartStock · Autorización revisada en cada solicitud." style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="58" width="1420" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" value="SMARTSTOCK · UML / ACTIVIDADES · Versión 2.0 · 25/11/2026  |  Azul: contexto · Violeta: actividad · Amarillo: decisión · Rojo: rechazo · Verde: confirmación · Naranja: SMS" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#506078;" vertex="1" parent="1">
+          <mxGeometry x="25.0" y="1495" width="1450" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="s" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="736.0" y="105" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="create" value="Cliente o administrador de plataforma/superusuario crea atención; se asigna técnico responsable" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="155" width="560" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="Técnico asignado solicita permisos concretos, motivo y duración (15, 30 o 60 min)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="480.0" y="260" width="540" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="notify" value="SmartStock registra solicitud y notifica al administrador de la empresa" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="500.0" y="365" width="500" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" value="¿Administrador de empresa autoriza?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="465" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s" target="create">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="create" target="request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="request" target="notify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="notify" target="decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="Registrar rechazo; no conceder nueva autorización" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="987.5" y="490" width="325" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="rejectend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1135.0" y="580" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="reject" target="rejectend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="decision" target="reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="approve" value="Registrar aprobación, alcance y vencimiento; reemplazar autorización anterior si existe" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="485.0" y="610" width="530" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="decision" target="approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#606060;" vertex="1" parent="1">
+          <mxGeometry x="733.0" y="715" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="approve" target="loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="attempt" value="Equipo interno solicita consulta u operación de soporte desde panel central" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="490.0" y="770" width="520" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="¿Atención vigente, empresa activa, técnico habilitado y permiso específico?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="597.5" y="875" width="305" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="loop" target="attempt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="attempt" target="check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="deny" value="Denegar y auditar intento; no acceder a datos de la empresa" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1020.0" y="910" width="340" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="denyend" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1175.0" y="1000" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="deny" target="denyend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="[No]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="check" target="deny">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="access" value="Ejecutar únicamente consulta o acción de soporte permitida; registrar actor, empresa y resultado" style="rounded=1;whiteSpace=wrap;html=1;arcSize=32;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="1040" width="560" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="check" target="access">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="endq" value="¿Revocación, cierre, reasignación, suspensión o vencimiento?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;fontColor=#202124;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="600.0" y="1155" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="access" target="endq">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="[No: nueva solicitud]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="endq" target="loop">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="1220" />
+              <mxPoint x="380" y="732" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="revoke" value="Acceso deja de ser válido; registrar cierre o revocación si corresponde" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontColor=#202124;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="495.0" y="1320" width="510" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="[Sí]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="endq" target="revoke">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="shape=doubleEllipse;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="735.0" y="1420" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.3;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="revoke" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Inventario: solo lectura. Gestionar usuarios y exportar requieren autorización adicional y perfil de superusuario técnico o administrador de plataforma. Ninguno puede registrar movimientos, transferencias ni mermas." style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="75.0" y="460" width="350" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="El cliente puede revocar en cualquier momento. Rechazar una renovación no revoca el acceso anterior que todavía esté vigente." style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#f5f5f5;strokeColor=#a6a6a6;fontSize=12;align=left;verticalAlign=middle;spacing=10;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="1000" width="300" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
